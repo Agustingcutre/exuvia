@@ -39,6 +39,7 @@ public struct EvolutionOrganism: View {
     let fixedTime: Double?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.exStaticRendering) private var isStatic
 
     public init(_ parameters: OrganismParameters, animated: Bool = true, fixedTime: Double? = nil) {
         self.parameters = parameters
@@ -48,7 +49,7 @@ public struct EvolutionOrganism: View {
 
     public var body: some View {
         Group {
-            if animated && !reduceMotion && fixedTime == nil {
+            if animated && !reduceMotion && fixedTime == nil && !isStatic {
                 TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { context in
                     canvas(time: context.date.timeIntervalSinceReferenceDate)
                 }

@@ -1,0 +1,312 @@
+// ExuviaSnapshots — developer tool for visual audits without a simulator.
+//
+// Renders EXUVIA screens to PNG with SwiftUI's ImageRenderer on macOS at an
+// iPhone 15/16 logical size (393×852 pt). Output is an approximation of iOS:
+// fonts and layout are SwiftUI's, but native controls (Form, Toggle, system
+// sheets) are not drawn, and there is no real safe area or status bar.
+// It never replaces checking on a simulator or device.
+//
+// The data shown comes from `DemoData` below: a clearly fictional fixture used
+// only here. It is never compiled into the app.
+//
+// Usage: scripts/swiftpm.sh run ExuviaSnapshots [outputDir] [--only name] [--quick]
+// Requires a debug build (`@testable import`).
+
+import Foundation
+import SwiftUI
+import AppKit
+@testable import ExuviaCore
+@testable import ExuviaDesign
+@testable import ExuviaFeatures
+
+// MARK: - Demo fixture (snapshots only)
+
+@MainActor
+enum DemoData {
+    static var calendar: Calendar = {
+        // Device time zone, so times formatted by the app (which uses the
+        // current time zone) match the fixture.
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = .current
+        c.firstWeekday = 2
+        return c
+    }()
+
+    /// Wednesday 16 Dec 2026, 18:40 local.
+    static var now: Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 18, minute: 40))! }
+
+    static func at(daysAgo: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        let day = calendar.date(byAdding: .day, value: -daysAgo, to: now)!
+        return calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day)!
+    }
+
+    static func draft() -> OnboardingDraft {
+        var d = OnboardingDraft()
+        d.dailyScreenMinutes = 270
+        d.targetScreenMinutes = 150
+        d.goals = [.lessPhone, .flexibility, .readMore]
+        d.level = .beginner
+        d.dailySelfMinutes = 30
+        d.equipment = [.none, .mat]
+        d.preferredCategories = [.mobility, .yoga, .outdoor]
+        d.seed = 0x5EED_E0C5
+        return d
+    }
+
+    /// A user ~12 days in: some OFFLINE, some sessions, rituals, a program.
+    static func state(library: ContentLibrary, activeOffline: Bool = false) -> AppState {
+        var s = AppState()
+        let start = at(daysAgo: 12, 9)
+        s.profile = UserProfile(createdAt: start, evolutionSeed: 0x5EED_E0C5)
+        s.onboarding = OnboardingState(completedAt: start, lastStage: .firstAction)
+        s.preferences.goals = [PersonalGoal(kind: .lessPhone), PersonalGoal(kind: .flexibility), PersonalGoal(kind: .readMore)]
+        s.preferences.dailySelfMinutes = 30
+        s.preferences.activity.equipment = [.none, .mat]
+        s.preferences.activity.preferredCategories = [.mobility, .yoga, .outdoor]
+        s.screenTime = ScreenTimeReference(declaredDailyMinutes: 270, targetDailyMinutes: 150, source: .declared, updatedAt: start)
+        s.screenTimeCheckIns = [ScreenTimeCheckIn(dailyMinutes: 225, at: at(daysAgo: 2, 21))]
+        s.screenTimePermission = .approved
+        s.rituals = RitualEngine.starterRituals(for: [.lessPhone, .flexibility, .readMore], language: L10n.language, now: start)
+
+        if let program = library.program("seven-days-offline") {
+            ProgressLedger.enroll(program, in: &s, now: at(daysAgo: 4, 8))
+        }
+
+        // (daysAgo, hour, activityId?, offline mode?, minutes)
+        let plan: [(Int, Int, String?, OfflineModeKind?, Int)] = [
+            (11, 19, "morning-mobility-5", nil, 5),
+            (10, 21, nil, .sleep, 45),
+            (9, 8, "mindful-pause-5", nil, 5),
+            (8, 18, nil, .nature, 60),
+            (7, 20, "evening-mobility-15", .body, 15),
+            (5, 9, "desk-reset-10", nil, 10),
+            (4, 19, nil, .social, 90),
+            (3, 7, "morning-mobility-5", nil, 5),
+            (3, 21, nil, .create, 40),
+            (2, 18, "gentle-yoga-10", .body, 10),
+            (1, 20, nil, .focus, 50),
+            (0, 8, "mindful-pause-5", nil, 5),
+        ]
+        for (daysAgo, hour, activityId, mode, minutes) in plan {
+            let t = at(daysAgo: daysAgo, hour)
+            var offlineId: UUID?
+            if let mode {
+                let total = activityId == nil ? minutes : minutes + 10
+                var session = try! OfflineEngine.start(mode: mode, intention: "", plannedSeconds: total * 60, restriction: .enforced, at: t)
+                offlineId = session.id
+                _ = ProgressLedger.startOffline(session, in: &s)
+                session = OfflineEngine.finish(session, at: t.addingTimeInterval(Double(total * 60)))
+                _ = ProgressLedger.recordOfflineEnd(session, in: &s, library: library, now: session.endedAt!, calendar: calendar)
+            }
+            if let activityId, let activity = library.activity(activityId) {
+                let begin = t.addingTimeInterval(120)
+                let record = ActivitySession(id: UUID(), activityId: activityId, activityVersion: activity.version, category: activity.category, startedAt: begin, endedAt: begin.addingTimeInterval(Double(minutes * 60)), status: .completed, activeSeconds: minutes * 60, completedSegments: 12, totalSegments: 12, completions: [], offlineSessionId: offlineId, reflection: nil, perceivedEffort: 5)
+                _ = ProgressLedger.recordActivity(record, in: &s, library: library, now: record.endedAt ?? begin, calendar: calendar)
+            }
+        }
+        if let reading = s.rituals.first(where: { $0.dimension == .mind || $0.dimension == .life }) {
+            for d in [6, 4, 2, 1] {
+                _ = ProgressLedger.logRitual(reading.id, minutes: 20, on: DayKey(at(daysAgo: d, 22), calendar: calendar), in: &s, library: library, now: at(daysAgo: d, 22), calendar: calendar)
+            }
+        }
+        if activeOffline {
+            let session = try! OfflineEngine.start(mode: .nature, intention: L10n.language == "es" ? "Caminar hasta el río" : "Walk to the river", plannedSeconds: 60 * 60, restriction: .enforced, at: now.addingTimeInterval(-23 * 60 - 14))
+            _ = ProgressLedger.startOffline(session, in: &s)
+        }
+        s.lastSeenStage = ProgressLedger.evolution(of: s, now: now, calendar: calendar).stage
+        return s
+    }
+
+    static func model(library: ContentLibrary, onboarded: Bool = true, activeOffline: Bool = false) -> AppModel {
+        let state = onboarded ? self.state(library: library, activeOffline: activeOffline) : AppState()
+        return AppModel(state: state, library: library, persistence: InMemoryStore(state), clock: ManualClock(now), restrictions: SnapshotRestrictions(), analytics: NoopAnalytics(), haptics: SilentHaptics(), calendar: calendar)
+    }
+}
+
+/// Reports "approved, apps selected" so screens show the enforced path. Snapshots only.
+final class SnapshotRestrictions: RestrictionController, @unchecked Sendable {
+    func currentAuthorization() -> ScreenTimePermissionState { .approved }
+    func requestAuthorization() async -> ScreenTimePermissionState { .approved }
+    var hasSelection: Bool { true }
+    func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState { .enforced }
+    func removeRestrictions(sessionId: UUID?) async {}
+}
+
+final class SilentHaptics: Haptics {
+    var isEnabled = false
+    func play(_ kind: HapticKind) {}
+}
+
+// MARK: - Rendering
+
+struct Shot {
+    let name: String
+    let height: CGFloat
+    let tabBar: MainTab?
+    let build: @MainActor (AppModel, Router) -> AnyView
+}
+
+@MainActor
+func render(_ shot: Shot, model: AppModel, router: Router, scheme: ColorScheme, to url: URL) -> Bool {
+    let width: CGFloat = 393
+    let content = NavigationStack { shot.build(model, router) }
+    let screen = ZStack(alignment: .bottom) {
+        content
+            .safeAreaPadding(.top, 54) // status bar / Dynamic Island area
+            .frame(width: width, height: shot.height, alignment: .top)
+            .clipped()
+        if let tab = shot.tabBar {
+            ExTabBar(selection: .constant(tab), offlineActive: model.activeOffline != nil)
+                .padding(.bottom, 20)
+                .background(Rectangle().fill(Palette.background).opacity(0.96))
+        }
+    }
+    .frame(width: width, height: shot.height)
+    .background(Rectangle().fill(Palette.background))
+    .environment(model)
+    .environment(router)
+    .environment(\.exStaticRendering, true)
+    .environment(\.colorScheme, scheme)
+    .environment(\.locale, L10n.locale)
+
+    let renderer = ImageRenderer(content: screen)
+    renderer.scale = 2
+    guard let cg = renderer.cgImage else { return false }
+    let rep = NSBitmapImageRep(cgImage: cg)
+    guard let png = rep.representation(using: .png, properties: [:]) else { return false }
+    do { try png.write(to: url); return true } catch { return false }
+}
+
+@MainActor
+func shots(library: ContentLibrary) -> [Shot] {
+    let phone: CGFloat = 852
+    var list: [Shot] = []
+    func add(_ name: String, height: CGFloat = phone, tab: MainTab? = nil, _ build: @escaping @MainActor (AppModel, Router) -> some View) {
+        list.append(Shot(name: name, height: height, tabBar: tab) { m, r in AnyView(build(m, r)) })
+    }
+
+    add("00-splash") { _, _ in SplashView() }
+    for stage in OnboardingStage.allCases {
+        add(String(format: "01-onboarding-%d-%@", stage.rawValue + 1, String(describing: stage))) { _, _ in
+            OnboardingFlow(stage: stage, draft: DemoData.draft())
+        }
+    }
+    add("02-today", tab: .today) { _, _ in TodayView() }
+    add("02-today-full", height: 1700, tab: .today) { _, _ in TodayView() }
+    add("03-activities", tab: .activities) { _, _ in ActivitiesView() }
+    add("03-activities-full", height: 2600, tab: .activities) { _, _ in ActivitiesView() }
+    if let activity = library.activity("morning-mobility-5") {
+        add("04-activity-detail") { _, _ in ActivityDetailView(activity: activity) }
+        add("04-activity-detail-full", height: 2000) { _, _ in ActivityDetailView(activity: activity) }
+    }
+    if let collection = library.collections.first {
+        add("04-collection") { _, _ in CollectionDetailView(collection: collection) }
+    }
+    add("04-generator") { _, _ in SessionGeneratorView() }
+    add("04-filters") { _, _ in FilterSheet(filter: .constant(ActivityFilter())) }
+    if let activity = library.activity("morning-mobility-5") {
+        add("05-player-exercise") { m, _ in PlayerView(player: demoPlayer(activity, model: m, advance: 1, seconds: 12)) }
+
+        add("05-player-complete") { m, _ in PlayerView(player: demoPlayer(activity, model: m, finish: true)) }
+    }
+    if let training = library.activity("bodyweight-activation-10") {
+        add("05-player-rest") { m, _ in PlayerView(player: demoPlayer(training, model: m, seconds: 9, restFirst: true)) }
+    }
+    add("06-offline-home", tab: .offline) { _, _ in OfflineHomeView() }
+    add("06-offline-home-full", height: 1800, tab: .offline) { _, _ in OfflineHomeView() }
+    add("06-offline-setup") { _, _ in OfflineSetupView(initialMode: .nature, pairedActivity: nil) }
+    add("07-offline-active") { m, _ in OfflineActiveView() }
+    if let session = DemoData.state(library: library).offlineSessions.last {
+        add("07-offline-complete") { _, _ in OfflineCompleteView(session: session) }
+    }
+    add("08-evolution", tab: .evolution) { _, _ in EvolutionView() }
+    add("08-evolution-full", height: 3400, tab: .evolution) { _, _ in EvolutionView() }
+    add("08-contemplation") { _, _ in ContemplationView() }
+    if let program = library.program("seven-days-offline") {
+        add("09-program-detail", height: 1500) { _, _ in ProgramDetailView(program: program) }
+    }
+    add("09-moment-stage") { _, _ in MomentView(moment: .stageReached(.awakening)) }
+    add("10-share-card") { m, _ in
+        ReportCard(snapshot: m.reportSnapshot(.week), staticOrganism: true)
+            .frame(width: 360, height: 640)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .padding(.top, 40)
+    }
+    add("11-paywall", height: 1200) { _, _ in PaywallView(source: "snapshot") }
+    return list
+}
+
+@MainActor
+func demoPlayer(_ activity: GuidedActivity, model: AppModel, advance: Int = 0, seconds: Double = 0, restFirst: Bool = false, finish: Bool = false) -> PlayerModel {
+    let plan = model.plan(for: activity)!
+    var state = GuidedSessionState(plan: plan)
+    var t = DemoData.now.addingTimeInterval(-900)
+    _ = state.handle(.start, at: t)
+    t = t.addingTimeInterval(Double(SessionPlanBuilder.countdownSeconds) + 0.1)
+    _ = state.handle(.tick, at: t)
+    if finish {
+        while !state.phase.isTerminal {
+            t = t.addingTimeInterval(Double(state.currentSegment?.seconds ?? 30))
+            _ = state.handle(.completeSegment, at: t)
+        }
+    } else if restFirst {
+        while let s = state.currentSegment, s.kind != .rest, !state.phase.isTerminal {
+            t = t.addingTimeInterval(Double(max(s.seconds, 20)))
+            _ = state.handle(.completeSegment, at: t)
+        }
+        t = t.addingTimeInterval(seconds)
+        _ = state.handle(.tick, at: t)
+    } else {
+        for _ in 0..<advance {
+            t = t.addingTimeInterval(Double(state.currentSegment?.seconds ?? 30))
+            _ = state.handle(.completeSegment, at: t)
+            if state.phase == .transitioning { t = t.addingTimeInterval(Double(SessionPlanBuilder.transitionSeconds) + 0.1); _ = state.handle(.tick, at: t) }
+        }
+        t = t.addingTimeInterval(seconds)
+        _ = state.handle(.tick, at: t)
+    }
+    let player = PlayerModel(activity: activity, plan: plan, app: model, resume: state)
+    player.syncForSnapshot(now: t)
+    if finish, let record = state.makeSessionRecord(at: t) { player.setFinishedForSnapshot(record) }
+    return player
+}
+
+// MARK: - Main
+
+@MainActor
+func main() {
+    var args = Array(CommandLine.arguments.dropFirst())
+    var only: String?
+    var quick = false
+    if let i = args.firstIndex(of: "--only"), i + 1 < args.count { only = args[i + 1]; args.removeSubrange(i...(i + 1)) }
+    if let i = args.firstIndex(of: "--quick") { quick = true; args.remove(at: i) }
+    let out = URL(fileURLWithPath: args.first ?? "snapshots-tmp", isDirectory: true)
+    try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
+
+    let library: ContentLibrary
+    do { library = try ContentLibrary.bundled() } catch { print("content invalid: \(error)"); exit(1) }
+
+    // Brand assets
+    let icon = ImageRenderer(content: AppIconArtwork().frame(width: 1024, height: 1024))
+    icon.scale = 1
+    if let cg = icon.cgImage, let png = NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:]) {
+        try? png.write(to: out.appendingPathComponent("AppIcon-1024.png"))
+    }
+
+    let variants: [(String, ColorScheme)] = quick ? [("en", .dark)] : [("en", .dark), ("es", .dark), ("en", .light), ("es", .light)]
+    var count = 0, failures = 0
+    for (lang, scheme) in variants {
+        L10n.language = lang
+        let dir = out.appendingPathComponent("\(lang)-\(scheme == .dark ? "dark" : "light")", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        for shot in shots(library: library) where only == nil || shot.name.contains(only!) {
+            let model = DemoData.model(library: library, onboarded: !shot.name.hasPrefix("01-"), activeOffline: shot.name.hasPrefix("07-offline-active") || shot.name.contains("player"))
+            let router = Router()
+            if render(shot, model: model, router: router, scheme: scheme, to: dir.appendingPathComponent(shot.name + ".png")) { count += 1 } else { failures += 1; print("failed: \(shot.name)") }
+        }
+    }
+    print("Rendered \(count) screens to \(out.path) (\(failures) failures)")
+    exit(failures == 0 ? 0 : 1)
+}
+
+MainActor.assumeIsolated { main() }

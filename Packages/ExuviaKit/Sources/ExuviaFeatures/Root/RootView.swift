@@ -86,7 +86,9 @@ public struct RootView: View {
 
 /// Launch animation: the shell opens and the seed rises.
 struct SplashView: View {
-    @State private var open = false
+    @State private var openState = false
+    @Environment(\.exStaticRendering) private var isStatic
+    private var open: Bool { openState || isStatic }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -110,7 +112,7 @@ struct SplashView: View {
             }
         }
         .onAppear {
-            if reduceMotion { open = true } else { withAnimation(.easeOut(duration: 1.1)) { open = true } }
+            if reduceMotion { openState = true } else { withAnimation(.easeOut(duration: 1.1)) { openState = true } }
         }
         .accessibilityElement()
         .accessibilityLabel("EXUVIA")

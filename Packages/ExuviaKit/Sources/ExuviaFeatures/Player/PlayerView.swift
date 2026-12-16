@@ -323,7 +323,7 @@ struct PlayerCompletionView: View {
 
     var body: some View {
         let session = player.finishedSession
-        ScrollView {
+        ExScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 EvolutionOrganism(OrganismParameters(model.evolution))
                     .frame(height: 240)
@@ -358,8 +358,7 @@ struct PlayerCompletionView: View {
                     }
                     VStack(alignment: .leading, spacing: Space.s) {
                         Eyebrow(L("completion.reflection"))
-                        TextField(L("completion.reflection.placeholder"), text: $note, axis: .vertical)
-                            .lineLimit(3...6)
+                        ExTextField(L("completion.reflection.placeholder"), text: $note, multiline: true)
                             .textStyle(.body)
                             .padding(Space.m)
                             .background(RoundedRectangle(cornerRadius: Radius.m, style: .continuous).fill(Palette.surface))

@@ -10,11 +10,10 @@ struct ActivitiesView: View {
     @State private var showsGenerator = false
 
     var body: some View {
-        ScrollView {
+        ExScrollView {
             ActivitiesContent(filter: $filter, showsFilters: $showsFilters, showsGenerator: $showsGenerator)
                 .padding(.bottom, Space.xxl)
         }
-        .scrollIndicators(.hidden)
         .exScreenBackground()
         .exHideNavigationBar()
         .navigationDestination(for: GuidedActivity.self) { ActivityDetailView(activity: $0) }
@@ -67,7 +66,7 @@ struct ActivitiesContent: View {
     }
 
     private var categoryRail: some View {
-        ScrollView(.horizontal) {
+        ExScrollView(.horizontal) {
             HStack(spacing: Space.xs) {
                 Button { showsFilters = true } label: {
                     Image(systemName: "slider.horizontal.3").font(.system(size: 15, weight: .medium))
@@ -85,7 +84,6 @@ struct ActivitiesContent: View {
             }
             .padding(.horizontal, Space.margin)
         }
-        .scrollIndicators(.hidden)
     }
 
     @ViewBuilder private var featured: some View {
@@ -213,7 +211,7 @@ struct Shelf: View {
                 }
             }
             .padding(.horizontal, Space.margin)
-            ScrollView(.horizontal) {
+            ExScrollView(.horizontal) {
                 HStack(alignment: .top, spacing: Space.m) {
                     ForEach(activities) { activity in
                         NavigationLink(value: activity) { ActivityTile(activity: activity) }.buttonStyle(.plain)
@@ -221,7 +219,6 @@ struct Shelf: View {
                 }
                 .padding(.horizontal, Space.margin)
             }
-            .scrollIndicators(.hidden)
         }
     }
 }
@@ -305,7 +302,7 @@ struct CollectionDetailView: View {
     let collection: ActivityCollection
     @Environment(AppModel.self) private var model
     var body: some View {
-        ScrollView {
+        ExScrollView {
             VStack(alignment: .leading, spacing: Space.l) {
                 Eyebrow(collection.subtitle.text)
                 Text(collection.title.text).textStyle(.display).foregroundStyle(Palette.ink)
@@ -329,7 +326,7 @@ struct FilterSheet: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ExScrollView {
                 VStack(alignment: .leading, spacing: Space.l) {
                     group(L("filters.category")) {
                         ForEach(ActivityCategory.allCases) { c in

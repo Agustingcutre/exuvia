@@ -256,7 +256,7 @@ struct ProgramDetailView: View {
 
     var body: some View {
         let enrollment = model.state.enrollments.last { $0.programId == program.id && $0.status != .left }
-        ScrollView {
+        ExScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 VStack(alignment: .leading, spacing: Space.s) {
                     Eyebrow(L("programs.days", program.durationDays), color: Palette.accent)

@@ -16,7 +16,7 @@ struct PaywallView: View {
 
     var body: some View {
         let store = model.storeService
-        ScrollView {
+        ExScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 HStack {
                     Spacer()

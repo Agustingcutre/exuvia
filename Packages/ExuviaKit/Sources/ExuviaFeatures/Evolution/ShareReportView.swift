@@ -42,13 +42,9 @@ struct ShareReportView: View {
     var body: some View {
         let snapshot = model.reportSnapshot(period)
         NavigationStack {
-            ScrollView {
+            ExScrollView {
                 VStack(spacing: Space.l) {
-                    Picker("", selection: $period) {
-                        Text(L("report.week")).tag(ReportPeriod.week)
-                        Text(L("report.month")).tag(ReportPeriod.month)
-                    }
-                    .pickerStyle(.segmented)
+                    ExSegmented(selection: $period, options: [(ReportPeriod.week, L("report.week")), (ReportPeriod.month, L("report.month"))])
 
                     ReportCard(snapshot: snapshot, staticOrganism: false)
                         .frame(width: 320, height: 568)
@@ -95,11 +91,6 @@ public struct ReportCard: View {
 
     public var body: some View {
         ZStack {
-            Palette.obsidian
-            EvolutionOrganism(OrganismParameters(snapshot.evolution), animated: !staticOrganism, fixedTime: staticOrganism ? 4 : nil)
-                .frame(width: 420, height: 420)
-                .opacity(0.9)
-                .offset(x: 90, y: 40)
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
                     ExuviaMark(lineColor: Palette.bone, seedColor: Palette.growth).frame(width: 22, height: 22)
@@ -134,6 +125,18 @@ public struct ReportCard: View {
                 }
             }
             .padding(28)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            // The organism bleeds off the edge without widening the card.
+            Rectangle().fill(Palette.obsidian)
+                .overlay {
+                    EvolutionOrganism(OrganismParameters(snapshot.evolution), animated: !staticOrganism, fixedTime: staticOrganism ? 4 : nil)
+                        .frame(width: 420, height: 420)
+                        .opacity(0.9)
+                        .offset(x: 90, y: 40)
+                }
+                .clipped()
         }
     }
 

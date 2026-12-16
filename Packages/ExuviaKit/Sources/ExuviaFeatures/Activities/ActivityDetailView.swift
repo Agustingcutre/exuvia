@@ -8,11 +8,10 @@ struct ActivityDetailView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        ScrollView {
+        ExScrollView {
             ActivityDetailContent(activity: activity)
                 .padding(.bottom, 140)
         }
-        .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
         .exScreenBackground()
         .safeAreaInset(edge: .bottom) {
@@ -205,7 +204,7 @@ struct SessionGeneratorView: View {
     @State private var failed = false
 
     var body: some View {
-        ScrollView {
+        ExScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 VStack(alignment: .leading, spacing: Space.s) {
                     Eyebrow(L("generator.eyebrow"), color: Palette.accent)

@@ -47,11 +47,13 @@ public struct ExuviaSeed: Shape {
 
 /// The full mark, composable at any size.
 public struct ExuviaMark: View {
-    var lineColor: Color
+    var lineColor: Color?
     var seedColor: Color
     var lineWidthRatio: CGFloat
+    @Environment(\.colorScheme) private var scheme
 
-    public init(lineColor: Color = Palette.bone, seedColor: Color = Palette.growth, lineWidthRatio: CGFloat = 0.045) {
+    /// `lineColor` nil adapts to the color scheme (Bone on dark, Obsidian on light).
+    public init(lineColor: Color? = nil, seedColor: Color = Palette.growth, lineWidthRatio: CGFloat = 0.045) {
         self.lineColor = lineColor
         self.seedColor = seedColor
         self.lineWidthRatio = lineWidthRatio
@@ -62,8 +64,8 @@ public struct ExuviaMark: View {
             let s = min(geo.size.width, geo.size.height)
             ZStack {
                 ExuviaShell()
-                    .stroke(lineColor, style: StrokeStyle(lineWidth: max(1, s * lineWidthRatio), lineCap: .round, lineJoin: .round))
-                ExuviaSeed().fill(seedColor)
+                    .stroke(lineColor ?? (scheme == .dark ? Palette.bone : Palette.obsidian), style: StrokeStyle(lineWidth: max(1, s * lineWidthRatio), lineCap: .round, lineJoin: .round))
+                ExuviaSeed().fill(scheme == .light && seedColor == Palette.growth ? Palette.growth600 : seedColor)
             }
             .frame(width: geo.size.width, height: geo.size.height)
         }

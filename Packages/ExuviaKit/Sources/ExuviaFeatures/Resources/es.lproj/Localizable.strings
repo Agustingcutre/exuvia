@@ -29,7 +29,8 @@
 "activity.sequence.title" = "%ld movimientos";
 "activity.start" = "Empezar · %@";
 "activity.startOffline" = "Empezar con OFFLINE · %@";
-"activity.startOffline.short" = "Con OFFLINE";
+"activity.startOffline.a11y" = "Empezar con OFFLINE";
+"activity.startOffline.short" = "OFFLINE";
 
 /* appearance */
 "appearance.dark" = "Oscura";
@@ -251,6 +252,7 @@
 "offline.restrictions.explain" = "Con permiso de Tiempo de uso, OFFLINE pausa las apps que elijas hasta que termine la sesión.";
 "offline.restrictions.none" = "No hay apps elegidas. Las sesiones serán voluntarias.";
 "offline.restrictions.selected" = "En pausa durante las sesiones: %@";
+"offline.restrictions.someSelected" = "Las apps que elegiste se pausan durante las sesiones.";
 "offline.restrictions.summary" = "%ld apps, %ld categorías";
 "offline.start" = "Pasar a OFFLINE · %@";
 "offline.status.enforced" = "Las apps elegidas están en pausa";
@@ -274,7 +276,7 @@
 "onboarding.body.title" = "Para sugerirte lo adecuado.";
 "onboarding.commitment.categories" = "¿Qué te atrae más?";
 "onboarding.commitment.eyebrow" = "Tu compromiso";
-"onboarding.commitment.perDay" = "al día";
+"onboarding.commitment.perDay" = "min al día";
 "onboarding.commitment.reminderTime" = "Hora";
 "onboarding.commitment.reminders" = "Un recordatorio diario, amable";
 "onboarding.commitment.remindersNote" = "Como mucho una notificación al día. Nunca para engancharte a la app.";
@@ -515,7 +517,7 @@
 "screentime.baseline" = "Punto de partida (declarado)";
 "screentime.checkin" = "Guardar registro";
 "screentime.checkin.question" = "¿Cuánto usaste el móvil ayer?";
-"screentime.estimate" = "Último registro (declarado)";
+"screentime.estimate" = "Reducción diaria estimada (declarada)";
 "screentime.explain" = "EXUVIA no lee tus datos de Tiempo de uso. Estas cifras salen de lo que nos cuentas, así que son estimaciones.";
 "screentime.eyebrow" = "Tiempo de pantalla";
 "screentime.target" = "Tu objetivo";

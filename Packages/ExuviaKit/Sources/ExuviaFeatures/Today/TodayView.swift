@@ -10,11 +10,10 @@ struct TodayView: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        ScrollView {
+        ExScrollView {
             TodayContent()
                 .padding(.bottom, Space.xxl)
         }
-        .scrollIndicators(.hidden)
         .exScreenBackground()
         .exHideNavigationBar()
     }
@@ -117,7 +116,7 @@ struct TodayContent: View {
     }
 
     private var greeting: String {
-        switch DayPart(date: model.now) {
+        switch DayPart(date: model.now, calendar: model.calendar) {
         case .morning: return L("today.greeting.morning")
         case .midday, .afternoon: return L("today.greeting.afternoon")
         case .evening: return L("today.greeting.evening")
@@ -132,19 +131,21 @@ struct FeaturedRecommendation: View {
     let recommendation: Recommendation
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         let activity = recommendation.activity
+        let fade = scheme == .dark ? Palette.obsidian.opacity(0.75) : Palette.bone50.opacity(0.9)
         VStack(alignment: .leading, spacing: 0) {
             NavigationLink(value: activity) {
                 ZStack(alignment: .bottomLeading) {
                     CoverArt(category: activity.category, seed: activity.artSeed)
                         .frame(height: 210)
-                    LinearGradient(colors: [.clear, Palette.obsidian.opacity(0.75)], startPoint: .center, endPoint: .bottom)
+                    LinearGradient(colors: [.clear, fade], startPoint: .center, endPoint: .bottom)
                     VStack(alignment: .leading, spacing: Space.xxs) {
                         Text("\(activity.category.title) · \(Format.duration(minutes: activity.minutes))")
-                            .textStyle(.eyebrow).foregroundStyle(Palette.bone.opacity(0.8))
-                        Text(activity.title.text).textStyle(.title).foregroundStyle(Palette.bone)
+                            .textStyle(.eyebrow).foregroundStyle(Palette.inkSecondary)
+                        Text(activity.title.text).textStyle(.title).foregroundStyle(Palette.ink)
                             .multilineTextAlignment(.leading)
                     }
                     .padding(Space.l)
@@ -169,9 +170,10 @@ struct FeaturedRecommendation: View {
                     Button(L("common.start")) { router.startActivity(activity, model: model) }
                         .buttonStyle(.exPrimary)
                     Button { router.startActivity(activity, withOffline: true, model: model) } label: {
-                        Label(L("activity.startOffline.short"), systemImage: "moon.zzz")
+                        Label(L("activity.startOffline.short"), systemImage: "moon.zzz").lineLimit(1)
                     }
                     .buttonStyle(ExButtonStyle(.secondary, fullWidth: false))
+                    .accessibilityLabel(L("activity.startOffline.a11y"))
                 }
             }
             .padding(Space.m)
@@ -191,7 +193,7 @@ struct OfflineQuickStart: View {
         if model.activeOffline == nil {
             VStack(alignment: .leading, spacing: Space.m) {
                 SectionHeader(eyebrow: L("tab.offline"), title: L("today.offline.title"))
-                ScrollView(.horizontal) {
+                ExScrollView(.horizontal) {
                     HStack(spacing: Space.s) {
                         ForEach([OfflineModeKind.focus, .body, .nature, .social, .create, .sleep]) { mode in
                             Button { router.route = .offlineSetup(mode, activity: nil) } label: {
@@ -210,7 +212,6 @@ struct OfflineQuickStart: View {
                         }
                     }
                 }
-                .scrollIndicators(.hidden)
             }
         }
     }
@@ -223,16 +224,16 @@ struct ActiveOfflineBanner: View {
 
     var body: some View {
         Button(action: action) {
-            TimelineView(.periodic(from: .now, by: 1)) { context in
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
                 HStack(spacing: Space.m) {
-                    ProgressArc(progress: session.progress(at: context.date), lineWidth: 2).frame(width: 40, height: 40)
+                    ProgressArc(progress: session.progress(at: model.now), lineWidth: 2).frame(width: 40, height: 40)
                         .overlay(OfflineModeGlyph(session.mode).foregroundStyle(Palette.accent).padding(11))
                     VStack(alignment: .leading, spacing: 2) {
                         Eyebrow(L("offline.active.eyebrow"), color: Palette.accent)
                         Text(session.intention.isEmpty ? session.mode.title : session.intention).textStyle(.headline).foregroundStyle(Palette.ink).lineLimit(1)
                     }
                     Spacer()
-                    Text(Format.clock(session.remaining(at: context.date))).font(.system(size: 22, weight: .light)).monospacedDigit().foregroundStyle(Palette.ink)
+                    Text(Format.clock(session.remaining(at: model.now))).font(.system(size: 22, weight: .light)).monospacedDigit().foregroundStyle(Palette.ink)
                 }
                 .padding(Space.m)
                 .background(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).fill(Palette.forestSurface))

@@ -10,11 +10,10 @@ struct EvolutionView: View {
     @State private var newRitual = false
 
     var body: some View {
-        ScrollView {
+        ExScrollView {
             EvolutionContent(contemplating: $contemplating, showsShare: $showsShare, editingRitual: $editingRitual, newRitual: $newRitual)
                 .padding(.bottom, Space.xxl)
         }
-        .scrollIndicators(.hidden)
         .exScreenBackground()
         .exHideNavigationBar()
         .navigationDestination(for: TransformationProgram.self) { ProgramDetailView(program: $0) }
@@ -56,12 +55,16 @@ struct EvolutionContent: View {
                     VStack(alignment: .leading, spacing: Space.xxs) {
                         Text(L("evolution.stageNumber", evolution.stage.rawValue + 1)).textStyle(.eyebrow).foregroundStyle(Palette.accent)
                         Text(evolution.stage.title).textStyle(.hero).foregroundStyle(Palette.ink)
+                            .lineLimit(1).minimumScaleFactor(0.55)
                     }
+                    .layoutPriority(1)
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
                         Numeral("\(evolution.totalActiveDays)", size: 40, weight: .light).foregroundStyle(Palette.ink)
                         Text(L("evolution.activeDays")).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
+                            .multilineTextAlignment(.trailing)
                     }
+                    .frame(maxWidth: 130, alignment: .trailing)
                 }
                 Text(evolution.stage.meaning).textStyle(.body).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 StageTrack(stage: evolution.stage, progress: evolution.stageProgress)
@@ -116,15 +119,9 @@ struct TimeBankSection: View {
         let summary = range == .week ? model.weekBank : model.timeBank(TimeBank.month(containing: model.now))
         let previous = range == .week ? model.previousWeekBank : model.timeBank(TimeBank.month(containing: Calendar.current.date(byAdding: .month, value: -1, to: model.now) ?? model.now))
         VStack(alignment: .leading, spacing: Space.l) {
-            HStack(alignment: .lastTextBaseline) {
-                SectionHeader(eyebrow: L("timebank.eyebrow"), title: L("timebank.title"))
-                Picker("", selection: $range) {
-                    Text(L("timebank.week")).tag(BankRange.week)
-                    Text(L("timebank.month")).tag(BankRange.month)
-                }
-                .pickerStyle(.segmented)
-                .frame(width: 150)
-            }
+            SectionHeader(eyebrow: L("timebank.eyebrow"), title: L("timebank.title"))
+            ExSegmented(selection: $range, options: [(BankRange.week, L("timebank.week")), (BankRange.month, L("timebank.month"))])
+                .frame(width: 200)
 
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text(range == .week ? L("timebank.headline.week") : L("timebank.headline.month")).textStyle(.callout).foregroundStyle(Palette.inkSecondary)
@@ -224,18 +221,23 @@ struct BucketComposition: View {
 
 struct WeekBars: View {
     let summary: TimeBankSummary
+    @Environment(\.colorScheme) private var scheme
+
     var body: some View {
         let start = DayKey(summary.window.start)
         let days = (0..<7).map { start.adding(days: $0) }
-        Chart(days, id: \.self) { day in
+        // Plotted by index: one-letter weekday names repeat (T/T, S/S in English)
+        // and would merge as chart categories.
+        Chart(Array(days.enumerated()), id: \.offset) { index, day in
             BarMark(
-                x: .value("Day", Format.shortWeekday(day.startDate())),
+                x: .value("Day", index),
                 y: .value("Minutes", (summary.byDay[day] ?? 0) / 60),
                 width: .fixed(14)
             )
-            .foregroundStyle(Palette.growth)
+            .foregroundStyle(scheme == .dark ? Palette.growth : Palette.growth600)
             .clipShape(Capsule())
         }
+        .chartXScale(domain: -0.5...6.5)
         .chartYAxis {
             AxisMarks(position: .trailing) { _ in
                 AxisGridLine().foregroundStyle(Palette.hairline)
@@ -243,7 +245,15 @@ struct WeekBars: View {
             }
         }
         .chartXAxis {
-            AxisMarks { _ in AxisValueLabel().font(.system(size: 10, weight: .semibold)).foregroundStyle(Palette.inkSecondary) }
+            AxisMarks(values: Array(0..<7)) { value in
+                AxisValueLabel {
+                    if let i = value.as(Int.self), days.indices.contains(i) {
+                        Text(Format.shortWeekday(days[i].startDate()))
+                    }
+                }
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Palette.inkSecondary)
+            }
         }
         .accessibilityLabel(L("timebank.chart.a11y"))
     }
@@ -269,7 +279,7 @@ struct ScreenTimeSection: View {
         if let reference = model.state.screenTime {
             VStack(alignment: .leading, spacing: Space.m) {
                 SectionHeader(eyebrow: L("screentime.eyebrow"), title: L("screentime.title"))
-                HStack(alignment: .top, spacing: Space.xl) {
+                HStack(alignment: .top, spacing: Space.m) {
                     value(Format.duration(minutes: reference.declaredDailyMinutes), L("screentime.baseline"))
                     value(Format.duration(minutes: reference.targetDailyMinutes), L("screentime.target"))
                     if let estimate = ScreenTimeMath.estimatedDailyReduction(baseline: reference.declaredDailyMinutes, checkIns: model.state.screenTimeCheckIns) {
@@ -296,8 +306,10 @@ struct ScreenTimeSection: View {
     private func value(_ v: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(v).font(.system(size: 22, weight: .light)).monospacedDigit().foregroundStyle(Palette.ink)
-            Text(label).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
+                .lineLimit(1).minimumScaleFactor(0.7)
+            Text(label).textStyle(.caption).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 }

@@ -191,12 +191,15 @@ extension String {
 /// Slow concentric breathing form. 5.5 breaths per minute by default.
 public struct BreathingOrb: View {
     var progress: Double
-    var tint: Color
+    var tint: Color?
     var breathsPerMinute: Double
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
 
-    public init(progress: Double, tint: Color = Palette.growth, breathsPerMinute: Double = 5.5) {
+    var showsCore: Bool
+
+    public init(progress: Double, tint: Color? = nil, breathsPerMinute: Double = 5.5, showsCore: Bool = true) {
+        self.showsCore = showsCore
         self.progress = progress
         self.tint = tint
         self.breathsPerMinute = breathsPerMinute
@@ -211,6 +214,9 @@ public struct BreathingOrb: View {
                 let period = 60 / breathsPerMinute
                 let b = 0.5 + 0.5 * sin(t * 2 * .pi / period)
                 let ink = scheme == .dark ? Palette.bone : Palette.obsidian
+                // Growth green is too pale on Bone: light mode uses the deep forest accent.
+                let tint = self.tint ?? (scheme == .dark ? Palette.growth : Palette.growth600)
+                let layerOpacity = scheme == .dark ? 0.5 : 0.8
                 // Progress ring as a ring of 120 fine ticks.
                 for i in 0..<120 {
                     let f = Double(i) / 120
@@ -232,8 +238,9 @@ public struct BreathingOrb: View {
                         k == 0 ? path.move(to: pt) : path.addLine(to: pt)
                     }
                     path.closeSubpath()
-                    context.stroke(path, with: .color(tint.opacity(0.5 - f * 0.07)), lineWidth: 0.9)
+                    context.stroke(path, with: .color(tint.opacity(layerOpacity - f * 0.07)), lineWidth: 0.9)
                 }
+                guard showsCore else { return }
                 let core = R * (0.08 + 0.03 * b)
                 context.fill(Path(ellipseIn: CGRect(x: c.x - core, y: c.y - core, width: core * 2, height: core * 2)), with: .color(tint))
             }

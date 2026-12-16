@@ -29,7 +29,8 @@
 "activity.sequence.title" = "%ld movements";
 "activity.start" = "Start · %@";
 "activity.startOffline" = "Start with OFFLINE · %@";
-"activity.startOffline.short" = "With OFFLINE";
+"activity.startOffline.a11y" = "Start with OFFLINE";
+"activity.startOffline.short" = "OFFLINE";
 
 /* appearance */
 "appearance.dark" = "Dark";
@@ -138,7 +139,7 @@
 
 /* generator */
 "generator.build" = "Build session";
-"generator.explain" = "Sessions are assembled with fixed rules from reviewed-format exercises: warm-up, main block and cool-down, respecting your limitations.";
+"generator.explain" = "Built with fixed rules from library exercises: warm-up, main block and cool-down, always respecting your limitations.";
 "generator.eyebrow" = "Made for you";
 "generator.failed" = "Not enough suitable exercises for that combination. Try another focus or more time.";
 "generator.subtitle" = "Choose time, focus and equipment. We assemble it from the library.";
@@ -251,6 +252,7 @@
 "offline.restrictions.explain" = "With Screen Time permission, OFFLINE pauses the apps you pick until the session ends.";
 "offline.restrictions.none" = "No apps selected. Sessions will be voluntary.";
 "offline.restrictions.selected" = "Paused during sessions: %@";
+"offline.restrictions.someSelected" = "Your chosen apps pause during sessions.";
 "offline.restrictions.summary" = "%ld apps, %ld categories";
 "offline.start" = "Go OFFLINE · %@";
 "offline.status.enforced" = "Chosen apps are paused";
@@ -274,7 +276,7 @@
 "onboarding.body.title" = "So we suggest the right things.";
 "onboarding.commitment.categories" = "What appeals to you most?";
 "onboarding.commitment.eyebrow" = "Your commitment";
-"onboarding.commitment.perDay" = "a day";
+"onboarding.commitment.perDay" = "min a day";
 "onboarding.commitment.reminderTime" = "Time";
 "onboarding.commitment.reminders" = "A gentle daily reminder";
 "onboarding.commitment.remindersNote" = "One notification a day at most. Never to pull you back into the app.";
@@ -515,7 +517,7 @@
 "screentime.baseline" = "Starting point (declared)";
 "screentime.checkin" = "Save check-in";
 "screentime.checkin.question" = "How much were you on your phone yesterday?";
-"screentime.estimate" = "Latest check-in (declared)";
+"screentime.estimate" = "Estimated daily reduction (declared)";
 "screentime.explain" = "EXUVIA doesn’t read your Screen Time data. These numbers come from what you tell us, so they are estimates.";
 "screentime.eyebrow" = "Screen time";
 "screentime.target" = "Your target";

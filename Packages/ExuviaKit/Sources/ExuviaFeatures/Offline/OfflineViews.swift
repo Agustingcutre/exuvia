@@ -6,10 +6,9 @@ import ExuviaDesign
 
 struct OfflineHomeView: View {
     var body: some View {
-        ScrollView {
+        ExScrollView {
             OfflineHomeContent().padding(.bottom, Space.xxl)
         }
-        .scrollIndicators(.hidden)
         .exScreenBackground()
         .exHideNavigationBar()
     }
@@ -105,7 +104,7 @@ struct RestrictionSettingsSection: View {
             Eyebrow(L("offline.restrictions"))
             switch permission {
             case .approved:
-                Text(model.restrictions.hasSelection ? L("offline.restrictions.selected", selectionSummary) : L("offline.restrictions.none"))
+                Text(model.restrictions.hasSelection ? (selectionSummary.isEmpty ? L("offline.restrictions.someSelected") : L("offline.restrictions.selected", selectionSummary)) : L("offline.restrictions.none"))
                     .textStyle(.callout).foregroundStyle(Palette.ink)
                 Button(model.restrictions.hasSelection ? L("offline.restrictions.edit") : L("offline.restrictions.choose")) { showsPicker = true }
                     .buttonStyle(ExButtonStyle(.secondary, fullWidth: false))
@@ -190,12 +189,11 @@ struct OfflineSetupView: View {
             .padding(.horizontal, Space.margin)
             .padding(.top, Space.s)
 
-            ScrollView {
+            ExScrollView {
                 OfflineSetupContent(mode: $mode, minutes: $minutes, intention: $intention, showsPicker: $showsPicker)
                     .padding(.horizontal, Space.margin)
                     .padding(.bottom, Space.xl)
             }
-            .scrollIndicators(.hidden)
             .scrollDismissesKeyboard(.interactively)
 
             Button {
@@ -247,14 +245,13 @@ struct OfflineSetupContent: View {
             }
             .padding(.top, Space.l)
 
-            ScrollView(.horizontal) {
+            ExScrollView(.horizontal) {
                 HStack(spacing: Space.xs) {
                     ForEach(OfflineModeKind.allCases) { m in
                         Chip(m.title, isSelected: mode == m) { mode = m; model.haptics.play(.tap) }
                     }
                 }
             }
-            .scrollIndicators(.hidden)
 
             VStack(alignment: .leading, spacing: Space.s) {
                 HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
@@ -274,7 +271,7 @@ struct OfflineSetupContent: View {
 
             VStack(alignment: .leading, spacing: Space.s) {
                 Eyebrow(L("offline.intention"))
-                TextField(L("offline.intention.placeholder.\(mode.rawValue)"), text: $intention)
+                ExTextField(L("offline.intention.placeholder.\(mode.rawValue)"), text: $intention)
                     .textStyle(.title)
                     .foregroundStyle(Palette.ink)
                     .padding(.vertical, Space.s)
@@ -340,8 +337,9 @@ struct OfflineRunning: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            let now = context.date
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            // The timeline only schedules redraws; time always comes from the app clock.
+            let now = model.now
             VStack(spacing: Space.l) {
                 HStack {
                     IconButton("chevron.down", label: L("offline.minimize")) { dismiss() }
@@ -352,7 +350,7 @@ struct OfflineRunning: View {
                 }
                 Spacer(minLength: 0)
                 ZStack {
-                    BreathingOrb(progress: session.progress(at: now))
+                    BreathingOrb(progress: session.progress(at: now), showsCore: false)
                         .frame(width: 300, height: 300)
                     VStack(spacing: Space.xxs) {
                         Numeral(Format.clock(session.remaining(at: now)), size: 56, weight: .ultraLight)
@@ -406,7 +404,7 @@ struct OfflineCompleteView: View {
     @State private var mood: Int?
 
     var body: some View {
-        ScrollView {
+        ExScrollView {
             VStack(alignment: .leading, spacing: Space.xl) {
                 EvolutionOrganism(OrganismParameters(model.evolution))
                     .frame(height: 220).frame(maxWidth: .infinity)
@@ -437,8 +435,7 @@ struct OfflineCompleteView: View {
                 }
                 VStack(alignment: .leading, spacing: Space.s) {
                     Eyebrow(L("offline.done.reflection"))
-                    TextField(L("offline.done.reflection.placeholder"), text: $note, axis: .vertical)
-                        .lineLimit(3...6)
+                    ExTextField(L("offline.done.reflection.placeholder"), text: $note, multiline: true)
                         .textStyle(.body)
                         .padding(Space.m)
                         .background(RoundedRectangle(cornerRadius: Radius.m, style: .continuous).fill(Palette.surface))

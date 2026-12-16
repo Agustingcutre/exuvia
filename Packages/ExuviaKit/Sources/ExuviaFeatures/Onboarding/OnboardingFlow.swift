@@ -77,7 +77,7 @@ struct StageLayout<Content: View, Footer: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ScrollView {
+            ExScrollView {
                 VStack(alignment: .leading, spacing: Space.l) {
                     VStack(alignment: .leading, spacing: Space.s) {
                         Eyebrow(eyebrow)
@@ -92,7 +92,6 @@ struct StageLayout<Content: View, Footer: View>: View {
                 .padding(.horizontal, Space.margin)
                 .padding(.bottom, Space.xl)
             }
-            .scrollIndicators(.hidden)
             VStack(spacing: Space.xs) { footer }
                 .padding(.horizontal, Space.margin)
                 .padding(.bottom, Space.m)
@@ -105,6 +104,8 @@ struct StageLayout<Content: View, Footer: View>: View {
 struct ManifestoStage: View {
     let next: () -> Void
     @State private var reveal = 0
+    @Environment(\.exStaticRendering) private var isStatic
+    private var shown: Int { isStatic ? 3 : reveal }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -112,22 +113,22 @@ struct ManifestoStage: View {
             Spacer(minLength: Space.l)
             EvolutionOrganism(OrganismParameters(stage: .awakening, stageProgress: 0.6, balance: [:], vitality: 1, seed: 11))
                 .frame(height: 320)
-                .opacity(reveal >= 1 ? 1 : 0)
-                .scaleEffect(reveal >= 1 ? 1 : 0.9)
+                .opacity(shown >= 1 ? 1 : 0)
+                .scaleEffect(shown >= 1 ? 1 : 0.9)
             Spacer(minLength: Space.l)
             VStack(alignment: .leading, spacing: Space.m) {
                 Wordmark(size: 15)
-                    .opacity(reveal >= 2 ? 1 : 0)
+                    .opacity(shown >= 2 ? 1 : 0)
                 Text(L("onboarding.manifesto.title"))
                     .textStyle(.hero)
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                    .opacity(reveal >= 2 ? 1 : 0)
+                    .opacity(shown >= 2 ? 1 : 0)
                 Text(L("onboarding.manifesto.body"))
                     .textStyle(.body)
                     .foregroundStyle(Palette.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .opacity(reveal >= 3 ? 1 : 0)
+                    .opacity(shown >= 3 ? 1 : 0)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, Space.margin)
@@ -136,7 +137,7 @@ struct ManifestoStage: View {
                 .padding(.horizontal, Space.margin)
                 .padding(.top, Space.xl)
                 .padding(.bottom, Space.m)
-                .opacity(reveal >= 3 ? 1 : 0)
+                .opacity(shown >= 3 ? 1 : 0)
         }
         .onAppear {
             guard reveal == 0 else { return }

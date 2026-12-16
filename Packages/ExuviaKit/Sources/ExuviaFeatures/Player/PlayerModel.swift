@@ -139,4 +139,8 @@ final class PlayerModel {
     }
 
     var exerciseOrdinal: Int { plan.exerciseOrdinals[state.segmentIndex] ?? plan.exerciseOrdinals.filter { $0.key <= state.segmentIndex }.max { $0.key < $1.key }?.value ?? 1 }
+
+    // MARK: Snapshot support (ExuviaSnapshots only; no effect on the running app)
+    func syncForSnapshot(now: Date) { self.now = now }
+    func setFinishedForSnapshot(_ session: ActivitySession) { finishedSession = session }
 }
