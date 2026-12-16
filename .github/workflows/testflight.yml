@@ -1,0 +1,103 @@
+# Archives EXUVIA, signs it in the cloud and uploads the build to TestFlight.
+# MANUAL ONLY: it runs when the owner presses "Run workflow" in GitHub Actions.
+# It uploads to App Store Connect (TestFlight testing); it never submits the app
+# for App Store review and never changes prices or products.
+#
+# Required repository secrets (Settings › Secrets and variables › Actions):
+#   APPLE_TEAM_ID          Apple Developer team ID (10 characters)
+#   ASC_KEY_ID             App Store Connect API key ID
+#   ASC_ISSUER_ID          App Store Connect issuer ID
+#   ASC_KEY_P8_BASE64      the .p8 key file, base64-encoded (base64 -i AuthKey_XXXX.p8)
+# See docs/CI.md for how to create them.
+name: TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      family_controls:
+        description: "Include Family Controls (only once Apple has approved it for distribution)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        run: |
+          missing=0
+          for v in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret for $v (see docs/CI.md)"; missing=1; }
+          done
+          exit $missing
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          command -v xcodegen >/dev/null || brew install xcodegen
+
+      - name: Write API key
+        run: |
+          # `runner.temp` cannot be used in job-level env, so paths are set here.
+          echo "ARCHIVE=$RUNNER_TEMP/Exuvia.xcarchive" >> "$GITHUB_ENV"
+          echo "KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+          KEY_PATH="$RUNNER_TEMP/AuthKey.p8"
+          printf '%s' "$ASC_KEY_P8_BASE64" | base64 --decode > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+
+      - name: Unit tests
+        run: swift test --package-path Packages/ExuviaKit
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Archive
+        run: |
+          EXTRA=()
+          if [ "${{ inputs.family_controls }}" != "true" ]; then
+            # Until Apple approves the distribution entitlement, ship without it:
+            # OFFLINE then works in voluntary mode and the UI says so.
+            EXTRA+=(CODE_SIGN_ENTITLEMENTS=Config/AppGroupOnly.entitlements)
+          fi
+          xcodebuild archive -project Exuvia.xcodeproj -scheme Exuvia \
+            -configuration Release -destination "generic/platform=iOS" \
+            -archivePath "$ARCHIVE" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            "${EXTRA[@]+"${EXTRA[@]}"}"
+
+      - name: Upload to TestFlight
+        run: |
+          cp Config/ExportOptions-TestFlight.plist "$RUNNER_TEMP/ExportOptions.plist"
+          plutil -replace teamID -string "$TEAM_ID" "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive \
+            -archivePath "$ARCHIVE" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Remove API key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"

@@ -8,10 +8,11 @@ EXUVIA, app iOS (SwiftUI, iOS 17+). Filosofía: *cuanto menos la uses, más vive
 - `scripts/swiftpm.sh test` / `build` / `catalyst` — `swift` con los workarounds del toolchain (ver abajo).
 - `Packages/ExuviaKit/.build/debug/ExuviaSnapshots <dir> [--quick] [--only nombre]` — renderiza pantallas a PNG.
 - `python3 scripts/check_strings.py` — claves de UI completas en EN y ES.
-- Con Xcode: `xcodegen generate` y luego `xcodebuild test -scheme Exuvia -destination 'platform=iOS Simulator,name=iPhone 16'`.
+- Sin Xcode, iOS real: `.github/workflows/ios.yml` (compila, tests en simulador, capturas) y `testflight.yml` (manual). Ver `docs/CI.md`.
+- Con Xcode: `xcodegen generate`; tests en iOS con `xcodebuild test -scheme ExuviaKit-Package` dentro de `Packages/ExuviaKit`.
 
 ## Toolchain de esta máquina
-Solo Command Line Tools (sin Xcode, sin simulador). Dos defectos del CLT se esquivan en `scripts/swiftpm.sh` **sin tocar archivos del sistema**: interfaces privadas obsoletas de PackageDescription (`SWIFTPM_CUSTOM_LIBS_DIR`) y un `module.modulemap` duplicado (overlay VFS). No “arregles” el sistema borrando esos archivos.
+Solo Command Line Tools (sin Xcode, sin simulador), y el propietario no puede instalar Xcode en ella: todo lo que necesite el SDK de iOS va por GitHub Actions. Dos defectos del CLT se esquivan en `scripts/swiftpm.sh` **sin tocar archivos del sistema**: interfaces privadas obsoletas de PackageDescription (`SWIFTPM_CUSTOM_LIBS_DIR`) y un `module.modulemap` duplicado (overlay VFS). No “arregles” el sistema borrando esos archivos.
 
 ## Arquitectura (resumen)
 - `ExuviaCore`: puro Foundation, determinista, testeado. Toda mutación de progreso pasa por `ProgressLedger` (idempotente por id de origen). El tiempo se deriva de fechas de referencia, nunca de contadores.

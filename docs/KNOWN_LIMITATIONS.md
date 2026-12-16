@@ -1,7 +1,7 @@
 # Limitaciones conocidas
 
 ## Del entorno de desarrollo
-1. **Sin Xcode ni simulador**: la app no se ha ejecutado en iOS. El target de app, las extensiones y el asset catalog no se han compilado con el SDK de iOS. La extensión de Shield (`ManagedSettingsUI`) no se ha podido comprobar por tipos.
+1. **Sin Xcode ni simulador, y sin poder instalarlos** (poco espacio; la Mac no se va a cambiar). Toda compilación iOS va por GitHub Actions ([CI.md](CI.md)), cuyos flujos aún no se han ejecutado. La app no se ha ejecutado en iOS. El target de app, las extensiones y el asset catalog no se han compilado con el SDK de iOS. La extensión de Shield (`ManagedSettingsUI`) no se ha podido comprobar por tipos.
 2. **Snapshots ≠ iOS**: renderizados en macOS con `ImageRenderer`; fuentes, safe areas y controles nativos difieren. Perfil y editor de rituales (Form) no auditados visualmente.
 3. Command Line Tools con dos defectos esquivados en `scripts/swiftpm.sh` (no se tocaron archivos del sistema).
 

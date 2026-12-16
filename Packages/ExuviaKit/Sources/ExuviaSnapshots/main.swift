@@ -10,6 +10,8 @@
 // only here. It is never compiled into the app.
 //
 // Usage: scripts/swiftpm.sh run ExuviaSnapshots [outputDir] [--only name] [--quick]
+
+#if os(macOS)
 // Requires a debug build (`@testable import`).
 
 import Foundation
@@ -317,3 +319,9 @@ func main() {
 }
 
 MainActor.assumeIsolated { main() }
+
+#else
+// ImageRenderer + AppKit export only exist here on macOS; on iOS the target builds as a no-op
+// so `xcodebuild -scheme ExuviaKit-Package` works for an iOS destination.
+print("ExuviaSnapshots runs on macOS only.")
+#endif

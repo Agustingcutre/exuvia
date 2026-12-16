@@ -15,3 +15,4 @@ Exuvia.xcodeproj/
 App/Info.plist
 Extensions/*/Info.plist
 Packages/ExuviaKit/snapshots-tmp/
+build/

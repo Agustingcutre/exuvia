@@ -35,7 +35,7 @@ open Exuvia.xcodeproj
 
 Selecciona tu equipo en *Signing & Capabilities* (los tres targets), elige un iPhone y ejecuta. En el simulador OFFLINE funciona en modo voluntario; el bloqueo real de apps requiere un dispositivo físico (ver [docs/HANDOFF.md](docs/HANDOFF.md)).
 
-Sin Xcode (solo Command Line Tools) puedes verificar el núcleo:
+**Sin Xcode** (el caso de esta Mac): la app se compila, se prueba en un simulador de iPhone y se sube a TestFlight desde GitHub Actions. Ver [docs/CI.md](docs/CI.md). En local, sin Xcode, puedes verificar el núcleo:
 
 ```bash
 scripts/verify.sh
@@ -51,12 +51,14 @@ Packages/ExuviaKit/     Todo el producto, modular:
   ExuviaDesign          sistema de diseño, marca, organismo generativo de Evolución
   ExuviaFeatures        pantallas, AppModel, servicios de plataforma, localización EN/ES
   ExuviaSnapshots       render de pantallas a PNG para auditoría visual
+.github/workflows/      compilación iOS en la nube y subida manual a TestFlight
+Config/                 opciones de exportación y entitlements para TestFlight
 supabase/migrations/    esquema preparado (no desplegado) con RLS
-scripts/                verify.sh, swiftpm.sh, check_strings.py
+scripts/                verify.sh, swiftpm.sh, check_strings.py, ci/
 docs/                   documentación del producto, diseño, arquitectura y estado
 project.yml             proyecto Xcode (XcodeGen)
 ```
 
 ## Documentación
 
-[Visión de producto](docs/PRODUCT_VISION.md) · [Sistema de diseño](docs/DESIGN_SYSTEM.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Modelo de datos](docs/DATA_MODEL.md) · [Roadmap](docs/ROADMAP.md) · [Estado](docs/DEVELOPMENT_STATUS.md) · [Testing](docs/TESTING.md) · [Contenido](docs/CONTENT_GUIDELINES.md) · [Privacidad](docs/PRIVACY.md) · [Monetización](docs/MONETIZATION.md) · [App Store](docs/APP_STORE_CHECKLIST.md) · [Limitaciones](docs/KNOWN_LIMITATIONS.md) · [Traspaso](docs/HANDOFF.md) · [Guía para agentes](CLAUDE.md)
+[Visión de producto](docs/PRODUCT_VISION.md) · [Sistema de diseño](docs/DESIGN_SYSTEM.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Modelo de datos](docs/DATA_MODEL.md) · [Roadmap](docs/ROADMAP.md) · [Estado](docs/DEVELOPMENT_STATUS.md) · [Testing](docs/TESTING.md) · [Compilación en la nube](docs/CI.md) · [Contenido](docs/CONTENT_GUIDELINES.md) · [Privacidad](docs/PRIVACY.md) · [Monetización](docs/MONETIZATION.md) · [App Store](docs/APP_STORE_CHECKLIST.md) · [Limitaciones](docs/KNOWN_LIMITATIONS.md) · [Traspaso](docs/HANDOFF.md) · [Guía para agentes](CLAUDE.md)

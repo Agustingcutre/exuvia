@@ -25,12 +25,15 @@ Genera `en-dark`, `en-light`, `es-dark`, `es-light` (393 pt @2x). Úsalo tras cu
 - Tipografía y métricas de macOS, sin safe areas reales (se simula 54 pt arriba), sin animación.
 - Las capturas son documentación interna, no material de App Store.
 
-## Con Xcode (pendiente en esta máquina)
+## En la nube (GitHub Actions)
+`.github/workflows/ios.yml` compila para iOS, pasa los tests en un simulador de iPhone y guarda capturas reales de la primera pantalla en EN/ES × oscuro/claro. Ver [CI.md](CI.md). Aún no ejecutado.
+
+## Con Xcode (no disponible en esta máquina)
 ```bash
 xcodegen generate
 ```
 ```bash
-xcodebuild test -scheme Exuvia -destination 'platform=iOS Simulator,name=iPhone 16'
+cd Packages/ExuviaKit && xcodebuild test -scheme ExuviaKit-Package -destination 'platform=iOS Simulator,name=iPhone 16'
 ```
 
 ## Plan de prueba en dispositivo (iPhone, iOS 17+)

@@ -51,3 +51,5 @@ Fecha: 2026-12-16 · Versión 0.1.0 (build 1)
 | Supabase / sincronización | Planificada | Esquema con RLS preparado, no desplegado |
 | TRIBE | Planificada | Modelos y tablas; sin UI |
 | Widgets, Live Activity, Apple Watch, HealthKit | Planificada | |
+| Compilación iOS en la nube (GitHub Actions) | En desarrollo | Flujo escrito y revisado; nunca ejecutado (falta repositorio en GitHub) |
+| Subida a TestFlight | Pendiente de autorización externa | Cuenta de desarrollador de Apple y secretos de App Store Connect |
