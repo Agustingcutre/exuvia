@@ -1,0 +1,63 @@
+{
+  "identifier" : "6E1C1D6A-EXUV-4A11-9C0D-EXUVIAPLUS01",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_applicationInternalID" : "",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "EXUVIA_PLUS_GROUP",
+      "localizations" : [],
+      "name" : "EXUVIA PLUS",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "49.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "EXUVIA_PLUS_ANNUAL",
+          "introductoryOffer" : {
+            "internalID" : "EXUVIA_PLUS_ANNUAL_TRIAL",
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          },
+          "localizations" : [
+            { "description" : "Full library, programs and personalised sessions.", "displayName" : "EXUVIA PLUS Yearly", "locale" : "en_US" },
+            { "description" : "Biblioteca completa, programas y sesiones personalizadas.", "displayName" : "EXUVIA PLUS Anual", "locale" : "es_ES" }
+          ],
+          "productID" : "app.exuvia.plus.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "EXUVIA PLUS Annual",
+          "subscriptionGroupID" : "EXUVIA_PLUS_GROUP",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "7.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "EXUVIA_PLUS_MONTHLY",
+          "introductoryOffer" : null,
+          "localizations" : [
+            { "description" : "Full library, programs and personalised sessions.", "displayName" : "EXUVIA PLUS Monthly", "locale" : "en_US" },
+            { "description" : "Biblioteca completa, programas y sesiones personalizadas.", "displayName" : "EXUVIA PLUS Mensual", "locale" : "es_ES" }
+          ],
+          "productID" : "app.exuvia.plus.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "EXUVIA PLUS Monthly",
+          "subscriptionGroupID" : "EXUVIA_PLUS_GROUP",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : { "major" : 3, "minor" : 0 }
+}

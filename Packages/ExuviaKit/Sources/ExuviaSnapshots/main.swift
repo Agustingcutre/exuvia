@@ -287,11 +287,18 @@ func main() {
     do { library = try ContentLibrary.bundled() } catch { print("content invalid: \(error)"); exit(1) }
 
     // Brand assets
-    let icon = ImageRenderer(content: AppIconArtwork().frame(width: 1024, height: 1024))
-    icon.scale = 1
-    if let cg = icon.cgImage, let png = NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:]) {
-        try? png.write(to: out.appendingPathComponent("AppIcon-1024.png"))
+    func export(_ view: some View, _ name: String, scale: CGFloat = 1, opaque: Bool = true) {
+        let r = ImageRenderer(content: view.environment(\.colorScheme, .dark))
+        r.scale = scale
+        r.isOpaque = opaque
+        if let cg = r.cgImage, let png = NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:]) {
+            try? png.write(to: out.appendingPathComponent(name))
+        }
     }
+    export(AppIconArtwork().frame(width: 1024, height: 1024), "AppIcon-1024.png")
+    // Transparent marks for the shield extension and the launch screen (@3x of 60 pt / 84 pt).
+    export(ExuviaMark(lineColor: Palette.bone, seedColor: Palette.growth).frame(width: 60, height: 60), "ShieldMark@3x.png", scale: 3, opaque: false)
+    export(ExuviaMark(lineColor: Palette.bone, seedColor: Palette.growth).frame(width: 84, height: 84), "LaunchMark@3x.png", scale: 3, opaque: false)
 
     let variants: [(String, ColorScheme)] = quick ? [("en", .dark)] : [("en", .dark), ("es", .dark), ("en", .light), ("es", .light)]
     var count = 0, failures = 0

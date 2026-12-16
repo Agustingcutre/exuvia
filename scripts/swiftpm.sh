@@ -13,6 +13,8 @@
 # With a full Xcode installation neither problem exists and the script just calls swift.
 #
 # Usage: scripts/swiftpm.sh build | test | run ExuviaSnapshots [args]
+#        scripts/swiftpm.sh catalyst   — compiles ExuviaKit for Mac Catalyst, which type-checks the
+#                                         `#if os(iOS)` code (FamilyControls, UIKit) without an iOS SDK.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PKG="$ROOT/Packages/ExuviaKit"
@@ -49,4 +51,12 @@ fi
 
 cd "$PKG"
 CMD="$1"; shift
+if [ "$CMD" = "catalyst" ]; then
+  SDK="$(xcrun --show-sdk-path)"
+  ARCH="$(uname -m)"
+  exec swift build "${EXTRA[@]+"${EXTRA[@]}"}" --triple "$ARCH-apple-ios17.0-macabi" --build-path .build/catalyst --target ExuviaFeatures \
+    -Xswiftc -Fsystem -Xswiftc "$SDK/System/iOSSupport/System/Library/Frameworks" \
+    -Xswiftc -I -Xswiftc "$SDK/System/iOSSupport/usr/lib/swift" \
+    -Xcc -iframework -Xcc "$SDK/System/iOSSupport/System/Library/Frameworks" "$@"
+fi
 exec swift "$CMD" "${EXTRA[@]+"${EXTRA[@]}"}" "$@"
