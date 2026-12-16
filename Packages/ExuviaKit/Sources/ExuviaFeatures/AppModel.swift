@@ -426,7 +426,8 @@ public final class AppModel {
 
     /// Deletes everything stored locally and returns to onboarding.
     public func deleteAllData() async {
-        if let active = state.activeOfflineSession { await restrictions.removeRestrictions(sessionId: active.id) }
+        // Shields and the saved app selection go too, even with no session running.
+        await restrictions.resetAll()
         notifications?.cancelAll()
         try? persistence.deleteAll()
         state = AppState()

@@ -100,6 +100,12 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
         DeviceActivityCenter().stopMonitoring([Self.activityName])
         defaults.removeObject(forKey: "exuvia.offline.plannedEnd")
     }
+
+    public func resetAll() async {
+        await removeRestrictions(sessionId: nil)
+        defaults.removeObject(forKey: Self.selectionKey)
+        defaults.removeObject(forKey: "exuvia.offline.clearedByExtensionAt")
+    }
 }
 
 /// Wraps the system picker so feature code stays platform-agnostic.

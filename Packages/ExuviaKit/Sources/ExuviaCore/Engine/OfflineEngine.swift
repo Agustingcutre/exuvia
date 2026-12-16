@@ -14,6 +14,12 @@ public protocol RestrictionController: AnyObject, Sendable {
     /// Applies shields until `end`. Returns what was actually achieved.
     func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState
     func removeRestrictions(sessionId: UUID?) async
+    /// Removes shields and forgets the user's app selection (used by "Delete all data").
+    func resetAll() async
+}
+
+public extension RestrictionController {
+    func resetAll() async { await removeRestrictions(sessionId: nil) }
 }
 
 /// Used on platforms or builds without the Family Controls entitlement.
