@@ -1,0 +1,94 @@
+import Foundation
+
+/// Abstraction over the system's restriction capabilities.
+///
+/// The iOS implementation uses FamilyControls (individual authorization),
+/// ManagedSettings (shields) and DeviceActivity (a schedule whose end lets the
+/// monitor extension remove shields even if the app is not running).
+/// Implementations must never pretend to block when they cannot.
+public protocol RestrictionController: AnyObject, Sendable {
+    func currentAuthorization() -> ScreenTimePermissionState
+    func requestAuthorization() async -> ScreenTimePermissionState
+    /// True when the user selected at least one app, category or web domain.
+    var hasSelection: Bool { get }
+    /// Applies shields until `end`. Returns what was actually achieved.
+    func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState
+    func removeRestrictions(sessionId: UUID?) async
+}
+
+/// Used on platforms or builds without the Family Controls entitlement.
+/// It is explicit about the limitation: sessions are voluntary commitments.
+public final class UnavailableRestrictionController: RestrictionController, @unchecked Sendable {
+    public init() {}
+    public func currentAuthorization() -> ScreenTimePermissionState { .unavailable }
+    public func requestAuthorization() async -> ScreenTimePermissionState { .unavailable }
+    public var hasSelection: Bool { false }
+    public func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState { .voluntary }
+    public func removeRestrictions(sessionId: UUID?) async {}
+}
+
+public enum OfflineEngineError: Error, Equatable {
+    case sessionAlreadyActive
+    case invalidDuration
+}
+
+/// Pure rules for OFFLINE sessions. All modes share this single engine.
+public enum OfflineEngine {
+    public static let minimumSeconds = 5 * 60
+    public static let maximumSeconds = 12 * 3600
+    /// Sessions shorter than this when ended early are kept in history but do
+    /// not create Time Bank intervals.
+    public static let minimumCountedSeconds = 60
+
+    public static func validate(plannedSeconds: Int) throws {
+        guard (minimumSeconds...maximumSeconds).contains(plannedSeconds) else { throw OfflineEngineError.invalidDuration }
+    }
+
+    public static func start(mode: OfflineModeKind, intention: String, plannedSeconds: Int, restriction: RestrictionState, at now: Date, id: UUID = UUID()) throws -> OfflineSession {
+        try validate(plannedSeconds: plannedSeconds)
+        var session = OfflineSession(id: id, mode: mode, intention: String(intention.prefix(140)), plannedSeconds: plannedSeconds, startedAt: now, restriction: restriction)
+        session.events.append(OfflineSessionEvent(restriction == .enforced ? .restrictionsApplied : .restrictionsUnavailable, at: now))
+        return session
+    }
+
+    /// Ends a session voluntarily or on schedule. Real duration is measured, never assumed.
+    public static func finish(_ session: OfflineSession, at now: Date) -> OfflineSession {
+        guard session.status == .active else { return session }
+        var session = session
+        let end = min(now, session.plannedEnd)
+        session.endedAt = end
+        session.status = now >= session.plannedEnd ? .completed : .endedEarly
+        session.events.append(OfflineSessionEvent(session.status == .completed ? .completed : .endedEarly, at: end))
+        if session.restriction == .enforced {
+            session.events.append(OfflineSessionEvent(.restrictionsRemoved, at: end))
+        }
+        return session
+    }
+
+    public enum Reconciliation: Equatable {
+        case stillRunning(OfflineSession)
+        case finished(OfflineSession)
+        case unchanged
+    }
+
+    /// Called on every launch / foreground. Handles app termination, device
+    /// restarts and revoked authorization.
+    public static func reconcile(_ session: OfflineSession, now: Date, authorization: ScreenTimePermissionState) -> Reconciliation {
+        guard session.status == .active else { return .unchanged }
+        if now >= session.plannedEnd {
+            return .finished(finish(session, at: now))
+        }
+        var session = session
+        if session.restriction == .enforced && authorization != .approved {
+            session.restriction = .voluntary
+            session.events.append(OfflineSessionEvent(.authorizationRevoked, at: now))
+        }
+        session.events.append(OfflineSessionEvent(.resumedAfterLaunch, at: now))
+        return .stillRunning(session)
+    }
+
+    public static func countsTowardTimeBank(_ session: OfflineSession) -> Bool {
+        guard let end = session.endedAt else { return false }
+        return end.timeIntervalSince(session.startedAt) >= Double(minimumCountedSeconds)
+    }
+}

@@ -1,0 +1,7209 @@
+{
+ "schemaVersion": 1,
+ "contentVersion": "2026.12.0-dev",
+ "exercises": [
+  {
+   "id": "neck-half-circles",
+   "version": 1,
+   "name": {
+    "en": "Neck Half Circles",
+    "es": "Medios círculos de cuello"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "neck"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Slow half circles from shoulder to shoulder to release neck tension.",
+    "es": "Medios círculos lentos de hombro a hombro para liberar tensión del cuello."
+   },
+   "instructions": [
+    {
+     "en": "Drop your chin toward your chest.",
+     "es": "Lleva el mentón hacia el pecho."
+    },
+    {
+     "en": "Roll slowly from one shoulder to the other.",
+     "es": "Rueda despacio de un hombro al otro."
+    },
+    {
+     "en": "Keep your shoulders soft and low.",
+     "es": "Mantén los hombros sueltos y bajos."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Avoid rolling your head backwards.",
+     "es": "Evita llevar la cabeza hacia atrás."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "neck"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "shoulder-rolls",
+   "version": 1,
+   "name": {
+    "en": "Shoulder Rolls",
+    "es": "Rotación de hombros"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "shoulders",
+    "upper back"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Large, slow circles that wake up the shoulders and upper back.",
+    "es": "Círculos amplios y lentos que despiertan hombros y espalda alta."
+   },
+   "instructions": [
+    {
+     "en": "Lift your shoulders up toward your ears.",
+     "es": "Sube los hombros hacia las orejas."
+    },
+    {
+     "en": "Roll them back and down.",
+     "es": "Llévalos hacia atrás y abajo."
+    },
+    {
+     "en": "Halfway through, reverse the direction.",
+     "es": "A mitad de tiempo, cambia la dirección."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "cat-cow",
+   "version": 1,
+   "name": {
+    "en": "Cat–Cow",
+    "es": "Gato–vaca"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "spine"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Flowing spinal flexion and extension on hands and knees.",
+    "es": "Flexión y extensión de columna en cuadrupedia, de forma fluida."
+   },
+   "instructions": [
+    {
+     "en": "Hands under shoulders, knees under hips.",
+     "es": "Manos debajo de los hombros, rodillas debajo de la cadera."
+    },
+    {
+     "en": "Inhale, let your belly drop and look forward.",
+     "es": "Inhala, deja caer el abdomen y mira al frente."
+    },
+    {
+     "en": "Exhale, round your back and release your head.",
+     "es": "Exhala, redondea la espalda y suelta la cabeza."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 45
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Place a folded towel under your knees if needed.",
+     "es": "Coloca una toalla doblada bajo las rodillas si lo necesitas."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "open-book",
+   "version": 1,
+   "name": {
+    "en": "Open Book",
+    "es": "Libro abierto"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "thoracic spine",
+    "chest"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Side-lying rotation that opens the chest and upper spine.",
+    "es": "Rotación de costado que abre el pecho y la columna alta."
+   },
+   "instructions": [
+    {
+     "en": "Lie on your side with knees bent, arms stacked in front.",
+     "es": "Acuéstate de lado, rodillas flexionadas y brazos juntos al frente."
+    },
+    {
+     "en": "Open the top arm like a book, following it with your eyes.",
+     "es": "Abre el brazo de arriba como un libro y síguelo con la mirada."
+    },
+    {
+     "en": "Keep the knees together on the floor.",
+     "es": "Mantén las rodillas juntas en el suelo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "hip-circles",
+   "version": 1,
+   "name": {
+    "en": "Standing Hip Circles",
+    "es": "Círculos de cadera de pie"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "hips"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Controlled circles of the knee to mobilise the hip joint.",
+    "es": "Círculos controlados con la rodilla para movilizar la articulación de la cadera."
+   },
+   "instructions": [
+    {
+     "en": "Stand tall, hold a wall or chair if needed.",
+     "es": "De pie, apóyate en una pared o silla si lo necesitas."
+    },
+    {
+     "en": "Lift one knee and draw slow, wide circles.",
+     "es": "Eleva una rodilla y dibuja círculos lentos y amplios."
+    },
+    {
+     "en": "Keep your pelvis level.",
+     "es": "Mantén la pelvis nivelada."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "hips"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "worlds-greatest-stretch",
+   "version": 1,
+   "name": {
+    "en": "World's Greatest Stretch",
+    "es": "Estiramiento completo en zancada"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "hips",
+    "hamstrings",
+    "thoracic spine"
+   ],
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "A lunge with rotation that mobilises hips, hamstrings and upper back.",
+    "es": "Una zancada con rotación que moviliza cadera, isquiotibiales y espalda alta."
+   },
+   "instructions": [
+    {
+     "en": "Step into a long lunge, hands inside the front foot.",
+     "es": "Da un paso largo en zancada, manos por dentro del pie adelantado."
+    },
+    {
+     "en": "Rotate and reach the inside arm to the ceiling.",
+     "es": "Rota y lleva el brazo interior hacia el techo."
+    },
+    {
+     "en": "Return and repeat slowly.",
+     "es": "Vuelve y repite lentamente."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [
+    "kneeling-hip-flexor"
+   ],
+   "precautions": [
+    {
+     "en": "Lower the back knee to the floor for an easier version.",
+     "es": "Apoya la rodilla trasera en el suelo para una versión más fácil."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "hips",
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "butterfly-stretch",
+   "version": 1,
+   "name": {
+    "en": "Butterfly Stretch",
+    "es": "Estiramiento mariposa"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "inner thighs",
+    "hips"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Seated stretch for the inner thighs and hips.",
+    "es": "Estiramiento sentado para aductores y cadera."
+   },
+   "instructions": [
+    {
+     "en": "Sit tall and bring the soles of your feet together.",
+     "es": "Siéntate erguido y junta las plantas de los pies."
+    },
+    {
+     "en": "Let your knees fall open without forcing.",
+     "es": "Deja que las rodillas caigan hacia afuera sin forzar."
+    },
+    {
+     "en": "Relax your shoulders. Breathe naturally.",
+     "es": "Relaja los hombros. Respira con naturalidad."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 60
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "hips"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "standing-forward-fold",
+   "version": 1,
+   "name": {
+    "en": "Standing Forward Fold",
+    "es": "Flexión hacia delante de pie"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "hamstrings",
+    "back"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Hinge forward and hang to release hamstrings and back.",
+    "es": "Inclínate hacia delante y cuelga para soltar isquiotibiales y espalda."
+   },
+   "instructions": [
+    {
+     "en": "Feet hip-width apart, knees softly bent.",
+     "es": "Pies al ancho de la cadera, rodillas levemente flexionadas."
+    },
+    {
+     "en": "Fold from the hips and let your head hang.",
+     "es": "Inclínate desde la cadera y deja colgar la cabeza."
+    },
+    {
+     "en": "Roll up slowly, one vertebra at a time.",
+     "es": "Sube despacio, vértebra por vértebra."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 45
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Bend your knees more if you feel pulling in the lower back.",
+     "es": "Flexiona más las rodillas si sientes tirantez en la zona lumbar."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "kneeling-hip-flexor",
+   "version": 1,
+   "name": {
+    "en": "Kneeling Hip Flexor Stretch",
+    "es": "Estiramiento de flexores de cadera"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "hip flexors",
+    "quadriceps"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Opens the front of the hip, often tight after long sitting.",
+    "es": "Abre la parte delantera de la cadera, que suele acortarse al estar sentado."
+   },
+   "instructions": [
+    {
+     "en": "Kneel on one knee, the other foot in front.",
+     "es": "Apoya una rodilla en el suelo y el otro pie adelante."
+    },
+    {
+     "en": "Tuck your pelvis and shift gently forward.",
+     "es": "Retrovierte la pelvis y desplázate suavemente hacia delante."
+    },
+    {
+     "en": "Keep your torso tall.",
+     "es": "Mantén el torso erguido."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Use a cushion under the knee.",
+     "es": "Usa un cojín bajo la rodilla."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "childs-pose",
+   "version": 1,
+   "name": {
+    "en": "Child's Pose",
+    "es": "Postura del niño"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "back",
+    "hips"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A restful fold that lengthens the back.",
+    "es": "Una flexión de descanso que alarga la espalda."
+   },
+   "instructions": [
+    {
+     "en": "Knees wide, big toes together.",
+     "es": "Rodillas separadas, dedos gordos juntos."
+    },
+    {
+     "en": "Sit back toward your heels and reach forward.",
+     "es": "Lleva la cadera hacia los talones y estira los brazos al frente."
+    },
+    {
+     "en": "Let your forehead rest. Breathe into your back.",
+     "es": "Apoya la frente. Respira hacia la espalda."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 60
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "chest-opener",
+   "version": 1,
+   "name": {
+    "en": "Clasped Chest Opener",
+    "es": "Apertura de pecho"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "chest",
+    "shoulders"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Counteracts the rounded posture of screen time.",
+    "es": "Compensa la postura encorvada frente a las pantallas."
+   },
+   "instructions": [
+    {
+     "en": "Interlace your hands behind your back.",
+     "es": "Entrelaza las manos detrás de la espalda."
+    },
+    {
+     "en": "Draw your shoulder blades together and lift your chest.",
+     "es": "Junta las escápulas y eleva el pecho."
+    },
+    {
+     "en": "Keep your chin level.",
+     "es": "Mantén el mentón paralelo al suelo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Hold a towel between your hands if they do not reach.",
+     "es": "Sostén una toalla entre las manos si no llegan a juntarse."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "ankle-circles",
+   "version": 1,
+   "name": {
+    "en": "Ankle Circles",
+    "es": "Círculos de tobillo"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "ankles"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Gentle circles to mobilise the ankles.",
+    "es": "Círculos suaves para movilizar los tobillos."
+   },
+   "instructions": [
+    {
+     "en": "Lift one foot slightly off the floor.",
+     "es": "Eleva un pie ligeramente del suelo."
+    },
+    {
+     "en": "Draw slow circles with your toes.",
+     "es": "Dibuja círculos lentos con la punta del pie."
+    },
+    {
+     "en": "Change direction halfway.",
+     "es": "Cambia de dirección a mitad de tiempo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "seated-twist",
+   "version": 1,
+   "name": {
+    "en": "Seated Spinal Twist",
+    "es": "Torsión sentada"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "spine",
+    "obliques"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "chair"
+   ],
+   "description": {
+    "en": "A seated rotation that can be done at a desk.",
+    "es": "Una rotación sentada que puedes hacer en tu escritorio."
+   },
+   "instructions": [
+    {
+     "en": "Sit tall at the front of a chair.",
+     "es": "Siéntate erguido en el borde de una silla."
+    },
+    {
+     "en": "Exhale and rotate, holding the backrest.",
+     "es": "Exhala y rota, sosteniéndote del respaldo."
+    },
+    {
+     "en": "Grow taller on every inhale.",
+     "es": "Crece un poco más con cada inhalación."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "wrist-mobility",
+   "version": 1,
+   "name": {
+    "en": "Wrist Mobility",
+    "es": "Movilidad de muñecas"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "wrists",
+    "forearms"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Circles and stretches for wrists that type and scroll all day.",
+    "es": "Círculos y estiramientos para muñecas que escriben y deslizan todo el día."
+   },
+   "instructions": [
+    {
+     "en": "Interlace your fingers and roll your wrists.",
+     "es": "Entrelaza los dedos y gira las muñecas."
+    },
+    {
+     "en": "Extend one arm, gently draw the fingers back.",
+     "es": "Extiende un brazo y lleva suavemente los dedos hacia atrás."
+    },
+    {
+     "en": "Switch hands halfway.",
+     "es": "Cambia de mano a mitad de tiempo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "figure-four",
+   "version": 1,
+   "name": {
+    "en": "Reclined Figure-Four",
+    "es": "Figura cuatro acostado"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "glutes",
+    "hips"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A gentle glute and outer hip stretch lying on your back.",
+    "es": "Un estiramiento suave de glúteo y cadera externa, acostado boca arriba."
+   },
+   "instructions": [
+    {
+     "en": "Lie on your back, cross one ankle over the opposite knee.",
+     "es": "Acostado boca arriba, cruza un tobillo sobre la rodilla contraria."
+    },
+    {
+     "en": "Draw the legs toward you.",
+     "es": "Acerca las piernas hacia ti."
+    },
+    {
+     "en": "Keep your head and shoulders on the floor.",
+     "es": "Mantén la cabeza y los hombros en el suelo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 45
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "arm-swings",
+   "version": 1,
+   "name": {
+    "en": "Arm Swings",
+    "es": "Balanceo de brazos"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "shoulders",
+    "chest"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Dynamic swings that warm up the shoulders.",
+    "es": "Balanceos dinámicos que calientan los hombros."
+   },
+   "instructions": [
+    {
+     "en": "Swing your arms open and then cross them in front.",
+     "es": "Abre los brazos y luego crúzalos por delante."
+    },
+    {
+     "en": "Let the movement grow gradually.",
+     "es": "Deja que el movimiento crezca de a poco."
+    },
+    {
+     "en": "Breathe in rhythm.",
+     "es": "Respira con el ritmo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "leg-swings",
+   "version": 1,
+   "name": {
+    "en": "Leg Swings",
+    "es": "Balanceo de piernas"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "hips",
+    "hamstrings"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Front-to-back swings to warm up the hips.",
+    "es": "Balanceos adelante y atrás para calentar la cadera."
+   },
+   "instructions": [
+    {
+     "en": "Hold a wall for balance.",
+     "es": "Apóyate en una pared para mantener el equilibrio."
+    },
+    {
+     "en": "Swing one leg forward and back.",
+     "es": "Balancea una pierna adelante y atrás."
+    },
+    {
+     "en": "Keep your torso still.",
+     "es": "Mantén el torso quieto."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "hips"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "thread-the-needle",
+   "version": 1,
+   "name": {
+    "en": "Thread the Needle",
+    "es": "Enhebrar la aguja"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "upper back",
+    "shoulders"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A kneeling rotation that releases the upper back.",
+    "es": "Una rotación en cuadrupedia que libera la espalda alta."
+   },
+   "instructions": [
+    {
+     "en": "From hands and knees, slide one arm under the other.",
+     "es": "En cuadrupedia, desliza un brazo por debajo del otro."
+    },
+    {
+     "en": "Rest your shoulder and temple on the mat.",
+     "es": "Apoya el hombro y la sien en la esterilla."
+    },
+    {
+     "en": "Breathe into the space between your shoulder blades.",
+     "es": "Respira hacia el espacio entre los omóplatos."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders",
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "supine-twist",
+   "version": 1,
+   "name": {
+    "en": "Supine Twist",
+    "es": "Torsión acostado"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "spine",
+    "glutes"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A lying twist to unwind the spine before sleep.",
+    "es": "Una torsión acostado para soltar la columna antes de dormir."
+   },
+   "instructions": [
+    {
+     "en": "Lie on your back, hug one knee in.",
+     "es": "Acostado boca arriba, abraza una rodilla."
+    },
+    {
+     "en": "Guide it across your body.",
+     "es": "Llévala cruzando el cuerpo."
+    },
+    {
+     "en": "Open the opposite arm and let gravity work.",
+     "es": "Abre el brazo contrario y deja que actúe la gravedad."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 45
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "legs-up-wall",
+   "version": 1,
+   "name": {
+    "en": "Legs Up the Wall",
+    "es": "Piernas en la pared"
+   },
+   "category": "mobility",
+   "muscleGroups": [
+    "legs"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A restorative position to slow down at the end of the day.",
+    "es": "Una posición reparadora para bajar el ritmo al final del día."
+   },
+   "instructions": [
+    {
+     "en": "Lie down with your legs resting up a wall.",
+     "es": "Acuéstate con las piernas apoyadas en la pared."
+    },
+    {
+     "en": "Let your arms rest by your sides.",
+     "es": "Deja los brazos a los costados."
+    },
+    {
+     "en": "Lengthen each exhale.",
+     "es": "Alarga cada exhalación."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 90
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "bodyweight-squat",
+   "version": 1,
+   "name": {
+    "en": "Bodyweight Squat",
+    "es": "Sentadilla"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "quadriceps",
+    "glutes"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "The foundational lower-body movement.",
+    "es": "El movimiento fundamental del tren inferior."
+   },
+   "instructions": [
+    {
+     "en": "Feet shoulder-width apart, toes slightly out.",
+     "es": "Pies al ancho de los hombros, puntas levemente hacia afuera."
+    },
+    {
+     "en": "Sit back and down, chest proud.",
+     "es": "Baja la cadera hacia atrás con el pecho abierto."
+    },
+    {
+     "en": "Drive through your whole foot to stand.",
+     "es": "Empuja con todo el pie para subir."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 12,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "wall-sit"
+   ],
+   "precautions": [
+    {
+     "en": "Reduce depth if your knees feel uncomfortable.",
+     "es": "Reduce la profundidad si sientes molestias en las rodillas."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "push-up",
+   "version": 1,
+   "name": {
+    "en": "Push-up",
+    "es": "Flexión de brazos"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "chest",
+    "triceps",
+    "core"
+   ],
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Upper-body push with a rigid, plank-like body.",
+    "es": "Empuje de tren superior con el cuerpo firme como una plancha."
+   },
+   "instructions": [
+    {
+     "en": "Hands slightly wider than shoulders.",
+     "es": "Manos un poco más abiertas que los hombros."
+    },
+    {
+     "en": "Lower your chest with elbows at forty-five degrees.",
+     "es": "Baja el pecho con los codos a cuarenta y cinco grados."
+    },
+    {
+     "en": "Press the floor away.",
+     "es": "Empuja el suelo para subir."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 10,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "incline-push-up"
+   ],
+   "precautions": [
+    {
+     "en": "Use the incline version if you cannot keep a straight line.",
+     "es": "Usa la versión inclinada si no puedes mantener el cuerpo alineado."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists",
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "incline-push-up",
+   "version": 1,
+   "name": {
+    "en": "Incline Push-up",
+    "es": "Flexión inclinada"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "chest",
+    "triceps"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "chair"
+   ],
+   "description": {
+    "en": "A push-up with hands on a stable surface.",
+    "es": "Una flexión con las manos sobre una superficie estable."
+   },
+   "instructions": [
+    {
+     "en": "Hands on a sturdy table, bench or wall.",
+     "es": "Manos sobre una mesa firme, banco o pared."
+    },
+    {
+     "en": "Body in one straight line.",
+     "es": "Cuerpo en línea recta."
+    },
+    {
+     "en": "Lower with control, press back up.",
+     "es": "Baja con control y vuelve a empujar."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 10,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Make sure the surface cannot slide.",
+     "es": "Asegúrate de que la superficie no pueda deslizarse."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "glute-bridge",
+   "version": 1,
+   "name": {
+    "en": "Glute Bridge",
+    "es": "Puente de glúteos"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "glutes",
+    "hamstrings"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Hip extension that strengthens glutes and protects the back.",
+    "es": "Extensión de cadera que fortalece glúteos y protege la espalda."
+   },
+   "instructions": [
+    {
+     "en": "Lie on your back, feet flat, knees bent.",
+     "es": "Acostado boca arriba, pies apoyados y rodillas flexionadas."
+    },
+    {
+     "en": "Press through your heels and lift your hips.",
+     "es": "Empuja con los talones y eleva la cadera."
+    },
+    {
+     "en": "Squeeze at the top, lower slowly.",
+     "es": "Aprieta arriba y baja despacio."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 15,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "reverse-lunge",
+   "version": 1,
+   "name": {
+    "en": "Reverse Lunge",
+    "es": "Zancada hacia atrás"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "quadriceps",
+    "glutes"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "A knee-friendly lunge stepping backwards.",
+    "es": "Una zancada hacia atrás, más amable con las rodillas."
+   },
+   "instructions": [
+    {
+     "en": "Step one foot back and lower both knees.",
+     "es": "Da un paso atrás y baja ambas rodillas."
+    },
+    {
+     "en": "Keep your front knee over your ankle.",
+     "es": "Mantén la rodilla delantera sobre el tobillo."
+    },
+    {
+     "en": "Push through the front heel to return.",
+     "es": "Empuja con el talón delantero para volver."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 10,
+    "secondsPerRep": 3
+   },
+   "bilateral": true,
+   "easierAlternatives": [
+    "bodyweight-squat"
+   ],
+   "precautions": [
+    {
+     "en": "Hold a wall or chair for balance.",
+     "es": "Apóyate en una pared o silla para el equilibrio."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "forearm-plank",
+   "version": 1,
+   "name": {
+    "en": "Forearm Plank",
+    "es": "Plancha de antebrazos"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "core",
+    "shoulders"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Isometric core hold in a straight line.",
+    "es": "Sostén isométrico del core con el cuerpo en línea recta."
+   },
+   "instructions": [
+    {
+     "en": "Elbows under shoulders.",
+     "es": "Codos debajo de los hombros."
+    },
+    {
+     "en": "Squeeze glutes and brace your belly.",
+     "es": "Aprieta los glúteos y activa el abdomen."
+    },
+    {
+     "en": "Keep breathing.",
+     "es": "Sigue respirando."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "dead-bug"
+   ],
+   "precautions": [
+    {
+     "en": "Drop to your knees to reduce the load.",
+     "es": "Apoya las rodillas para reducir la carga."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders",
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "dead-bug",
+   "version": 1,
+   "name": {
+    "en": "Dead Bug",
+    "es": "Bicho muerto"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "core"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Controlled core work lying on your back.",
+    "es": "Trabajo de core controlado, acostado boca arriba."
+   },
+   "instructions": [
+    {
+     "en": "Arms to the ceiling, knees above hips.",
+     "es": "Brazos hacia el techo, rodillas sobre la cadera."
+    },
+    {
+     "en": "Lower opposite arm and leg slowly.",
+     "es": "Baja despacio el brazo y la pierna contrarios."
+    },
+    {
+     "en": "Keep your lower back heavy on the floor.",
+     "es": "Mantén la zona lumbar apoyada en el suelo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "bird-dog",
+   "version": 1,
+   "name": {
+    "en": "Bird Dog",
+    "es": "Perro de caza"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "core",
+    "back"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Balance and back stability on hands and knees.",
+    "es": "Equilibrio y estabilidad lumbar en cuadrupedia."
+   },
+   "instructions": [
+    {
+     "en": "From hands and knees, reach one arm forward.",
+     "es": "En cuadrupedia, estira un brazo hacia delante."
+    },
+    {
+     "en": "Extend the opposite leg back.",
+     "es": "Extiende la pierna contraria hacia atrás."
+    },
+    {
+     "en": "Move slowly, hips level.",
+     "es": "Muévete despacio, con la cadera nivelada."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists",
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "mountain-climbers",
+   "version": 1,
+   "name": {
+    "en": "Mountain Climbers",
+    "es": "Escaladores"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "core",
+    "cardio"
+   ],
+   "level": "intermediate",
+   "intensity": "vigorous",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Fast alternating knee drives from a high plank.",
+    "es": "Llevadas rápidas de rodillas desde una plancha alta."
+   },
+   "instructions": [
+    {
+     "en": "High plank, hands under shoulders.",
+     "es": "Plancha alta, manos bajo los hombros."
+    },
+    {
+     "en": "Drive your knees toward your chest.",
+     "es": "Lleva las rodillas hacia el pecho."
+    },
+    {
+     "en": "Find a pace you can breathe with.",
+     "es": "Busca un ritmo que te permita respirar."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "forearm-plank"
+   ],
+   "precautions": [
+    {
+     "en": "Step instead of jumping for a lower intensity.",
+     "es": "Da pasos en lugar de saltar para bajar la intensidad."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists",
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "jumping-jacks",
+   "version": 1,
+   "name": {
+    "en": "Jumping Jacks",
+    "es": "Saltos de tijera"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "cardio"
+   ],
+   "level": "beginner",
+   "intensity": "vigorous",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Classic full-body cardio to raise the heart rate.",
+    "es": "Cardio clásico de cuerpo completo para elevar el pulso."
+   },
+   "instructions": [
+    {
+     "en": "Jump feet out while raising your arms.",
+     "es": "Salta abriendo los pies mientras subes los brazos."
+    },
+    {
+     "en": "Land softly.",
+     "es": "Aterriza con suavidad."
+    },
+    {
+     "en": "Step side to side for a no-jump version.",
+     "es": "Da pasos laterales para una versión sin salto."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "side-plank",
+   "version": 1,
+   "name": {
+    "en": "Side Plank",
+    "es": "Plancha lateral"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "obliques",
+    "core"
+   ],
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Lateral core strength on one forearm.",
+    "es": "Fuerza lateral del core sobre un antebrazo."
+   },
+   "instructions": [
+    {
+     "en": "Elbow under shoulder, legs stacked.",
+     "es": "Codo bajo el hombro, piernas apiladas."
+    },
+    {
+     "en": "Lift your hips into a straight line.",
+     "es": "Eleva la cadera hasta formar una línea recta."
+    },
+    {
+     "en": "Bend the lower knee to make it easier.",
+     "es": "Flexiona la rodilla de abajo para facilitarlo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 25
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "superman-hold",
+   "version": 1,
+   "name": {
+    "en": "Superman Hold",
+    "es": "Superman"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "back",
+    "glutes"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Back-extension hold that balances core work.",
+    "es": "Extensión de espalda que equilibra el trabajo de core."
+   },
+   "instructions": [
+    {
+     "en": "Lie face down, arms forward.",
+     "es": "Boca abajo, brazos al frente."
+    },
+    {
+     "en": "Lift arms, chest and legs slightly.",
+     "es": "Eleva levemente brazos, pecho y piernas."
+    },
+    {
+     "en": "Look down to keep the neck long.",
+     "es": "Mira hacia abajo para alargar el cuello."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "dumbbell-row",
+   "version": 1,
+   "name": {
+    "en": "Dumbbell Row",
+    "es": "Remo con mancuerna"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "back",
+    "biceps"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "description": {
+    "en": "A pulling movement for the upper back.",
+    "es": "Un movimiento de tracción para la espalda alta."
+   },
+   "instructions": [
+    {
+     "en": "Hinge forward with a flat back, one hand supported.",
+     "es": "Inclínate con la espalda recta y una mano apoyada."
+    },
+    {
+     "en": "Pull the dumbbell toward your hip.",
+     "es": "Tira de la mancuerna hacia la cadera."
+    },
+    {
+     "en": "Lower with control.",
+     "es": "Baja con control."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 10,
+    "secondsPerRep": 3
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "dumbbell-press",
+   "version": 1,
+   "name": {
+    "en": "Dumbbell Shoulder Press",
+    "es": "Press de hombros con mancuernas"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "shoulders",
+    "triceps"
+   ],
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "description": {
+    "en": "Overhead press for strong, stable shoulders.",
+    "es": "Press por encima de la cabeza para hombros fuertes y estables."
+   },
+   "instructions": [
+    {
+     "en": "Dumbbells at shoulder height.",
+     "es": "Mancuernas a la altura de los hombros."
+    },
+    {
+     "en": "Press up without arching your back.",
+     "es": "Empuja hacia arriba sin arquear la espalda."
+    },
+    {
+     "en": "Lower slowly.",
+     "es": "Baja despacio."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 10,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "goblet-squat",
+   "version": 1,
+   "name": {
+    "en": "Goblet Squat",
+    "es": "Sentadilla goblet"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "quadriceps",
+    "glutes",
+    "core"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "description": {
+    "en": "A squat holding one weight at your chest.",
+    "es": "Una sentadilla sosteniendo un peso frente al pecho."
+   },
+   "instructions": [
+    {
+     "en": "Hold the dumbbell close to your chest.",
+     "es": "Sostén la mancuerna cerca del pecho."
+    },
+    {
+     "en": "Sit between your heels.",
+     "es": "Baja entre los talones."
+    },
+    {
+     "en": "Stand tall and exhale.",
+     "es": "Sube erguido y exhala."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 12,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "bodyweight-squat"
+   ],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "dumbbell-rdl",
+   "version": 1,
+   "name": {
+    "en": "Dumbbell Romanian Deadlift",
+    "es": "Peso muerto rumano con mancuernas"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "hamstrings",
+    "glutes"
+   ],
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "dumbbells"
+   ],
+   "description": {
+    "en": "Hip hinge that strengthens the back of the body.",
+    "es": "Bisagra de cadera que fortalece la cadena posterior."
+   },
+   "instructions": [
+    {
+     "en": "Soft knees, weights in front of your thighs.",
+     "es": "Rodillas suaves, pesos frente a los muslos."
+    },
+    {
+     "en": "Push your hips back, back flat.",
+     "es": "Lleva la cadera atrás con la espalda recta."
+    },
+    {
+     "en": "Stand by squeezing your glutes.",
+     "es": "Sube apretando los glúteos."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 10,
+    "secondsPerRep": 3
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "glute-bridge"
+   ],
+   "precautions": [
+    {
+     "en": "Stop the descent when your back starts to round.",
+     "es": "Detén el descenso cuando la espalda empiece a redondearse."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "high-knees",
+   "version": 1,
+   "name": {
+    "en": "High Knees",
+    "es": "Rodillas arriba"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "cardio"
+   ],
+   "level": "intermediate",
+   "intensity": "vigorous",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Running in place with high knees.",
+    "es": "Correr en el lugar elevando las rodillas."
+   },
+   "instructions": [
+    {
+     "en": "Drive your knees up to hip height.",
+     "es": "Eleva las rodillas a la altura de la cadera."
+    },
+    {
+     "en": "Stay light on your feet.",
+     "es": "Mantente ligero sobre los pies."
+    },
+    {
+     "en": "March instead of running to go easier.",
+     "es": "Marcha en lugar de correr para hacerlo más suave."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "jumping-jacks"
+   ],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "wall-sit",
+   "version": 1,
+   "name": {
+    "en": "Wall Sit",
+    "es": "Sentadilla isométrica en pared"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "quadriceps"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "An isometric squat against a wall.",
+    "es": "Una sentadilla isométrica contra la pared."
+   },
+   "instructions": [
+    {
+     "en": "Back against the wall, slide down.",
+     "es": "Espalda contra la pared, deslízate hacia abajo."
+    },
+    {
+     "en": "Knees over ankles.",
+     "es": "Rodillas sobre los tobillos."
+    },
+    {
+     "en": "Stay higher if it is too intense.",
+     "es": "Quédate más arriba si es demasiado intenso."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "hollow-hold",
+   "version": 1,
+   "name": {
+    "en": "Hollow Hold",
+    "es": "Posición hueca"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "core"
+   ],
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A gymnastic core hold.",
+    "es": "Un sostén de core de origen gimnástico."
+   },
+   "instructions": [
+    {
+     "en": "Lie on your back, press the lower back down.",
+     "es": "Boca arriba, presiona la zona lumbar contra el suelo."
+    },
+    {
+     "en": "Lift shoulders and legs.",
+     "es": "Eleva hombros y piernas."
+    },
+    {
+     "en": "Bend your knees to reduce difficulty.",
+     "es": "Flexiona las rodillas para reducir la dificultad."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 25
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "dead-bug"
+   ],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "calf-raises",
+   "version": 1,
+   "name": {
+    "en": "Calf Raises",
+    "es": "Elevaciones de talones"
+   },
+   "category": "training",
+   "muscleGroups": [
+    "calves"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Simple strength for calves and ankles.",
+    "es": "Fuerza simple para gemelos y tobillos."
+   },
+   "instructions": [
+    {
+     "en": "Stand tall near a wall.",
+     "es": "De pie, cerca de una pared."
+    },
+    {
+     "en": "Rise onto the balls of your feet.",
+     "es": "Sube a la punta de los pies."
+    },
+    {
+     "en": "Lower slowly.",
+     "es": "Baja despacio."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "reps",
+    "count": 15,
+    "secondsPerRep": 2
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "mountain-pose",
+   "version": 1,
+   "name": {
+    "en": "Mountain Pose",
+    "es": "Postura de la montaña"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "posture"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Standing foundation for every practice.",
+    "es": "La base de pie de toda práctica."
+   },
+   "instructions": [
+    {
+     "en": "Feet grounded, arms by your sides.",
+     "es": "Pies firmes, brazos a los costados."
+    },
+    {
+     "en": "Lengthen from the crown of your head.",
+     "es": "Crece desde la coronilla."
+    },
+    {
+     "en": "Notice your breath.",
+     "es": "Observa tu respiración."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "half-sun-salutation",
+   "version": 1,
+   "name": {
+    "en": "Half Sun Salutation",
+    "es": "Media salutación al sol"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "full body"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A flowing sequence linking breath and movement.",
+    "es": "Una secuencia fluida que une respiración y movimiento."
+   },
+   "instructions": [
+    {
+     "en": "Inhale, arms up.",
+     "es": "Inhala, brazos arriba."
+    },
+    {
+     "en": "Exhale, fold forward.",
+     "es": "Exhala, flexiona hacia delante."
+    },
+    {
+     "en": "Inhale halfway lift, exhale fold, then rise.",
+     "es": "Inhala a media altura, exhala y flexiona, luego sube."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 60
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "downward-dog",
+   "version": 1,
+   "name": {
+    "en": "Downward-Facing Dog",
+    "es": "Perro boca abajo"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "hamstrings",
+    "shoulders"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "An inverted V that lengthens the whole back body.",
+    "es": "Una V invertida que alarga toda la parte posterior."
+   },
+   "instructions": [
+    {
+     "en": "Hands wide, hips lifting up and back.",
+     "es": "Manos abiertas, cadera hacia arriba y atrás."
+    },
+    {
+     "en": "Bend your knees as much as you need.",
+     "es": "Flexiona las rodillas tanto como necesites."
+    },
+    {
+     "en": "Pedal your feet slowly.",
+     "es": "Pedalea los pies despacio."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 45
+   },
+   "bilateral": false,
+   "easierAlternatives": [
+    "childs-pose"
+   ],
+   "precautions": [
+    {
+     "en": "Rest in child's pose whenever you need.",
+     "es": "Descansa en postura del niño cuando lo necesites."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "wrists",
+    "shoulders"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "warrior-two",
+   "version": 1,
+   "name": {
+    "en": "Warrior II",
+    "es": "Guerrero II"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "legs",
+    "hips"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A strong, open standing posture.",
+    "es": "Una postura de pie fuerte y abierta."
+   },
+   "instructions": [
+    {
+     "en": "Wide stance, front knee bent over the ankle.",
+     "es": "Piernas abiertas, rodilla delantera sobre el tobillo."
+    },
+    {
+     "en": "Arms reach long in opposite directions.",
+     "es": "Brazos largos en direcciones opuestas."
+    },
+    {
+     "en": "Gaze over the front hand.",
+     "es": "Mira por encima de la mano delantera."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "low-lunge",
+   "version": 1,
+   "name": {
+    "en": "Low Lunge",
+    "es": "Estocada baja"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "hip flexors"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A heart-opening lunge with the back knee down.",
+    "es": "Una estocada con la rodilla trasera apoyada que abre el pecho."
+   },
+   "instructions": [
+    {
+     "en": "Back knee on the mat, front knee over ankle.",
+     "es": "Rodilla trasera en la esterilla, delantera sobre el tobillo."
+    },
+    {
+     "en": "Lift your arms if it feels good.",
+     "es": "Eleva los brazos si te resulta cómodo."
+    },
+    {
+     "en": "Sink your hips gently.",
+     "es": "Baja la cadera suavemente."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "tree-pose",
+   "version": 1,
+   "name": {
+    "en": "Tree Pose",
+    "es": "Postura del árbol"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "balance"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "A balance posture for focus and stability.",
+    "es": "Una postura de equilibrio para la concentración y la estabilidad."
+   },
+   "instructions": [
+    {
+     "en": "Place one foot on your ankle, calf or thigh — never the knee.",
+     "es": "Apoya un pie en el tobillo, pantorrilla o muslo, nunca en la rodilla."
+    },
+    {
+     "en": "Hands at your chest.",
+     "es": "Manos frente al pecho."
+    },
+    {
+     "en": "Fix your gaze on one point.",
+     "es": "Fija la mirada en un punto."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "cobra",
+   "version": 1,
+   "name": {
+    "en": "Cobra",
+    "es": "Cobra"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "back",
+    "chest"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A gentle back-bend lying face down.",
+    "es": "Una extensión suave de espalda, boca abajo."
+   },
+   "instructions": [
+    {
+     "en": "Hands under your shoulders.",
+     "es": "Manos bajo los hombros."
+    },
+    {
+     "en": "Lift your chest using your back.",
+     "es": "Eleva el pecho usando la espalda."
+    },
+    {
+     "en": "Keep the elbows soft and close.",
+     "es": "Mantén los codos suaves y cerca del cuerpo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "seated-forward-fold",
+   "version": 1,
+   "name": {
+    "en": "Seated Forward Fold",
+    "es": "Pinza sentada"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "hamstrings",
+    "back"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A calming fold over straight or bent legs.",
+    "es": "Una flexión calmante sobre las piernas extendidas o flexionadas."
+   },
+   "instructions": [
+    {
+     "en": "Sit tall, legs forward.",
+     "es": "Siéntate erguido, piernas al frente."
+    },
+    {
+     "en": "Fold from your hips.",
+     "es": "Inclínate desde la cadera."
+    },
+    {
+     "en": "Bend the knees freely.",
+     "es": "Flexiona las rodillas libremente."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 60
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "supported-bridge",
+   "version": 1,
+   "name": {
+    "en": "Supported Bridge",
+    "es": "Puente con apoyo"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "hips",
+    "back"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat",
+    "block"
+   ],
+   "description": {
+    "en": "A restful bridge with a block or cushion under the sacrum.",
+    "es": "Un puente de descanso con un bloque o cojín bajo el sacro."
+   },
+   "instructions": [
+    {
+     "en": "Lift your hips and slide the support under them.",
+     "es": "Eleva la cadera y coloca el apoyo debajo."
+    },
+    {
+     "en": "Let your weight rest.",
+     "es": "Deja que el peso descanse."
+    },
+    {
+     "en": "Arms relaxed by your sides.",
+     "es": "Brazos relajados a los costados."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 60
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "savasana",
+   "version": 1,
+   "name": {
+    "en": "Final Rest",
+    "es": "Relajación final"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "full body"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "Stillness to integrate the practice.",
+    "es": "Quietud para integrar la práctica."
+   },
+   "instructions": [
+    {
+     "en": "Lie on your back, let your feet fall open.",
+     "es": "Acuéstate boca arriba y deja caer los pies."
+    },
+    {
+     "en": "Release the effort of breathing.",
+     "es": "Suelta el esfuerzo de respirar."
+    },
+    {
+     "en": "Rest. Nothing to do.",
+     "es": "Descansa. No hay nada que hacer."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 150
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "chair-pose",
+   "version": 1,
+   "name": {
+    "en": "Chair Pose",
+    "es": "Postura de la silla"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "legs",
+    "core"
+   ],
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "A powerful standing posture that builds heat.",
+    "es": "Una postura de pie potente que genera calor."
+   },
+   "instructions": [
+    {
+     "en": "Feet together, sit back as if into a chair.",
+     "es": "Pies juntos, baja como si te sentaras en una silla."
+    },
+    {
+     "en": "Arms up beside your ears.",
+     "es": "Brazos arriba junto a las orejas."
+    },
+    {
+     "en": "Weight in your heels.",
+     "es": "Peso en los talones."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 30
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "knees"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "triangle",
+   "version": 1,
+   "name": {
+    "en": "Triangle Pose",
+    "es": "Postura del triángulo"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "hamstrings",
+    "side body"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A wide-legged posture that lengthens the side body.",
+    "es": "Una postura con piernas abiertas que alarga el costado."
+   },
+   "instructions": [
+    {
+     "en": "Wide stance, front toes forward.",
+     "es": "Piernas abiertas, pie delantero al frente."
+    },
+    {
+     "en": "Reach forward, then lower the hand to your shin.",
+     "es": "Estira hacia delante y baja la mano a la tibia."
+    },
+    {
+     "en": "Open the top arm to the sky.",
+     "es": "Abre el brazo de arriba hacia el cielo."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 40
+   },
+   "bilateral": true,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "sphinx",
+   "version": 1,
+   "name": {
+    "en": "Sphinx",
+    "es": "Esfinge"
+   },
+   "category": "yoga",
+   "muscleGroups": [
+    "back"
+   ],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "description": {
+    "en": "A passive back-bend held longer, yin style.",
+    "es": "Una extensión pasiva sostenida más tiempo, al estilo yin."
+   },
+   "instructions": [
+    {
+     "en": "Rest on your forearms, elbows under shoulders.",
+     "es": "Apóyate en los antebrazos, codos bajo los hombros."
+    },
+    {
+     "en": "Let the belly soften.",
+     "es": "Deja que el abdomen se suelte."
+    },
+    {
+     "en": "Stay still and breathe.",
+     "es": "Quédate quieto y respira."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 90
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [
+    "lowerBack"
+   ],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "box-breathing",
+   "version": 1,
+   "name": {
+    "en": "Box Breathing",
+    "es": "Respiración cuadrada"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Four equal counts: inhale, hold, exhale, hold.",
+    "es": "Cuatro tiempos iguales: inhala, sostén, exhala, sostén."
+   },
+   "instructions": [
+    {
+     "en": "Inhale for four.",
+     "es": "Inhala en cuatro."
+    },
+    {
+     "en": "Hold for four.",
+     "es": "Sostén en cuatro."
+    },
+    {
+     "en": "Exhale for four, hold for four.",
+     "es": "Exhala en cuatro, sostén en cuatro."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 120
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Skip the holds if they feel uncomfortable.",
+     "es": "Omite las retenciones si te resultan incómodas."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "body-scan",
+   "version": 1,
+   "name": {
+    "en": "Body Scan",
+    "es": "Recorrido corporal"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Move attention slowly through the body.",
+    "es": "Lleva la atención lentamente por todo el cuerpo."
+   },
+   "instructions": [
+    {
+     "en": "Start at your feet.",
+     "es": "Comienza por los pies."
+    },
+    {
+     "en": "Notice sensations without changing them.",
+     "es": "Observa las sensaciones sin cambiarlas."
+    },
+    {
+     "en": "Move up, all the way to the crown of your head.",
+     "es": "Sube hasta la coronilla."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 180
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "extended-exhale",
+   "version": 1,
+   "name": {
+    "en": "Extended Exhale",
+    "es": "Exhalación larga"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Exhale longer than you inhale to calm down.",
+    "es": "Exhala más largo de lo que inhalas para calmarte."
+   },
+   "instructions": [
+    {
+     "en": "Inhale through the nose for four.",
+     "es": "Inhala por la nariz en cuatro."
+    },
+    {
+     "en": "Exhale slowly for six.",
+     "es": "Exhala despacio en seis."
+    },
+    {
+     "en": "Let the shoulders drop each time.",
+     "es": "Deja caer los hombros cada vez."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 120
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "breath-anchor",
+   "version": 1,
+   "name": {
+    "en": "Breath Anchor",
+    "es": "Ancla en la respiración"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Train focus by returning to the breath.",
+    "es": "Entrena la concentración volviendo a la respiración."
+   },
+   "instructions": [
+    {
+     "en": "Feel the air at the tip of your nose.",
+     "es": "Siente el aire en la punta de la nariz."
+    },
+    {
+     "en": "When the mind wanders, notice it.",
+     "es": "Cuando la mente se distraiga, nótalo."
+    },
+    {
+     "en": "Gently return. That return is the practice.",
+     "es": "Vuelve con suavidad. Ese regreso es la práctica."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 180
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "set-intention",
+   "version": 1,
+   "name": {
+    "en": "Set an Intention",
+    "es": "Define una intención"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Choose what this time is for.",
+    "es": "Elige para qué es este tiempo."
+   },
+   "instructions": [
+    {
+     "en": "Ask yourself: what matters in the next hour?",
+     "es": "Pregúntate: ¿qué importa en la próxima hora?"
+    },
+    {
+     "en": "Name it in one short sentence.",
+     "es": "Nómbralo en una frase corta."
+    },
+    {
+     "en": "Hold it lightly.",
+     "es": "Sostenla con ligereza."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 60
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "evening-review",
+   "version": 1,
+   "name": {
+    "en": "Evening Review",
+    "es": "Repaso del día"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Look back at the day without judgment.",
+    "es": "Mira el día sin juzgarlo."
+   },
+   "instructions": [
+    {
+     "en": "Replay the day like a film.",
+     "es": "Repasa el día como una película."
+    },
+    {
+     "en": "Notice one moment you were present.",
+     "es": "Encuentra un momento en el que estuviste presente."
+    },
+    {
+     "en": "Let the rest go.",
+     "es": "Deja ir el resto."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 180
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "three-good-things",
+   "version": 1,
+   "name": {
+    "en": "Three Good Things",
+    "es": "Tres cosas buenas"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Recall three good moments, however small.",
+    "es": "Recuerda tres momentos buenos, por pequeños que sean."
+   },
+   "instructions": [
+    {
+     "en": "Bring the first one to mind.",
+     "es": "Trae el primero a la mente."
+    },
+    {
+     "en": "Stay with how it felt.",
+     "es": "Quédate con cómo se sintió."
+    },
+    {
+     "en": "Then the second, then the third.",
+     "es": "Luego el segundo y el tercero."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 120
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  },
+  {
+   "id": "open-awareness",
+   "version": 1,
+   "name": {
+    "en": "Open Awareness",
+    "es": "Atención abierta"
+   },
+   "category": "mind",
+   "muscleGroups": [],
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "description": {
+    "en": "Rest in awareness of sounds, sensations and thoughts.",
+    "es": "Descansa en la atención a sonidos, sensaciones y pensamientos."
+   },
+   "instructions": [
+    {
+     "en": "Widen your attention to the sounds around you.",
+     "es": "Amplía tu atención a los sonidos que te rodean."
+    },
+    {
+     "en": "Let everything come and go.",
+     "es": "Deja que todo llegue y se vaya."
+    },
+    {
+     "en": "No need to hold on to anything.",
+     "es": "No hace falta aferrarse a nada."
+    }
+   ],
+   "defaultMeasure": {
+    "type": "time",
+    "seconds": 120
+   },
+   "bilateral": false,
+   "easierAlternatives": [],
+   "precautions": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "loads": [],
+   "media": {
+    "kind": "procedural",
+    "status": "placeholder"
+   },
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published"
+  }
+ ],
+ "activities": [
+  {
+   "id": "morning-mobility-5",
+   "version": 1,
+   "title": {
+    "en": "5-Minute Morning Mobility",
+    "es": "Movilidad matinal de 5 minutos"
+   },
+   "subtitle": {
+    "en": "Wake the joints before the screen",
+    "es": "Despierta las articulaciones antes que la pantalla"
+   },
+   "category": "mobility",
+   "minutes": 5,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "flexibility",
+    "discipline"
+   ],
+   "description": {
+    "en": "Five minutes of gentle joint mobility from neck to hips. Do it before you check your phone.",
+    "es": "Cinco minutos de movilidad articular suave, del cuello a la cadera. Hazlo antes de mirar el teléfono."
+   },
+   "objective": {
+    "en": "Start the day moving, not scrolling.",
+    "es": "Empezar el día moviéndote, no deslizando."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "desk-reset-10"
+   ],
+   "blocks": [
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "neck-half-circles-0",
+       "kind": "exercise",
+       "exerciseId": "neck-half-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "shoulder-rolls-1",
+       "kind": "exercise",
+       "exerciseId": "shoulder-rolls",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "cat-cow-2",
+       "kind": "exercise",
+       "exerciseId": "cat-cow",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "hip-circles-3",
+       "kind": "exercise",
+       "exerciseId": "hip-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "arm-swings-4",
+       "kind": "exercise",
+       "exerciseId": "arm-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "standing-forward-fold-5",
+       "kind": "exercise",
+       "exerciseId": "standing-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning"
+   ],
+   "artSeed": 101,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "morning",
+    "short"
+   ]
+  },
+  {
+   "id": "desk-reset-10",
+   "version": 1,
+   "title": {
+    "en": "10-Minute Desk Reset",
+    "es": "Reinicio de escritorio en 10 minutos"
+   },
+   "subtitle": {
+    "en": "Undo hours of sitting",
+    "es": "Deshaz horas de estar sentado"
+   },
+   "category": "mobility",
+   "minutes": 10,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "chair"
+   ],
+   "goals": [
+    "flexibility",
+    "focus"
+   ],
+   "description": {
+    "en": "A reset for neck, shoulders, wrists and hips after working seated.",
+    "es": "Un reinicio para cuello, hombros, muñecas y cadera después de trabajar sentado."
+   },
+   "objective": {
+    "en": "Release the posture the screen gave you.",
+    "es": "Soltar la postura que te dejó la pantalla."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "morning-mobility-5"
+   ],
+   "blocks": [
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "neck-half-circles-0",
+       "kind": "exercise",
+       "exerciseId": "neck-half-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "shoulder-rolls-1",
+       "kind": "exercise",
+       "exerciseId": "shoulder-rolls",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "chest-opener-2",
+       "kind": "exercise",
+       "exerciseId": "chest-opener",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "wrist-mobility-3",
+       "kind": "exercise",
+       "exerciseId": "wrist-mobility",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "seated-twist-4",
+       "kind": "exercise",
+       "exerciseId": "seated-twist",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "standing-forward-fold-5",
+       "kind": "exercise",
+       "exerciseId": "standing-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "hip-circles-6",
+       "kind": "exercise",
+       "exerciseId": "hip-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "kneeling-hip-flexor-7",
+       "kind": "exercise",
+       "exerciseId": "kneeling-hip-flexor",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "ankle-circles-8",
+       "kind": "exercise",
+       "exerciseId": "ankle-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "focus",
+   "isFreeform": false,
+   "bestDayParts": [
+    "midday",
+    "afternoon"
+   ],
+   "artSeed": 102,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "desk",
+    "work"
+   ]
+  },
+  {
+   "id": "full-body-stretch-20",
+   "version": 1,
+   "title": {
+    "en": "20-Minute Full Body Stretch",
+    "es": "Elongación de cuerpo completo en 20 minutos"
+   },
+   "subtitle": {
+    "en": "Head to toe, unhurried",
+    "es": "De pies a cabeza, sin prisa"
+   },
+   "category": "mobility",
+   "minutes": 20,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "flexibility"
+   ],
+   "description": {
+    "en": "A complete stretching session for the whole body, with longer holds and slow breathing.",
+    "es": "Una sesión completa de elongación para todo el cuerpo, con sostenes largos y respiración lenta."
+   },
+   "objective": {
+    "en": "Move better, everywhere.",
+    "es": "Moverte mejor, en todo el cuerpo."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "evening-mobility-15"
+   ],
+   "blocks": [
+    {
+     "id": "warmup",
+     "title": {
+      "en": "Warm-up",
+      "es": "Entrada en calor"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "neck-half-circles-0",
+       "kind": "exercise",
+       "exerciseId": "neck-half-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "shoulder-rolls-1",
+       "kind": "exercise",
+       "exerciseId": "shoulder-rolls",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "arm-swings-2",
+       "kind": "exercise",
+       "exerciseId": "arm-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "leg-swings-3",
+       "kind": "exercise",
+       "exerciseId": "leg-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "cat-cow-0",
+       "kind": "exercise",
+       "exerciseId": "cat-cow",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "thread-the-needle-1",
+       "kind": "exercise",
+       "exerciseId": "thread-the-needle",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "worlds-greatest-stretch-2",
+       "kind": "exercise",
+       "exerciseId": "worlds-greatest-stretch",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "kneeling-hip-flexor-3",
+       "kind": "exercise",
+       "exerciseId": "kneeling-hip-flexor",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "butterfly-stretch-4",
+       "kind": "exercise",
+       "exerciseId": "butterfly-stretch",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "open-book-5",
+       "kind": "exercise",
+       "exerciseId": "open-book",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "standing-forward-fold-6",
+       "kind": "exercise",
+       "exerciseId": "standing-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "chest-opener-7",
+       "kind": "exercise",
+       "exerciseId": "chest-opener",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "figure-four-8",
+       "kind": "exercise",
+       "exerciseId": "figure-four",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "cooldown",
+     "title": {
+      "en": "Cool-down",
+      "es": "Vuelta a la calma"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "supine-twist-0",
+       "kind": "cooldown",
+       "exerciseId": "supine-twist",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "legs-up-wall-1",
+       "kind": "cooldown",
+       "exerciseId": "legs-up-wall",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "childs-pose-2",
+       "kind": "cooldown",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 90
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": true,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 103,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "stretch",
+    "full body"
+   ]
+  },
+  {
+   "id": "evening-mobility-15",
+   "version": 1,
+   "title": {
+    "en": "15-Minute Evening Mobility",
+    "es": "Movilidad nocturna de 15 minutos"
+   },
+   "subtitle": {
+    "en": "Slow down before sleep",
+    "es": "Baja el ritmo antes de dormir"
+   },
+   "category": "mobility",
+   "minutes": 15,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "flexibility",
+    "meditate"
+   ],
+   "description": {
+    "en": "Soft floor-based mobility to unwind the spine and hips before sleep.",
+    "es": "Movilidad suave en el suelo para soltar columna y cadera antes de dormir."
+   },
+   "objective": {
+    "en": "Close the day in your body, not on your screen.",
+    "es": "Cerrar el día en tu cuerpo, no en tu pantalla."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "evening-flow-20"
+   ],
+   "blocks": [
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "cat-cow-0",
+       "kind": "exercise",
+       "exerciseId": "cat-cow",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "thread-the-needle-1",
+       "kind": "exercise",
+       "exerciseId": "thread-the-needle",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "open-book-2",
+       "kind": "exercise",
+       "exerciseId": "open-book",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "kneeling-hip-flexor-3",
+       "kind": "exercise",
+       "exerciseId": "kneeling-hip-flexor",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "butterfly-stretch-4",
+       "kind": "exercise",
+       "exerciseId": "butterfly-stretch",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "figure-four-5",
+       "kind": "exercise",
+       "exerciseId": "figure-four",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "supine-twist-6",
+       "kind": "exercise",
+       "exerciseId": "supine-twist",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "sphinx-7",
+       "kind": "exercise",
+       "exerciseId": "sphinx",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "cooldown",
+     "title": {
+      "en": "Cool-down",
+      "es": "Vuelta a la calma"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "legs-up-wall-0",
+       "kind": "cooldown",
+       "exerciseId": "legs-up-wall",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 150
+       }
+      },
+      {
+       "id": "childs-pose-1",
+       "kind": "cooldown",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 90
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "sleep",
+   "isFreeform": false,
+   "bestDayParts": [
+    "evening",
+    "night"
+   ],
+   "artSeed": 104,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "sleep",
+    "evening"
+   ]
+  },
+  {
+   "id": "bodyweight-activation-10",
+   "version": 1,
+   "title": {
+    "en": "10-Minute Bodyweight Activation",
+    "es": "Activación con peso corporal en 10 minutos"
+   },
+   "subtitle": {
+    "en": "No equipment, no excuses",
+    "es": "Sin equipamiento, sin excusas"
+   },
+   "category": "training",
+   "minutes": 10,
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "fitness",
+    "trainRegularly"
+   ],
+   "description": {
+    "en": "Two short rounds of essential movements to wake up your strength.",
+    "es": "Dos rondas cortas de movimientos esenciales para despertar tu fuerza."
+   },
+   "objective": {
+    "en": "Build the habit of moving every day.",
+    "es": "Construir el hábito de moverte cada día."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "beginner-strength-20"
+   ],
+   "blocks": [
+    {
+     "id": "warmup",
+     "title": {
+      "en": "Warm-up",
+      "es": "Entrada en calor"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "arm-swings-0",
+       "kind": "warmup",
+       "exerciseId": "arm-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "leg-swings-1",
+       "kind": "warmup",
+       "exerciseId": "leg-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 2,
+     "restBetweenRoundsSeconds": 45,
+     "steps": [
+      {
+       "id": "bodyweight-squat-0",
+       "kind": "exercise",
+       "exerciseId": "bodyweight-squat",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "incline-push-up-1",
+       "kind": "exercise",
+       "exerciseId": "incline-push-up",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "glute-bridge-2",
+       "kind": "exercise",
+       "exerciseId": "glute-bridge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "calf-raises-3",
+       "kind": "exercise",
+       "exerciseId": "calf-raises",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "dead-bug-4",
+       "kind": "exercise",
+       "exerciseId": "dead-bug",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "cooldown",
+     "title": {
+      "en": "Cool-down",
+      "es": "Vuelta a la calma"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "standing-forward-fold-0",
+       "kind": "cooldown",
+       "exerciseId": "standing-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon"
+   ],
+   "artSeed": 201,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "strength",
+    "short"
+   ]
+  },
+  {
+   "id": "beginner-strength-20",
+   "version": 1,
+   "title": {
+    "en": "20-Minute Beginner Strength",
+    "es": "Fuerza para principiantes en 20 minutos"
+   },
+   "subtitle": {
+    "en": "Three rounds, five foundations",
+    "es": "Tres rondas, cinco fundamentos"
+   },
+   "category": "training",
+   "minutes": 20,
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "none",
+    "chair"
+   ],
+   "goals": [
+    "fitness",
+    "trainRegularly",
+    "discipline"
+   ],
+   "description": {
+    "en": "A beginner circuit of squats, push-ups, lunges, bridges and planks with generous rest.",
+    "es": "Un circuito para principiantes de sentadillas, flexiones, zancadas, puentes y planchas con descansos amplios."
+   },
+   "objective": {
+    "en": "Get stronger, safely and steadily.",
+    "es": "Ganar fuerza de forma segura y constante."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "bodyweight-activation-10"
+   ],
+   "blocks": [
+    {
+     "id": "warmup",
+     "title": {
+      "en": "Warm-up",
+      "es": "Entrada en calor"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "arm-swings-0",
+       "kind": "warmup",
+       "exerciseId": "arm-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "hip-circles-1",
+       "kind": "warmup",
+       "exerciseId": "hip-circles",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "jumping-jacks-2",
+       "kind": "warmup",
+       "exerciseId": "jumping-jacks",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       }
+      }
+     ]
+    },
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 3,
+     "restBetweenRoundsSeconds": 60,
+     "steps": [
+      {
+       "id": "bodyweight-squat-0",
+       "kind": "exercise",
+       "exerciseId": "bodyweight-squat",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-1",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 20
+      },
+      {
+       "id": "incline-push-up-2",
+       "kind": "exercise",
+       "exerciseId": "incline-push-up",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-3",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 20
+      },
+      {
+       "id": "reverse-lunge-4",
+       "kind": "exercise",
+       "exerciseId": "reverse-lunge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-5",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 20
+      },
+      {
+       "id": "glute-bridge-6",
+       "kind": "exercise",
+       "exerciseId": "glute-bridge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-7",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 20
+      },
+      {
+       "id": "forearm-plank-8",
+       "kind": "exercise",
+       "exerciseId": "forearm-plank",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "cooldown",
+     "title": {
+      "en": "Cool-down",
+      "es": "Vuelta a la calma"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "standing-forward-fold-0",
+       "kind": "cooldown",
+       "exerciseId": "standing-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "chest-opener-1",
+       "kind": "cooldown",
+       "exerciseId": "chest-opener",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 202,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "strength",
+    "circuit"
+   ]
+  },
+  {
+   "id": "core-15",
+   "version": 1,
+   "title": {
+    "en": "15-Minute Core",
+    "es": "Core en 15 minutos"
+   },
+   "subtitle": {
+    "en": "Stability from the center",
+    "es": "Estabilidad desde el centro"
+   },
+   "category": "training",
+   "minutes": 15,
+   "level": "intermediate",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "fitness",
+    "discipline"
+   ],
+   "description": {
+    "en": "Front, side and back core work balanced for a strong, stable trunk.",
+    "es": "Trabajo de core frontal, lateral y posterior, equilibrado para un tronco fuerte y estable."
+   },
+   "objective": {
+    "en": "A stronger center for everything else.",
+    "es": "Un centro más fuerte para todo lo demás."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "bodyweight-activation-10"
+   ],
+   "blocks": [
+    {
+     "id": "warmup",
+     "title": {
+      "en": "Warm-up",
+      "es": "Entrada en calor"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "cat-cow-0",
+       "kind": "warmup",
+       "exerciseId": "cat-cow",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "bird-dog-1",
+       "kind": "warmup",
+       "exerciseId": "bird-dog",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 3,
+     "restBetweenRoundsSeconds": 45,
+     "steps": [
+      {
+       "id": "dead-bug-0",
+       "kind": "exercise",
+       "exerciseId": "dead-bug",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-1",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "forearm-plank-2",
+       "kind": "exercise",
+       "exerciseId": "forearm-plank",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-3",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "side-plank-4",
+       "kind": "exercise",
+       "exerciseId": "side-plank",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-5",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "hollow-hold-6",
+       "kind": "exercise",
+       "exerciseId": "hollow-hold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-7",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "superman-hold-8",
+       "kind": "exercise",
+       "exerciseId": "superman-hold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "cooldown",
+     "title": {
+      "en": "Cool-down",
+      "es": "Vuelta a la calma"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "childs-pose-0",
+       "kind": "cooldown",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "cobra-1",
+       "kind": "cooldown",
+       "exerciseId": "cobra",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    }
+   ],
+   "isPremium": true,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 203,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "core",
+    "abs"
+   ]
+  },
+  {
+   "id": "full-body-25",
+   "version": 1,
+   "title": {
+    "en": "25-Minute Full Body Training",
+    "es": "Entrenamiento de cuerpo completo en 25 minutos"
+   },
+   "subtitle": {
+    "en": "Strength and breath, all in",
+    "es": "Fuerza y respiración, a fondo"
+   },
+   "category": "training",
+   "minutes": 25,
+   "level": "intermediate",
+   "intensity": "vigorous",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "fitness",
+    "trainRegularly"
+   ],
+   "description": {
+    "en": "Three demanding rounds combining strength and cardio intervals.",
+    "es": "Tres rondas exigentes que combinan fuerza e intervalos de cardio."
+   },
+   "objective": {
+    "en": "Feel strong and energized.",
+    "es": "Sentirte fuerte y con energía."
+   },
+   "warnings": [
+    {
+     "en": "Choose the easier alternatives if you are new to high-intensity training.",
+     "es": "Elige las alternativas más fáciles si eres nuevo en el entrenamiento intenso."
+    },
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "beginner-strength-20"
+   ],
+   "blocks": [
+    {
+     "id": "warmup",
+     "title": {
+      "en": "Warm-up",
+      "es": "Entrada en calor"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "arm-swings-0",
+       "kind": "warmup",
+       "exerciseId": "arm-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "leg-swings-1",
+       "kind": "warmup",
+       "exerciseId": "leg-swings",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "jumping-jacks-2",
+       "kind": "warmup",
+       "exerciseId": "jumping-jacks",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "main",
+     "title": {
+      "en": "Main",
+      "es": "Bloque principal"
+     },
+     "rounds": 3,
+     "restBetweenRoundsSeconds": 60,
+     "steps": [
+      {
+       "id": "bodyweight-squat-0",
+       "kind": "exercise",
+       "exerciseId": "bodyweight-squat",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-1",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "push-up-2",
+       "kind": "exercise",
+       "exerciseId": "push-up",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-3",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "reverse-lunge-4",
+       "kind": "exercise",
+       "exerciseId": "reverse-lunge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-5",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "mountain-climbers-6",
+       "kind": "exercise",
+       "exerciseId": "mountain-climbers",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-7",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "glute-bridge-8",
+       "kind": "exercise",
+       "exerciseId": "glute-bridge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-9",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "high-knees-10",
+       "kind": "exercise",
+       "exerciseId": "high-knees",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "rest-11",
+       "kind": "rest",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 15
+      },
+      {
+       "id": "forearm-plank-12",
+       "kind": "exercise",
+       "exerciseId": "forearm-plank",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "cooldown",
+     "title": {
+      "en": "Cool-down",
+      "es": "Vuelta a la calma"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "worlds-greatest-stretch-0",
+       "kind": "cooldown",
+       "exerciseId": "worlds-greatest-stretch",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "childs-pose-1",
+       "kind": "cooldown",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    }
+   ],
+   "isPremium": true,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 204,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "hiit",
+    "full body"
+   ]
+  },
+  {
+   "id": "beginner-yoga-20",
+   "version": 1,
+   "title": {
+    "en": "Beginner Yoga",
+    "es": "Yoga para principiantes"
+   },
+   "subtitle": {
+    "en": "Your first practice, step by step",
+    "es": "Tu primera práctica, paso a paso"
+   },
+   "category": "yoga",
+   "minutes": 20,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "yoga",
+    "flexibility"
+   ],
+   "description": {
+    "en": "Essential postures explained slowly: grounding, standing poses, a gentle back-bend and final rest.",
+    "es": "Posturas esenciales explicadas con calma: enraizamiento, posturas de pie, una extensión suave y relajación final."
+   },
+   "objective": {
+    "en": "Discover yoga without pressure.",
+    "es": "Descubrir el yoga sin presión."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "gentle-yoga-10"
+   ],
+   "blocks": [
+    {
+     "id": "arrive",
+     "title": {
+      "en": "Arrive",
+      "es": "Llegar"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "mountain-pose-0",
+       "kind": "exercise",
+       "exerciseId": "mountain-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 60
+       }
+      },
+      {
+       "id": "half-sun-salutation-1",
+       "kind": "exercise",
+       "exerciseId": "half-sun-salutation",
+       "sets": 2,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "flow",
+     "title": {
+      "en": "Flow",
+      "es": "Secuencia"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "downward-dog-0",
+       "kind": "exercise",
+       "exerciseId": "downward-dog",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 60
+       }
+      },
+      {
+       "id": "low-lunge-1",
+       "kind": "exercise",
+       "exerciseId": "low-lunge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "warrior-two-2",
+       "kind": "exercise",
+       "exerciseId": "warrior-two",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "triangle-3",
+       "kind": "exercise",
+       "exerciseId": "triangle",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "tree-pose-4",
+       "kind": "exercise",
+       "exerciseId": "tree-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "cobra-5",
+       "kind": "exercise",
+       "exerciseId": "cobra",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "childs-pose-6",
+       "kind": "exercise",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "rest",
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "seated-forward-fold-0",
+       "kind": "cooldown",
+       "exerciseId": "seated-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "supine-twist-1",
+       "kind": "cooldown",
+       "exerciseId": "supine-twist",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "savasana-2",
+       "kind": "cooldown",
+       "exerciseId": "savasana",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 240
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 301,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "beginner",
+    "hatha"
+   ]
+  },
+  {
+   "id": "morning-flow-15",
+   "version": 1,
+   "title": {
+    "en": "Morning Flow",
+    "es": "Secuencia matinal"
+   },
+   "subtitle": {
+    "en": "Breath-led energy for the day",
+    "es": "Energía guiada por la respiración"
+   },
+   "category": "yoga",
+   "minutes": 15,
+   "level": "beginner",
+   "intensity": "moderate",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "yoga",
+    "fitness"
+   ],
+   "description": {
+    "en": "A short vinyasa-inspired flow to wake up body and attention.",
+    "es": "Una secuencia breve inspirada en vinyasa para despertar cuerpo y atención."
+   },
+   "objective": {
+    "en": "Begin the day awake and present.",
+    "es": "Comenzar el día despierto y presente."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "gentle-yoga-10"
+   ],
+   "blocks": [
+    {
+     "id": "flow",
+     "title": {
+      "en": "Flow",
+      "es": "Secuencia"
+     },
+     "rounds": 2,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "half-sun-salutation-0",
+       "kind": "exercise",
+       "exerciseId": "half-sun-salutation",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "downward-dog-1",
+       "kind": "exercise",
+       "exerciseId": "downward-dog",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "low-lunge-2",
+       "kind": "exercise",
+       "exerciseId": "low-lunge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "chair-pose-3",
+       "kind": "exercise",
+       "exerciseId": "chair-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "warrior-two-4",
+       "kind": "exercise",
+       "exerciseId": "warrior-two",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "close",
+     "title": {
+      "en": "Close",
+      "es": "Cierre"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "tree-pose-0",
+       "kind": "exercise",
+       "exerciseId": "tree-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "mountain-pose-1",
+       "kind": "exercise",
+       "exerciseId": "mountain-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 60
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning"
+   ],
+   "artSeed": 302,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "vinyasa",
+    "morning"
+   ]
+  },
+  {
+   "id": "evening-flow-20",
+   "version": 1,
+   "title": {
+    "en": "Evening Flow",
+    "es": "Secuencia nocturna"
+   },
+   "subtitle": {
+    "en": "Let the day go",
+    "es": "Deja ir el día"
+   },
+   "category": "yoga",
+   "minutes": 20,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat",
+    "block"
+   ],
+   "goals": [
+    "yoga",
+    "meditate"
+   ],
+   "description": {
+    "en": "Slow, grounding postures and longer holds that prepare the body for rest.",
+    "es": "Posturas lentas y sostenes más largos que preparan el cuerpo para descansar."
+   },
+   "objective": {
+    "en": "Close the day calmly.",
+    "es": "Cerrar el día con calma."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "evening-mobility-15"
+   ],
+   "blocks": [
+    {
+     "id": "unwind",
+     "title": {
+      "en": "Unwind",
+      "es": "Soltar"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "childs-pose-0",
+       "kind": "exercise",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "cat-cow-1",
+       "kind": "exercise",
+       "exerciseId": "cat-cow",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "low-lunge-2",
+       "kind": "exercise",
+       "exerciseId": "low-lunge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "triangle-3",
+       "kind": "exercise",
+       "exerciseId": "triangle",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "seated-forward-fold-4",
+       "kind": "exercise",
+       "exerciseId": "seated-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "sphinx-5",
+       "kind": "exercise",
+       "exerciseId": "sphinx",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 120
+       }
+      },
+      {
+       "id": "figure-four-6",
+       "kind": "exercise",
+       "exerciseId": "figure-four",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      }
+     ]
+    },
+    {
+     "id": "rest",
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "supported-bridge-0",
+       "kind": "cooldown",
+       "exerciseId": "supported-bridge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 120
+       }
+      },
+      {
+       "id": "legs-up-wall-1",
+       "kind": "cooldown",
+       "exerciseId": "legs-up-wall",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "supine-twist-2",
+       "kind": "cooldown",
+       "exerciseId": "supine-twist",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "savasana-3",
+       "kind": "cooldown",
+       "exerciseId": "savasana",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 240
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": true,
+   "suggestedOfflineMode": "sleep",
+   "isFreeform": false,
+   "bestDayParts": [
+    "evening",
+    "night"
+   ],
+   "artSeed": 303,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "yin",
+    "evening"
+   ]
+  },
+  {
+   "id": "gentle-yoga-10",
+   "version": 1,
+   "title": {
+    "en": "Gentle Yoga",
+    "es": "Yoga suave"
+   },
+   "subtitle": {
+    "en": "Ten kind minutes",
+    "es": "Diez minutos amables"
+   },
+   "category": "yoga",
+   "minutes": 10,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "mat"
+   ],
+   "goals": [
+    "yoga",
+    "flexibility",
+    "meditate"
+   ],
+   "description": {
+    "en": "An accessible practice with soft postures for any day.",
+    "es": "Una práctica accesible con posturas suaves para cualquier día."
+   },
+   "objective": {
+    "en": "Reconnect with your body.",
+    "es": "Reconectar con tu cuerpo."
+   },
+   "warnings": [
+    {
+     "en": "Stop if you feel pain, dizziness or discomfort.",
+     "es": "Detente si sientes dolor, mareo o malestar."
+    }
+   ],
+   "alternativeIds": [
+    "beginner-yoga-20"
+   ],
+   "blocks": [
+    {
+     "id": "practice",
+     "title": {
+      "en": "Practice",
+      "es": "Práctica"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "mountain-pose-0",
+       "kind": "exercise",
+       "exerciseId": "mountain-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "cat-cow-1",
+       "kind": "exercise",
+       "exerciseId": "cat-cow",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "childs-pose-2",
+       "kind": "exercise",
+       "exerciseId": "childs-pose",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "low-lunge-3",
+       "kind": "exercise",
+       "exerciseId": "low-lunge",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "butterfly-stretch-4",
+       "kind": "exercise",
+       "exerciseId": "butterfly-stretch",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "seated-forward-fold-5",
+       "kind": "exercise",
+       "exerciseId": "seated-forward-fold",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "supine-twist-6",
+       "kind": "cooldown",
+       "exerciseId": "supine-twist",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "savasana-7",
+       "kind": "cooldown",
+       "exerciseId": "savasana",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 120
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "body",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 304,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "gentle",
+    "relax"
+   ]
+  },
+  {
+   "id": "mindful-pause-5",
+   "version": 1,
+   "title": {
+    "en": "5-Minute Mindful Pause",
+    "es": "Pausa consciente de 5 minutos"
+   },
+   "subtitle": {
+    "en": "A breath between notifications",
+    "es": "Un respiro entre notificaciones"
+   },
+   "category": "mind",
+   "minutes": 5,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "meditate",
+    "focus",
+    "lessPhone"
+   ],
+   "description": {
+    "en": "A short reset when you notice the urge to pick up your phone.",
+    "es": "Un reinicio breve cuando notas el impulso de agarrar el teléfono."
+   },
+   "objective": {
+    "en": "Choose your next minute consciously.",
+    "es": "Elegir tu próximo minuto de forma consciente."
+   },
+   "warnings": [],
+   "alternativeIds": [
+    "focus-10"
+   ],
+   "blocks": [
+    {
+     "id": "practice",
+     "title": {
+      "en": "Practice",
+      "es": "Práctica"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "set-intention-0",
+       "kind": "breathing",
+       "exerciseId": "set-intention",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       }
+      },
+      {
+       "id": "extended-exhale-1",
+       "kind": "breathing",
+       "exerciseId": "extended-exhale",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 105
+       }
+      },
+      {
+       "id": "open-awareness-2",
+       "kind": "breathing",
+       "exerciseId": "open-awareness",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 90
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "focus",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "artSeed": 401,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "breath",
+    "short"
+   ]
+  },
+  {
+   "id": "focus-10",
+   "version": 1,
+   "title": {
+    "en": "10-Minute Focus",
+    "es": "Concentración en 10 minutos"
+   },
+   "subtitle": {
+    "en": "Train attention before deep work",
+    "es": "Entrena la atención antes del trabajo profundo"
+   },
+   "category": "mind",
+   "minutes": 10,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "focus",
+    "meditate",
+    "discipline"
+   ],
+   "description": {
+    "en": "Breath-anchored attention training followed by a clear intention for your next block of work.",
+    "es": "Entrenamiento de la atención anclado en la respiración, seguido de una intención clara para tu próximo bloque de trabajo."
+   },
+   "objective": {
+    "en": "Arrive at your work with a quiet mind.",
+    "es": "Llegar a tu trabajo con la mente en calma."
+   },
+   "warnings": [],
+   "alternativeIds": [
+    "mindful-pause-5"
+   ],
+   "blocks": [
+    {
+     "id": "practice",
+     "title": {
+      "en": "Practice",
+      "es": "Práctica"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "set-intention-0",
+       "kind": "breathing",
+       "exerciseId": "set-intention",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "box-breathing-1",
+       "kind": "breathing",
+       "exerciseId": "box-breathing",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "breath-anchor-2",
+       "kind": "breathing",
+       "exerciseId": "breath-anchor",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 300
+       }
+      },
+      {
+       "id": "open-awareness-3",
+       "kind": "breathing",
+       "exerciseId": "open-awareness",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 60
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "focus",
+   "isFreeform": false,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon"
+   ],
+   "artSeed": 402,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "focus",
+    "work"
+   ]
+  },
+  {
+   "id": "evening-reflection-10",
+   "version": 1,
+   "title": {
+    "en": "Evening Reflection",
+    "es": "Reflexión nocturna"
+   },
+   "subtitle": {
+    "en": "Close the day with intention",
+    "es": "Cierra el día con intención"
+   },
+   "category": "mind",
+   "minutes": 10,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "meditate",
+    "discipline"
+   ],
+   "description": {
+    "en": "A body scan and a gentle review of the day, ending with three good things.",
+    "es": "Un recorrido corporal y un repaso amable del día, que termina con tres cosas buenas."
+   },
+   "objective": {
+    "en": "Rest knowing what mattered today.",
+    "es": "Descansar sabiendo qué importó hoy."
+   },
+   "warnings": [],
+   "alternativeIds": [
+    "mindful-pause-5"
+   ],
+   "blocks": [
+    {
+     "id": "practice",
+     "title": {
+      "en": "Practice",
+      "es": "Práctica"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "extended-exhale-0",
+       "kind": "breathing",
+       "exerciseId": "extended-exhale",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0
+      },
+      {
+       "id": "body-scan-1",
+       "kind": "breathing",
+       "exerciseId": "body-scan",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 180
+       }
+      },
+      {
+       "id": "evening-review-2",
+       "kind": "reflection",
+       "exerciseId": "evening-review",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 180
+       }
+      },
+      {
+       "id": "three-good-things-3",
+       "kind": "reflection",
+       "exerciseId": "three-good-things",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "measure": {
+        "type": "time",
+        "seconds": 120
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "sleep",
+   "isFreeform": false,
+   "bestDayParts": [
+    "evening",
+    "night"
+   ],
+   "artSeed": 403,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "evening",
+    "journaling"
+   ]
+  },
+  {
+   "id": "mindful-walk-20",
+   "version": 1,
+   "title": {
+    "en": "Mindful Walk",
+    "es": "Caminata consciente"
+   },
+   "subtitle": {
+    "en": "Twenty minutes, eyes up",
+    "es": "Veinte minutos, mirada al frente"
+   },
+   "category": "outdoor",
+   "minutes": 20,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "experiences",
+    "lessPhone",
+    "meditate"
+   ],
+   "description": {
+    "en": "A guided walk without looking at the screen. The voice marks the start, the middle and the end.",
+    "es": "Una caminata guiada sin mirar la pantalla. La voz marca el inicio, la mitad y el final."
+   },
+   "objective": {
+    "en": "Be where your feet are.",
+    "es": "Estar donde están tus pies."
+   },
+   "warnings": [
+    {
+     "en": "Stay aware of traffic and your surroundings.",
+     "es": "Mantente atento al tráfico y a tu entorno."
+    }
+   ],
+   "alternativeIds": [
+    "offline-reading-30"
+   ],
+   "blocks": [
+    {
+     "id": "walk",
+     "title": {
+      "en": "Walk",
+      "es": "Caminata"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "free-0",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 60,
+       "cue": {
+        "en": "Leave your phone in your pocket. Notice the temperature of the air.",
+        "es": "Deja el teléfono en el bolsillo. Nota la temperatura del aire."
+       }
+      },
+      {
+       "id": "free-1",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 1020,
+       "cue": {
+        "en": "Walk at an easy pace. Notice five things you see, four you hear, three you feel.",
+        "es": "Camina a ritmo tranquilo. Observa cinco cosas que ves, cuatro que oyes, tres que sientes."
+       }
+      },
+      {
+       "id": "free-2",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 120,
+       "cue": {
+        "en": "Slow down. Take three deep breaths before going back.",
+        "es": "Baja el ritmo. Respira profundo tres veces antes de volver."
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "nature",
+   "isFreeform": true,
+   "bestDayParts": [
+    "morning",
+    "midday",
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 501,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "walk",
+    "outdoor"
+   ]
+  },
+  {
+   "id": "offline-reading-30",
+   "version": 1,
+   "title": {
+    "en": "Offline Reading",
+    "es": "Lectura sin conexión"
+   },
+   "subtitle": {
+    "en": "Thirty minutes with a book",
+    "es": "Treinta minutos con un libro"
+   },
+   "category": "life",
+   "minutes": 30,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "readMore",
+    "lessPhone",
+    "focus"
+   ],
+   "description": {
+    "en": "Protected time to read on paper, with OFFLINE keeping distractions away.",
+    "es": "Tiempo protegido para leer en papel, con OFFLINE alejando las distracciones."
+   },
+   "objective": {
+    "en": "Read more. Scroll less.",
+    "es": "Leer más. Deslizar menos."
+   },
+   "warnings": [],
+   "alternativeIds": [
+    "creative-session-30"
+   ],
+   "blocks": [
+    {
+     "id": "read",
+     "title": {
+      "en": "Read",
+      "es": "Lectura"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "free-0",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 60,
+       "cue": {
+        "en": "Choose a book. Find a comfortable place.",
+        "es": "Elige un libro. Busca un lugar cómodo."
+       }
+      },
+      {
+       "id": "free-1",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 1680,
+       "cue": {
+        "en": "Read. If your mind wanders to your phone, return to the page.",
+        "es": "Lee. Si tu mente se va al teléfono, vuelve a la página."
+       }
+      },
+      {
+       "id": "free-2",
+       "kind": "reflection",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 60,
+       "cue": {
+        "en": "Close the book. What stayed with you?",
+        "es": "Cierra el libro. ¿Qué te quedó?"
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "create",
+   "isFreeform": true,
+   "bestDayParts": [
+    "afternoon",
+    "evening",
+    "night"
+   ],
+   "artSeed": 601,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "reading"
+   ]
+  },
+  {
+   "id": "creative-session-30",
+   "version": 1,
+   "title": {
+    "en": "Creative Session",
+    "es": "Sesión creativa"
+   },
+   "subtitle": {
+    "en": "Draw, write, play",
+    "es": "Dibuja, escribe, toca"
+   },
+   "category": "life",
+   "minutes": 30,
+   "level": "beginner",
+   "intensity": "gentle",
+   "equipment": [
+    "none"
+   ],
+   "goals": [
+    "creativity",
+    "lessPhone",
+    "experiences"
+   ],
+   "description": {
+    "en": "Thirty minutes for writing, drawing, painting or music, with the phone silenced.",
+    "es": "Treinta minutos para escribir, dibujar, pintar o hacer música, con el teléfono en silencio."
+   },
+   "objective": {
+    "en": "Make something with your own hands.",
+    "es": "Hacer algo con tus propias manos."
+   },
+   "warnings": [],
+   "alternativeIds": [
+    "offline-reading-30"
+   ],
+   "blocks": [
+    {
+     "id": "create",
+     "title": {
+      "en": "Create",
+      "es": "Crear"
+     },
+     "rounds": 1,
+     "restBetweenRoundsSeconds": 0,
+     "steps": [
+      {
+       "id": "free-0",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 60,
+       "cue": {
+        "en": "Prepare your materials: notebook, instrument, brushes.",
+        "es": "Prepara tus materiales: cuaderno, instrumento, pinceles."
+       }
+      },
+      {
+       "id": "free-1",
+       "kind": "freeform",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 1620,
+       "cue": {
+        "en": "Create without judging. Quantity first, quality later.",
+        "es": "Crea sin juzgar. Primero cantidad, después calidad."
+       }
+      },
+      {
+       "id": "free-2",
+       "kind": "reflection",
+       "sets": 1,
+       "restBetweenSetsSeconds": 0,
+       "seconds": 120,
+       "cue": {
+        "en": "Look at what you made. Name one thing you enjoyed.",
+        "es": "Mira lo que hiciste. Nombra algo que disfrutaste."
+       }
+      }
+     ]
+    }
+   ],
+   "isPremium": false,
+   "suggestedOfflineMode": "create",
+   "isFreeform": true,
+   "bestDayParts": [
+    "afternoon",
+    "evening"
+   ],
+   "artSeed": 602,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "tags": [
+    "creativity",
+    "art"
+   ]
+  }
+ ],
+ "collections": [
+  {
+   "id": "morning-reset",
+   "title": {
+    "en": "Morning Reset",
+    "es": "Reinicio matinal"
+   },
+   "subtitle": {
+    "en": "Begin before the feed does",
+    "es": "Empieza antes que el feed"
+   },
+   "activityIds": [
+    "morning-mobility-5",
+    "morning-flow-15",
+    "mindful-pause-5",
+    "bodyweight-activation-10"
+   ]
+  },
+  {
+   "id": "stronger-every-day",
+   "title": {
+    "en": "Stronger Every Day",
+    "es": "Más fuerte cada día"
+   },
+   "subtitle": {
+    "en": "Foundations of strength",
+    "es": "Fundamentos de fuerza"
+   },
+   "activityIds": [
+    "bodyweight-activation-10",
+    "beginner-strength-20",
+    "core-15",
+    "full-body-25"
+   ]
+  },
+  {
+   "id": "move-better",
+   "title": {
+    "en": "Move Better",
+    "es": "Muévete mejor"
+   },
+   "subtitle": {
+    "en": "Mobility for real life",
+    "es": "Movilidad para la vida real"
+   },
+   "activityIds": [
+    "desk-reset-10",
+    "full-body-stretch-20",
+    "evening-mobility-15",
+    "morning-mobility-5"
+   ]
+  },
+  {
+   "id": "ten-minute-ritual",
+   "title": {
+    "en": "The 10-Minute Ritual",
+    "es": "El ritual de 10 minutos"
+   },
+   "subtitle": {
+    "en": "Ten minutes is enough",
+    "es": "Diez minutos alcanzan"
+   },
+   "activityIds": [
+    "desk-reset-10",
+    "bodyweight-activation-10",
+    "gentle-yoga-10",
+    "focus-10",
+    "evening-reflection-10"
+   ]
+  },
+  {
+   "id": "before-sleep",
+   "title": {
+    "en": "Before Sleep",
+    "es": "Antes de dormir"
+   },
+   "subtitle": {
+    "en": "Let the screen go dark first",
+    "es": "Que la pantalla se apague primero"
+   },
+   "activityIds": [
+    "evening-mobility-15",
+    "evening-flow-20",
+    "evening-reflection-10"
+   ]
+  },
+  {
+   "id": "a-moment-for-yourself",
+   "title": {
+    "en": "A Moment for Yourself",
+    "es": "Un momento para ti"
+   },
+   "subtitle": {
+    "en": "Small pauses, big difference",
+    "es": "Pausas pequeñas, gran diferencia"
+   },
+   "activityIds": [
+    "mindful-pause-5",
+    "gentle-yoga-10",
+    "focus-10"
+   ]
+  },
+  {
+   "id": "beyond-the-screen",
+   "title": {
+    "en": "Beyond the Screen",
+    "es": "Más allá de la pantalla"
+   },
+   "subtitle": {
+    "en": "Experiences in the real world",
+    "es": "Experiencias en el mundo real"
+   },
+   "activityIds": [
+    "mindful-walk-20",
+    "offline-reading-30",
+    "creative-session-30"
+   ]
+  },
+  {
+   "id": "sunday-recovery",
+   "title": {
+    "en": "Sunday Recovery",
+    "es": "Recuperación de domingo"
+   },
+   "subtitle": {
+    "en": "Slow, restorative, kind",
+    "es": "Lento, reparador, amable"
+   },
+   "activityIds": [
+    "full-body-stretch-20",
+    "gentle-yoga-10",
+    "mindful-walk-20"
+   ]
+  },
+  {
+   "id": "find-your-balance",
+   "title": {
+    "en": "Find Your Balance",
+    "es": "Encuentra tu equilibrio"
+   },
+   "subtitle": {
+    "en": "Body, mind and life",
+    "es": "Cuerpo, mente y vida"
+   },
+   "activityIds": [
+    "beginner-yoga-20",
+    "focus-10",
+    "creative-session-30",
+    "beginner-strength-20"
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "id": "seven-days-offline",
+   "version": 1,
+   "title": {
+    "en": "7 Days Offline",
+    "es": "7 días offline"
+   },
+   "subtitle": {
+    "en": "Reclaim one hour a day",
+    "es": "Recupera una hora al día"
+   },
+   "objective": {
+    "en": "Build the habit of protected, phone-free time, growing a little every day.",
+    "es": "Construir el hábito de un tiempo protegido y sin teléfono, que crece un poco cada día."
+   },
+   "dimension": "disconnect",
+   "milestones": [
+    3,
+    7
+   ],
+   "isPremium": false,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "days": [
+    {
+     "index": 1,
+     "title": {
+      "en": "The first 30 minutes",
+      "es": "Los primeros 30 minutos"
+     },
+     "activityIds": [
+      "mindful-pause-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 30,
+     "reflectionPrompt": {
+      "en": "What did you notice when the phone was out of reach?",
+      "es": "¿Qué notaste cuando el teléfono estaba lejos?"
+     }
+    },
+    {
+     "index": 2,
+     "title": {
+      "en": "Phone-free meal",
+      "es": "Comida sin teléfono"
+     },
+     "activityIds": [],
+     "isRestDay": false,
+     "offlineMinutes": 45
+    },
+    {
+     "index": 3,
+     "title": {
+      "en": "A walk without a screen",
+      "es": "Una caminata sin pantalla"
+     },
+     "activityIds": [
+      "mindful-walk-20"
+     ],
+     "isRestDay": false,
+     "reflectionPrompt": {
+      "en": "What did you see that you usually miss?",
+      "es": "¿Qué viste que normalmente te pierdes?"
+     }
+    },
+    {
+     "index": 4,
+     "title": {
+      "en": "Deep focus hour",
+      "es": "Una hora de concentración"
+     },
+     "activityIds": [
+      "focus-10"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 60
+    },
+    {
+     "index": 5,
+     "title": {
+      "en": "Read instead of scroll",
+      "es": "Leer en lugar de deslizar"
+     },
+     "activityIds": [
+      "offline-reading-30"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 6,
+     "title": {
+      "en": "Create something",
+      "es": "Crea algo"
+     },
+     "activityIds": [
+      "creative-session-30"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 7,
+     "title": {
+      "en": "Ninety minutes for you",
+      "es": "Noventa minutos para ti"
+     },
+     "activityIds": [],
+     "isRestDay": false,
+     "offlineMinutes": 90,
+     "reflectionPrompt": {
+      "en": "What will you keep from this week?",
+      "es": "¿Qué te llevas de esta semana?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "fourteen-days-mobility",
+   "version": 1,
+   "title": {
+    "en": "14 Days of Mobility",
+    "es": "14 días de movilidad"
+   },
+   "subtitle": {
+    "en": "Move better in two weeks",
+    "es": "Muévete mejor en dos semanas"
+   },
+   "objective": {
+    "en": "Gentle daily mobility with rest days, building from five to twenty minutes.",
+    "es": "Movilidad diaria suave con días de descanso, de cinco a veinte minutos."
+   },
+   "dimension": "body",
+   "milestones": [
+    7,
+    14
+   ],
+   "isPremium": false,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "days": [
+    {
+     "index": 1,
+     "title": {
+      "en": "Wake up the joints",
+      "es": "Despierta las articulaciones"
+     },
+     "activityIds": [
+      "morning-mobility-5"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 2,
+     "title": {
+      "en": "Undo the desk",
+      "es": "Deshaz el escritorio"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 3,
+     "title": {
+      "en": "Evening release",
+      "es": "Soltar por la noche"
+     },
+     "activityIds": [
+      "evening-mobility-15"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 4,
+     "title": {
+      "en": "Gentle yoga",
+      "es": "Yoga suave"
+     },
+     "activityIds": [
+      "gentle-yoga-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 5,
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "activityIds": [],
+     "isRestDay": true
+    },
+    {
+     "index": 6,
+     "title": {
+      "en": "Morning mobility",
+      "es": "Movilidad matinal"
+     },
+     "activityIds": [
+      "morning-mobility-5"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 7,
+     "title": {
+      "en": "Desk reset",
+      "es": "Reinicio de escritorio"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false,
+     "reflectionPrompt": {
+      "en": "Where do you feel more space?",
+      "es": "¿Dónde sientes más espacio?"
+     }
+    },
+    {
+     "index": 8,
+     "title": {
+      "en": "Evening mobility",
+      "es": "Movilidad nocturna"
+     },
+     "activityIds": [
+      "evening-mobility-15"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 9,
+     "title": {
+      "en": "Walk it out",
+      "es": "Sal a caminar"
+     },
+     "activityIds": [
+      "mindful-walk-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 10,
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "activityIds": [],
+     "isRestDay": true
+    },
+    {
+     "index": 11,
+     "title": {
+      "en": "Beginner yoga",
+      "es": "Yoga para principiantes"
+     },
+     "activityIds": [
+      "beginner-yoga-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 12,
+     "title": {
+      "en": "Desk reset",
+      "es": "Reinicio de escritorio"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 13,
+     "title": {
+      "en": "Evening mobility",
+      "es": "Movilidad nocturna"
+     },
+     "activityIds": [
+      "evening-mobility-15"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 14,
+     "title": {
+      "en": "Full body stretch",
+      "es": "Elongación completa"
+     },
+     "activityIds": [
+      "gentle-yoga-10",
+      "morning-mobility-5"
+     ],
+     "isRestDay": false,
+     "reflectionPrompt": {
+      "en": "How does your body feel compared to day one?",
+      "es": "¿Cómo se siente tu cuerpo comparado con el primer día?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "morning-reset",
+   "version": 1,
+   "title": {
+    "en": "Morning Reset",
+    "es": "Reinicio matinal"
+   },
+   "subtitle": {
+    "en": "Five mornings that start with you",
+    "es": "Cinco mañanas que empiezan contigo"
+   },
+   "objective": {
+    "en": "Replace the first scroll of the day with movement and intention.",
+    "es": "Reemplazar el primer scroll del día con movimiento e intención."
+   },
+   "dimension": "mind",
+   "milestones": [
+    5
+   ],
+   "isPremium": false,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "days": [
+    {
+     "index": 1,
+     "title": {
+      "en": "Move first",
+      "es": "Primero, moverte"
+     },
+     "activityIds": [
+      "morning-mobility-5",
+      "mindful-pause-5"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 2,
+     "title": {
+      "en": "Flow",
+      "es": "Fluir"
+     },
+     "activityIds": [
+      "morning-flow-15"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 3,
+     "title": {
+      "en": "Activate",
+      "es": "Activar"
+     },
+     "activityIds": [
+      "bodyweight-activation-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 4,
+     "title": {
+      "en": "Focus",
+      "es": "Concentración"
+     },
+     "activityIds": [
+      "focus-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 5,
+     "title": {
+      "en": "Your own morning",
+      "es": "Tu propia mañana"
+     },
+     "activityIds": [
+      "morning-mobility-5",
+      "mindful-pause-5"
+     ],
+     "isRestDay": false,
+     "reflectionPrompt": {
+      "en": "What changed when the morning started with you?",
+      "es": "¿Qué cambió cuando la mañana empezó contigo?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "thirty-days-of-becoming",
+   "version": 1,
+   "title": {
+    "en": "30 Days of Becoming",
+    "es": "30 días de transformación"
+   },
+   "subtitle": {
+    "en": "Body, mind and life — one month",
+    "es": "Cuerpo, mente y vida durante un mes"
+   },
+   "objective": {
+    "en": "A month that alternates strength, mobility, mind and offline experiences, with rest built in.",
+    "es": "Un mes que alterna fuerza, movilidad, mente y experiencias offline, con descanso incluido."
+   },
+   "dimension": "body",
+   "milestones": [
+    7,
+    14,
+    21,
+    30
+   ],
+   "isPremium": true,
+   "review": {
+    "status": "pending_professional_review",
+    "notes": "Authored during development. Requires review by a certified trainer / yoga teacher before commercial launch."
+   },
+   "publication": "published",
+   "days": [
+    {
+     "index": 1,
+     "title": {
+      "en": "Begin",
+      "es": "Comenzar"
+     },
+     "activityIds": [
+      "morning-mobility-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 30
+    },
+    {
+     "index": 2,
+     "title": {
+      "en": "Strength",
+      "es": "Fuerza"
+     },
+     "activityIds": [
+      "bodyweight-activation-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 3,
+     "title": {
+      "en": "Mind",
+      "es": "Mente"
+     },
+     "activityIds": [
+      "mindful-pause-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 45
+    },
+    {
+     "index": 4,
+     "title": {
+      "en": "Move",
+      "es": "Moverte"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 5,
+     "title": {
+      "en": "Walk",
+      "es": "Caminar"
+     },
+     "activityIds": [
+      "mindful-walk-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 6,
+     "title": {
+      "en": "Read",
+      "es": "Leer"
+     },
+     "activityIds": [
+      "offline-reading-30"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 7,
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "activityIds": [],
+     "isRestDay": true
+    },
+    {
+     "index": 8,
+     "title": {
+      "en": "Begin",
+      "es": "Comenzar"
+     },
+     "activityIds": [
+      "morning-mobility-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 30
+    },
+    {
+     "index": 9,
+     "title": {
+      "en": "Strength",
+      "es": "Fuerza"
+     },
+     "activityIds": [
+      "bodyweight-activation-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 10,
+     "title": {
+      "en": "Mind",
+      "es": "Mente"
+     },
+     "activityIds": [
+      "mindful-pause-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 45
+    },
+    {
+     "index": 11,
+     "title": {
+      "en": "Move",
+      "es": "Moverte"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 12,
+     "title": {
+      "en": "Walk",
+      "es": "Caminar"
+     },
+     "activityIds": [
+      "mindful-walk-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 13,
+     "title": {
+      "en": "Read",
+      "es": "Leer"
+     },
+     "activityIds": [
+      "offline-reading-30"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 14,
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "activityIds": [],
+     "isRestDay": true
+    },
+    {
+     "index": 15,
+     "title": {
+      "en": "Begin",
+      "es": "Comenzar"
+     },
+     "activityIds": [
+      "morning-mobility-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 30
+    },
+    {
+     "index": 16,
+     "title": {
+      "en": "Strength",
+      "es": "Fuerza"
+     },
+     "activityIds": [
+      "bodyweight-activation-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 17,
+     "title": {
+      "en": "Mind",
+      "es": "Mente"
+     },
+     "activityIds": [
+      "mindful-pause-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 45
+    },
+    {
+     "index": 18,
+     "title": {
+      "en": "Move",
+      "es": "Moverte"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 19,
+     "title": {
+      "en": "Walk",
+      "es": "Caminar"
+     },
+     "activityIds": [
+      "mindful-walk-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 20,
+     "title": {
+      "en": "Read",
+      "es": "Leer"
+     },
+     "activityIds": [
+      "offline-reading-30"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 21,
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "activityIds": [],
+     "isRestDay": true
+    },
+    {
+     "index": 22,
+     "title": {
+      "en": "Begin",
+      "es": "Comenzar"
+     },
+     "activityIds": [
+      "morning-mobility-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 30
+    },
+    {
+     "index": 23,
+     "title": {
+      "en": "Strength",
+      "es": "Fuerza"
+     },
+     "activityIds": [
+      "bodyweight-activation-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 24,
+     "title": {
+      "en": "Mind",
+      "es": "Mente"
+     },
+     "activityIds": [
+      "mindful-pause-5"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 45
+    },
+    {
+     "index": 25,
+     "title": {
+      "en": "Move",
+      "es": "Moverte"
+     },
+     "activityIds": [
+      "desk-reset-10"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 26,
+     "title": {
+      "en": "Walk",
+      "es": "Caminar"
+     },
+     "activityIds": [
+      "mindful-walk-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 27,
+     "title": {
+      "en": "Read",
+      "es": "Leer"
+     },
+     "activityIds": [
+      "offline-reading-30"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 28,
+     "title": {
+      "en": "Rest",
+      "es": "Descanso"
+     },
+     "activityIds": [],
+     "isRestDay": true
+    },
+    {
+     "index": 29,
+     "title": {
+      "en": "Strength",
+      "es": "Fuerza"
+     },
+     "activityIds": [
+      "beginner-strength-20"
+     ],
+     "isRestDay": false
+    },
+    {
+     "index": 30,
+     "title": {
+      "en": "Becoming",
+      "es": "Transformación"
+     },
+     "activityIds": [
+      "gentle-yoga-10",
+      "evening-reflection-10"
+     ],
+     "isRestDay": false,
+     "offlineMinutes": 60
+    }
+   ]
+  }
+ ]
+}
