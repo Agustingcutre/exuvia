@@ -1,0 +1,588 @@
+/* EXUVIA UI strings (es). Keys are checked by scripts/check_strings.py. */
+
+
+/* activities */
+"activities.byTime.a11y" = "Actividades de hasta %ld minutos";
+"activities.byTime.eyebrow" = "Por tiempo";
+"activities.byTime.title" = "¿Cuánto tiempo tienes?";
+"activities.empty.body" = "Prueba con menos filtros o más duración.";
+"activities.empty.title" = "Nada coincide con estos filtros";
+"activities.eyebrow" = "Biblioteca";
+"activities.favorites.eyebrow" = "Guardadas";
+"activities.favorites.title" = "Tus favoritas";
+"activities.featured" = "Para ti ahora";
+"activities.history.eyebrow" = "Recientes";
+"activities.history.title" = "Hechas hace poco";
+"activities.results" = "%ld actividades";
+"activities.title" = "Actividades";
+
+/* activity */
+"activity.alternatives" = "Actividades similares";
+"activity.equipment" = "Necesitarás: %@";
+"activity.favorite" = "Guardar en favoritas";
+"activity.freeform.title" = "Cómo funciona";
+"activity.noEquipment" = "No necesitas material";
+"activity.notMedical" = "EXUVIA no es consejo médico. Para si sientes dolor, mareo o malestar.";
+"activity.objective" = "Para qué";
+"activity.safety" = "Antes de empezar";
+"activity.sequence.eyebrow" = "Secuencia";
+"activity.sequence.title" = "%ld movimientos";
+"activity.start" = "Empezar · %@";
+"activity.startOffline" = "Empezar con OFFLINE · %@";
+"activity.startOffline.short" = "Con OFFLINE";
+
+/* appearance */
+"appearance.dark" = "Oscura";
+"appearance.light" = "Clara";
+"appearance.system" = "Sistema";
+
+/* brand */
+"brand.tagline" = "Menos scroll. Más vida.";
+
+/* bucket */
+"bucket.life" = "Vida real";
+"bucket.mind" = "Mente";
+"bucket.mobility" = "Movilidad";
+"bucket.offline" = "OFFLINE";
+"bucket.outdoor" = "Aire libre";
+"bucket.training" = "Entrenamiento";
+"bucket.yoga" = "Yoga";
+
+/* category */
+"category.life" = "Vida real";
+"category.mind" = "Mente";
+"category.mobility" = "Movilidad";
+"category.outdoor" = "Aire libre";
+"category.training" = "Entrenamiento";
+"category.yoga" = "Yoga";
+
+/* common */
+"common.all" = "Todo";
+"common.back" = "Atrás";
+"common.cancel" = "Cancelar";
+"common.close" = "Cerrar";
+"common.continue" = "Continuar";
+"common.done" = "Listo";
+"common.save" = "Guardar";
+"common.skip" = "Omitir";
+"common.start" = "Empezar";
+
+/* completion */
+"completion.complete" = "Sesión completa";
+"completion.counted" = "Sumado a tu Banco de Tiempo y a tu Evolución.";
+"completion.effort" = "¿Cómo lo sentiste?";
+"completion.ended" = "Sesión terminada";
+"completion.interrupted" = "Sesión interrumpida";
+"completion.minutes" = "activos";
+"completion.notCounted" = "Menos de un minuto: no cuenta, así tus cifras siguen siendo reales.";
+"completion.offlineStillOn" = "OFFLINE continúa: quedan %@.";
+"completion.partial" = "Sesión guardada";
+"completion.reflection" = "Una nota para ti";
+"completion.reflection.placeholder" = "Opcional";
+"completion.steps" = "pasos";
+"completion.withOffline" = "con OFFLINE";
+
+/* content */
+"content.pendingReview" = "Contenido en desarrollo, pendiente de revisión por un profesional cualificado antes de su publicación.";
+
+/* dimension */
+"dimension.body" = "Cuerpo";
+"dimension.disconnect" = "Desconexión";
+"dimension.life" = "Vida";
+"dimension.mind" = "Mente";
+
+/* equipment */
+"equipment.band" = "Banda elástica";
+"equipment.block" = "Bloque de yoga";
+"equipment.chair" = "Silla";
+"equipment.dumbbells" = "Mancuernas";
+"equipment.gym" = "Gimnasio";
+"equipment.mat" = "Esterilla";
+"equipment.none" = "Sin material";
+
+/* evolution */
+"evolution.activeDays" = "días activos en las últimas dos semanas";
+"evolution.contemplate.hint" = "Toca para contemplar";
+"evolution.contemplate.text" = "Respira con ella. Aquí no hay nada que hacer.";
+"evolution.disclaimer" = "Tu evolución nunca retrocede y no premia el exceso: crece con regularidad y equilibrio.";
+"evolution.eyebrow" = "Tu evolución";
+"evolution.stageNumber" = "Etapa %ld de 5";
+"evolution.track.a11y" = "Etapa %@, %ld por ciento hacia la siguiente";
+
+/* exercise */
+"exercise.expand.hint" = "Muestra las instrucciones";
+"exercise.reps" = "%ld rep.";
+"exercise.repsPerSide" = "%ld rep. por lado";
+"exercise.seconds" = "%ld s";
+"exercise.secondsPerSide" = "%ld s por lado";
+
+/* filters */
+"filters.category" = "Categoría";
+"filters.clear" = "Quitar filtros";
+"filters.duration" = "Duración";
+"filters.equipment" = "Material";
+"filters.freeOnly" = "Solo gratuitas";
+"filters.goal" = "Objetivo";
+"filters.intensity" = "Intensidad";
+"filters.level" = "Nivel";
+"filters.myEquipment" = "Solo lo que tengo";
+"filters.title" = "Filtros";
+"filters.upTo" = "≤ %ld min";
+
+/* format */
+"format.hours" = "%ld h";
+"format.hoursMinutes" = "%ld h %ld min";
+"format.minutes" = "%ld min";
+"format.minutesLong" = "%ld minutos";
+"format.secondsLong" = "%ld segundos";
+
+/* generator */
+"generator.build" = "Crear sesión";
+"generator.explain" = "Las sesiones se arman con reglas fijas a partir de los ejercicios de la biblioteca: calentamiento, bloque principal y vuelta a la calma, respetando tus limitaciones.";
+"generator.eyebrow" = "Hecha para ti";
+"generator.failed" = "No hay suficientes ejercicios adecuados para esa combinación. Prueba otro foco o más tiempo.";
+"generator.subtitle" = "Elige tiempo, foco y material. La armamos con ejercicios de la biblioteca.";
+"generator.title" = "Crear una sesión";
+
+/* goal */
+"goal.creativity" = "Crear más";
+"goal.discipline" = "Construir disciplina";
+"goal.experiences" = "Vivir más experiencias";
+"goal.fitness" = "Ponerme en forma";
+"goal.flexibility" = "Ganar movilidad";
+"goal.focus" = "Concentrarme mejor";
+"goal.lessPhone" = "Usar menos el móvil";
+"goal.meditate" = "Meditar";
+"goal.readMore" = "Leer más";
+"goal.trainRegularly" = "Entrenar con constancia";
+"goal.yoga" = "Practicar yoga";
+
+/* intensity */
+"intensity.gentle" = "Suave";
+"intensity.moderate" = "Moderada";
+"intensity.vigorous" = "Intensa";
+
+/* level */
+"level.advanced" = "Avanzado";
+"level.beginner" = "Inicial";
+"level.intermediate" = "Intermedio";
+
+/* limitation */
+"limitation.hips" = "Caderas";
+"limitation.knees" = "Rodillas";
+"limitation.lowerBack" = "Zona lumbar";
+"limitation.neck" = "Cuello";
+"limitation.shoulders" = "Hombros";
+"limitation.wrists" = "Muñecas";
+
+/* meta */
+"meta.duration" = "Duración";
+"meta.intensity" = "Intensidad";
+"meta.level" = "Nivel";
+
+/* moment */
+"moment.program.body" = "Lo hiciste a tu manera. Lo que construiste se queda contigo.";
+"moment.program.eyebrow" = "Programa completado";
+"moment.stage.eyebrow" = "Una nueva etapa";
+
+/* notification */
+"notification.daily.body" = "Tu tiempo te espera fuera de la pantalla.";
+"notification.daily.title" = "Un momento para ti";
+"notification.offlineEnd.body" = "Tus apps vuelven a estar disponibles. Respira antes de abrirlas.";
+"notification.offlineEnd.title" = "OFFLINE completado";
+"notification.ritual.body" = "Un momento para tu ritual.";
+
+/* offline */
+"offline.active.a11y" = "OFFLINE en curso, quedan %@. Abre la sesión.";
+"offline.active.eyebrow" = "OFFLINE en curso";
+"offline.done.body" = "Tiempo de %@, de vuelta en tu vida.";
+"offline.done.complete" = "Estuviste OFFLINE";
+"offline.done.early" = "Sesión terminada";
+"offline.done.metricNote" = "Esto es tiempo OFFLINE medido por EXUVIA, no tu tiempo total de pantalla.";
+"offline.done.mood" = "¿Cómo te sientes?";
+"offline.done.mood.a11y" = "Ánimo %ld de 5";
+"offline.done.reflection" = "¿Qué hiciste?";
+"offline.done.reflection.placeholder" = "Opcional, solo para ti";
+"offline.duration" = "Duración";
+"offline.elapsed" = "%@ vividos";
+"offline.end" = "Terminar sesión";
+"offline.endConfirm.message" = "El tiempo que ya viviste sigue contando.";
+"offline.endConfirm.title" = "¿Terminar OFFLINE ahora?";
+"offline.endsAt" = "Termina a las %@";
+"offline.error.duration" = "Elige entre 5 minutos y 12 horas.";
+"offline.essentials" = "Las llamadas, los contactos de emergencia y las funciones del sistema siguen disponibles.";
+"offline.eyebrow" = "Protege tu tiempo";
+"offline.history" = "Historial";
+"offline.history.empty" = "Tus sesiones aparecerán aquí.";
+"offline.history.enforced" = "apps en pausa";
+"offline.history.voluntary" = "voluntaria";
+"offline.intention" = "Intención";
+"offline.intention.placeholder.body" = "¿Cómo se moverá tu cuerpo hoy?";
+"offline.intention.placeholder.create" = "¿Qué vas a crear?";
+"offline.intention.placeholder.custom" = "¿Para qué es este tiempo?";
+"offline.intention.placeholder.focus" = "¿A qué le darás toda tu atención?";
+"offline.intention.placeholder.nature" = "¿A dónde vas?";
+"offline.intention.placeholder.sleep" = "¿Cómo quieres cerrar el día?";
+"offline.intention.placeholder.social" = "¿Con quién vas a estar?";
+"offline.keepGoing" = "Seguir";
+"offline.minimize" = "Cerrar esta pantalla";
+"offline.mode.body" = "Cuerpo";
+"offline.mode.body.subtitle" = "Moverte, entrenar, estirar.";
+"offline.mode.create" = "Crear";
+"offline.mode.create.subtitle" = "Hacer algo con las manos o con la cabeza.";
+"offline.mode.custom" = "A tu manera";
+"offline.mode.custom.subtitle" = "Tu tiempo, tus reglas.";
+"offline.mode.focus" = "Enfoque";
+"offline.mode.focus.subtitle" = "Trabajo profundo, una cosa a la vez.";
+"offline.mode.nature" = "Naturaleza";
+"offline.mode.nature.subtitle" = "Afuera, sin pantalla entre tú y el mundo.";
+"offline.mode.sleep" = "Descanso";
+"offline.mode.sleep.subtitle" = "Bajar el ritmo y proteger tu noche.";
+"offline.mode.social" = "Juntos";
+"offline.mode.social.subtitle" = "Estar de verdad con quien tienes delante.";
+"offline.modes" = "Modos";
+"offline.noSelection" = "No elegiste apps para pausar. Esta sesión será voluntaria.";
+"offline.quick.subtitle" = "Tu sesión habitual, con un toque.";
+"offline.quick.title" = "Empezar ahora";
+"offline.remaining" = "restantes";
+"offline.restrictions" = "Bloqueo de apps";
+"offline.restrictions.choose" = "Elegir apps";
+"offline.restrictions.edit" = "Editar apps";
+"offline.restrictions.explain" = "Con permiso de Tiempo de uso, OFFLINE pausa las apps que elijas hasta que termine la sesión.";
+"offline.restrictions.none" = "No hay apps elegidas. Las sesiones serán voluntarias.";
+"offline.restrictions.selected" = "En pausa durante las sesiones: %@";
+"offline.restrictions.summary" = "%ld apps, %ld categorías";
+"offline.start" = "Pasar a OFFLINE · %@";
+"offline.status.enforced" = "Las apps elegidas están en pausa";
+"offline.status.noSelection" = "Sin apps elegidas · voluntaria";
+"offline.status.voluntary" = "Sesión voluntaria";
+"offline.subtitle" = "Deja el móvil y ve a vivir.";
+"offline.thisWeek" = "%@ OFFLINE esta semana";
+"offline.title" = "OFFLINE";
+"offline.voluntary" = "Sesión voluntaria: no se bloquea nada. Es un compromiso contigo.";
+"offline.whatHappens" = "Qué pasa";
+"offline.willRestrict" = "Las apps que elegiste quedan en pausa hasta el final. Puedes terminar antes cuando quieras.";
+
+/* onboarding */
+"onboarding.body.equipment" = "¿Qué tienes a mano?";
+"onboarding.body.eyebrow" = "Tu cuerpo";
+"onboarding.body.intensity" = "Intensidad preferida";
+"onboarding.body.level" = "Experiencia";
+"onboarding.body.limitations" = "¿Algo que debamos cuidar?";
+"onboarding.body.limitationsNote" = "Lo usamos para evitar ciertos movimientos. No es una valoración médica: si tienes dolor o una lesión, consulta antes con un profesional.";
+"onboarding.body.subtitle" = "Opcional. Nada de esto se comparte.";
+"onboarding.body.title" = "Para sugerirte lo adecuado.";
+"onboarding.commitment.categories" = "¿Qué te atrae más?";
+"onboarding.commitment.eyebrow" = "Tu compromiso";
+"onboarding.commitment.perDay" = "al día";
+"onboarding.commitment.reminderTime" = "Hora";
+"onboarding.commitment.reminders" = "Un recordatorio diario, amable";
+"onboarding.commitment.remindersNote" = "Como mucho una notificación al día. Nunca para engancharte a la app.";
+"onboarding.commitment.title" = "¿Cuánto tiempo al día para ti?";
+"onboarding.evolution.body" = "Cada minuto OFFLINE, cada sesión y cada ritual le dan forma. Nunca te castiga: si paras, descansa. Y no premia el exceso: el equilibrio es lo que lo hace florecer.";
+"onboarding.evolution.eyebrow" = "Tu evolución";
+"onboarding.evolution.title" = "Esto es tuyo. Crece con lo que vives.";
+"onboarding.first.explore" = "Explorar primero";
+"onboarding.first.eyebrow" = "Primer paso";
+"onboarding.first.offline" = "Pasar a OFFLINE ahora";
+"onboarding.first.offlineDetail" = "Una primera sesión para sentir la diferencia.";
+"onboarding.first.subtitle" = "Empieza ahora o explora primero. Las dos cosas valen.";
+"onboarding.first.title" = "Tus primeros %@.";
+"onboarding.intention.eyebrow" = "Tu intención";
+"onboarding.intention.subtitle" = "Elige todas las que quieras. Puedes cambiarlas después.";
+"onboarding.intention.title" = "¿Qué quieres hacer con ese tiempo?";
+"onboarding.manifesto.body" = "EXUVIA es la piel que deja un insecto cuando crece. Esta app funciona igual: cuanto menos la uses, más vives. Te ayudamos a soltar el móvil y a invertir ese tiempo en tu cuerpo, tu mente y tu vida.";
+"onboarding.manifesto.cta" = "Empezar";
+"onboarding.manifesto.title" = "Deja atrás tu viejo yo.";
+"onboarding.permissions.allow" = "Permitir Tiempo de uso";
+"onboarding.permissions.continueLimited" = "Continuar sin bloqueo";
+"onboarding.permissions.eyebrow" = "Permisos";
+"onboarding.permissions.later" = "Decidir más tarde";
+"onboarding.permissions.point1" = "Tú eliges qué apps y categorías. EXUVIA nunca ve sus nombres ni tu actividad.";
+"onboarding.permissions.point2" = "Las restricciones solo existen mientras dura una sesión, y puedes terminarla cuando quieras.";
+"onboarding.permissions.point3" = "Sin permiso, OFFLINE funciona igual como sesión voluntaria.";
+"onboarding.permissions.subtitle" = "El Tiempo de uso del iPhone permite a EXUVIA pausar las apps que te distraen mientras vives. Tú mantienes el control.";
+"onboarding.permissions.title" = "OFFLINE puede bloquear las apps que elijas.";
+"onboarding.reality.days" = "días completos al año";
+"onboarding.reality.estimate" = "Estas cifras son una estimación a partir de lo que nos dijiste, no una medición.";
+"onboarding.reality.eyebrow" = "La realidad";
+"onboarding.reality.goal" = "¿Dónde te gustaría estar?";
+"onboarding.reality.goalValue" = "%@ al día";
+"onboarding.reality.reclaim" = "Eso te devuelve %@ al día: %@ días al año para vivir.";
+"onboarding.reality.title" = "%@ al día se acumulan.";
+"onboarding.reality.week" = "horas por semana";
+"onboarding.reality.year" = "horas al año";
+"onboarding.time.eyebrow" = "Tu tiempo";
+"onboarding.time.hint" = "Una estimación honesta es suficiente. Puedes mirarlo en Ajustes › Tiempo de uso. EXUVIA nunca lee esos datos sin tu permiso.";
+"onboarding.time.title" = "¿Cuánto tiempo pasas con el móvil cada día, más o menos?";
+
+/* paywall */
+"paywall.annual" = "Anual";
+"paywall.continue" = "Continuar";
+"paywall.discover" = "Conocer EXUVIA PLUS";
+"paywall.failed" = "No se pudo completar la compra. No se te cobró nada.";
+"paywall.feature.generator" = "Sesiones creadas para tu tiempo y tu material";
+"paywall.feature.library" = "La biblioteca completa de sesiones guiadas";
+"paywall.feature.programs" = "Todos los programas de transformación";
+"paywall.feature.reports" = "Informes mensuales e historial completo";
+"paywall.free" = "Siempre gratis";
+"paywall.free.body" = "OFFLINE y el bloqueo de apps, los rituales, tu Banco de Tiempo, tu Evolución y una selección de actividades y programas.";
+"paywall.includes" = "Incluye";
+"paywall.legal" = "El pago se carga a tu Apple ID. Las suscripciones se renuevan automáticamente salvo que se cancelen al menos 24 horas antes del final del periodo. Puedes gestionarlas o cancelarlas cuando quieras en los ajustes del App Store.";
+"paywall.monthly" = "Mensual";
+"paywall.pending" = "Compra pendiente de aprobación.";
+"paywall.perMonth" = " / mes";
+"paywall.perYear" = " / año";
+"paywall.privacy" = "Política de privacidad";
+"paywall.restore" = "Restaurar compras";
+"paywall.restored" = "Compras restauradas.";
+"paywall.subtitle" = "EXUVIA PLUS suma más contenido guiado y programas. Lo esencial sigue siendo gratis.";
+"paywall.terms" = "Términos de uso";
+"paywall.title" = "Profundiza, cuando quieras.";
+"paywall.trial" = "Prueba gratis de %ld días, luego se renueva";
+"paywall.unavailable" = "Las suscripciones aún no están disponibles en esta versión.";
+"paywall.unlock" = "Desbloquear con EXUVIA PLUS";
+
+/* permission */
+"permission.approved" = "Tiempo de uso permitido. OFFLINE puede bloquear las apps que elijas.";
+"permission.denied" = "Sin permiso. OFFLINE funcionará como sesión voluntaria. Puedes cambiarlo en Ajustes.";
+"permission.unavailable" = "El bloqueo de apps no está disponible en este dispositivo o versión. OFFLINE funciona como sesión voluntaria.";
+
+/* player */
+"player.cue.a11y" = "Indicación: %@";
+"player.demoPending" = "Demostración pendiente. Sigue las indicaciones escritas.";
+"player.easier" = "Más fácil";
+"player.easier.note" = "Opciones más fáciles para este movimiento:";
+"player.error.body" = "Su contenido no superó la validación. No se registró nada.";
+"player.error.title" = "No se puede iniciar esta sesión";
+"player.exerciseOf" = "%ld / %ld";
+"player.exit.a11y" = "Salir de la sesión";
+"player.exit.continue" = "Seguir";
+"player.exit.discard" = "Descartar";
+"player.exit.message" = "Si guardas, cuenta el tiempo que estuviste activo.";
+"player.exit.save" = "Guardar y terminar";
+"player.exit.title" = "¿Salir de la sesión?";
+"player.finish" = "Terminar";
+"player.offline.enforced" = "OFFLINE · apps en pausa";
+"player.offline.voluntary" = "OFFLINE · voluntario";
+"player.pause" = "Pausa";
+"player.paused" = "En pausa";
+"player.phase.breathe" = "Respira";
+"player.phase.cooldown" = "Vuelta a la calma";
+"player.phase.experience" = "Vívelo";
+"player.phase.getReady" = "Prepárate";
+"player.phase.reflect" = "Reflexiona";
+"player.phase.rest" = "Descanso";
+"player.phase.round" = "Ronda %ld de %ld";
+"player.phase.set" = "Serie %ld de %ld";
+"player.phase.switch" = "Cambia de lado";
+"player.phase.warmup" = "Calentamiento";
+"player.previous" = "Anterior";
+"player.remaining.a11y" = "Quedan %ld segundos";
+"player.repeat" = "Repetir";
+"player.reps" = "rep.";
+"player.repsDone" = "Hecho";
+"player.rest" = "Descansa";
+"player.resume" = "Seguir";
+"player.side.left" = "lado izquierdo";
+"player.side.right" = "lado derecho";
+"player.skip" = "Saltar";
+"player.upNext" = "Sigue: %@";
+"player.voice.complete" = "Sesión completa. Bien hecho.";
+"player.voice.getReady" = "Prepárate. %@.";
+"player.voice.halfway" = "Mitad.";
+"player.voice.next" = "%@.";
+"player.voice.reps" = "%ld repeticiones.";
+"player.voice.rest" = "Descansa.";
+"player.voice.restNext" = "Descansa %@. Sigue: %@.";
+"player.voice.switchSides" = "Cambia de lado.";
+"player.voice.toggle" = "Guía de voz";
+
+/* profile */
+"profile.about" = "Acerca de";
+"profile.analytics" = "Compartir estadísticas de uso anónimas";
+"profile.appearance" = "Apariencia";
+"profile.contentDisclaimer" = "Las actividades de esta versión son contenido en desarrollo pendiente de revisión por profesionales cualificados. Las demostraciones de movimientos son provisionales.";
+"profile.dailyMinutes" = "Para ti: %@ al día";
+"profile.delete" = "Eliminar todos mis datos";
+"profile.delete.confirm" = "¿Eliminar todo?";
+"profile.delete.message" = "Se borrarán de este dispositivo tus sesiones, rituales, programas y evolución. No se puede deshacer. Las suscripciones las gestiona Apple y no se cancelan.";
+"profile.export" = "Exportar mis datos";
+"profile.free" = "Gratis";
+"profile.guidance" = "Guía";
+"profile.haptics" = "Vibración";
+"profile.healthDisclaimer" = "EXUVIA no es un producto sanitario y no ofrece consejo médico.";
+"profile.intention" = "Tu intención";
+"profile.manage" = "Gestionar suscripción";
+"profile.notifications" = "Notificaciones";
+"profile.notifications.footer" = "Nunca enviamos notificaciones pensadas para traerte de vuelta a la app.";
+"profile.plan" = "Plan";
+"profile.privacy" = "Privacidad";
+"profile.privacy.footer" = "Tus datos viven en este dispositivo. Las estadísticas están desactivadas salvo que las actives, y nunca incluyen contenido personal.";
+"profile.reminder" = "Recordatorio diario";
+"profile.renews" = "Se renueva";
+"profile.screen.declared" = "Uso del móvil ahora: %@ al día";
+"profile.screen.footer" = "Declarado por ti. Solo se usa para estimaciones, que se muestran como tales.";
+"profile.screen.target" = "Objetivo: %@ al día";
+"profile.screenTime.footer" = "EXUVIA nunca ve qué apps eliges ni cómo las usas. Apple lo mantiene privado.";
+"profile.sessionEndAlerts" = "Avisar al terminar OFFLINE";
+"profile.since" = "Evolucionando desde %@";
+"profile.subscription" = "Suscripción";
+"profile.title" = "Perfil";
+"profile.version" = "Versión";
+"profile.voice" = "Guía de voz";
+
+/* program */
+"program.dayOf" = "Día %ld de %ld";
+"program.offlineTarget" = "%@ OFFLINE";
+"program.restDay" = "Día de descanso. Recuperar también es parte del programa.";
+"program.restDay.done" = "Marcar descanso";
+"program.restDay.short" = "Descanso";
+
+/* programs */
+"programs.again" = "Empezar de nuevo";
+"programs.days" = "%ld días";
+"programs.eyebrow" = "Programas";
+"programs.flexible" = "Los días no caducan. Si la vida se interpone, el programa te espera.";
+"programs.leave" = "Dejar programa";
+"programs.leaveConfirm" = "¿Dejar este programa?";
+"programs.leaveMessage" = "Tu progreso y tu tiempo siguen contando. Puedes volver a empezar cuando quieras.";
+"programs.milestone" = "Hito";
+"programs.pause" = "Pausar programa";
+"programs.paused" = "%@ está en pausa.";
+"programs.progress" = "%ld de %ld días";
+"programs.resume" = "Reanudar";
+"programs.start" = "Empezar programa";
+"programs.title" = "Transformaciones";
+
+/* reason */
+"reason.favorite" = "Una de tus favoritas";
+"reason.fitsYourTime" = "Cabe en el tiempo que tienes";
+"reason.goodForThisMoment" = "Buena para este momento del día";
+"reason.matchesGoal" = "Va con tu intención";
+"reason.programDay" = "Hoy en tu programa";
+"reason.recovery" = "Suave después de ayer";
+"reason.somethingNew" = "Algo que aún no probaste";
+
+/* report */
+"report.card.days" = "Días activos";
+"report.card.eyebrow" = "Tiempo invertido en mi vida";
+"report.card.practice" = "Práctica";
+"report.card.subtitle" = "lejos de la pantalla";
+"report.month" = "Mes";
+"report.privacy" = "Solo se comparte lo que ves aquí, y solo si tú decides. Sin datos de tiempo de pantalla ni nombres.";
+"report.share" = "Compartir imagen";
+"report.share.title" = "Mi tiempo con EXUVIA";
+"report.title" = "Informe";
+"report.week" = "Semana";
+
+/* ritual */
+"ritual.a11y.complete" = "Marcar %@ como hecho hoy";
+"ritual.a11y.undo" = "Deshacer %@ de hoy";
+"ritual.editor.days" = "Días";
+"ritual.editor.delete" = "Eliminar ritual";
+"ritual.editor.deleteConfirm" = "¿Eliminar este ritual?";
+"ritual.editor.deleteMessage" = "Su historial se mantiene en tu Banco de Tiempo.";
+"ritual.editor.dimension" = "Dimensión";
+"ritual.editor.duration" = "Duración: %@";
+"ritual.editor.flexible" = "Flexible";
+"ritual.editor.frequency" = "Frecuencia";
+"ritual.editor.link" = "Se completa automáticamente con";
+"ritual.editor.linkFooter" = "Cuando terminas una actividad o sesión OFFLINE de estos tipos, el ritual se marca ese día.";
+"ritual.editor.name" = "Nombre";
+"ritual.editor.offlineMode" = "OFFLINE · %@";
+"ritual.editor.pause" = "Pausar ritual";
+"ritual.editor.remind" = "Recordármelo";
+"ritual.editor.resume" = "Reanudar ritual";
+"ritual.editor.time" = "Hora";
+"ritual.editor.title" = "Ritual";
+"ritual.freq.daily" = "Todos los días";
+"ritual.freq.timesPerWeek" = "%ld veces por semana";
+"ritual.freq.weekdays" = "%ld días a la semana";
+"ritual.week" = "%ld de %ld esta semana";
+
+/* rituals */
+"rituals.edit.hint" = "Editar ritual";
+"rituals.empty.body" = "Leer por la noche, caminar por la mañana, diez minutos de estiramiento. Empieza con uno.";
+"rituals.empty.title" = "Aún no hay rituales";
+"rituals.eyebrow" = "Rituales";
+"rituals.new" = "Nuevo ritual";
+"rituals.paused" = "En pausa";
+"rituals.philosophy" = "Un día sin hacerlo no rompe nada. Los rituales cuentan lo que haces, nunca lo que no.";
+"rituals.title" = "Cosas pequeñas, a menudo";
+
+/* screentime */
+"screentime.baseline" = "Punto de partida (declarado)";
+"screentime.checkin" = "Guardar registro";
+"screentime.checkin.question" = "¿Cuánto usaste el móvil ayer?";
+"screentime.estimate" = "Último registro (declarado)";
+"screentime.explain" = "EXUVIA no lee tus datos de Tiempo de uso. Estas cifras salen de lo que nos cuentas, así que son estimaciones.";
+"screentime.eyebrow" = "Tiempo de pantalla";
+"screentime.target" = "Tu objetivo";
+"screentime.title" = "Tu móvil, en perspectiva";
+
+/* share */
+"share.title" = "Compartir informe";
+
+/* stage */
+"stage.awakening" = "Despertar";
+"stage.awakening.meaning" = "Empezaste a elegir. La forma empieza a moverse.";
+"stage.bloom" = "Florecer";
+"stage.bloom.meaning" = "No es un final. Es una forma de vivir que sigue abriéndose.";
+"stage.growth" = "Crecimiento";
+"stage.growth.meaning" = "La repetición toma forma. Estás construyendo algo.";
+"stage.metamorphosis" = "Metamorfosis";
+"stage.metamorphosis.meaning" = "La vieja piel se agrieta. Lo que haces se vuelve quien eres.";
+"stage.seed" = "Semilla";
+"stage.seed.meaning" = "Todo empieza aquí. Algo espera para crecer.";
+
+/* tab */
+"tab.activities" = "Actividades";
+"tab.evolution" = "Evolución";
+"tab.offline" = "OFFLINE";
+"tab.offline.active" = "EN CURSO";
+"tab.offline.active.a11y" = "OFFLINE, sesión en curso";
+"tab.today" = "Hoy";
+
+/* timebank */
+"timebank.activities" = "Actividades y rituales";
+"timebank.chart.a11y" = "Minutos por día esta semana";
+"timebank.compare.first" = "Tu primera semana. Todo empieza aquí.";
+"timebank.compare.less" = "%@ menos que el periodo anterior. Descansar también cuenta.";
+"timebank.compare.more" = "%@ más que el periodo anterior";
+"timebank.declared" = "Declarado por ti";
+"timebank.empty" = "Aún nada. Una sesión OFFLINE o una actividad inician tu banco.";
+"timebank.eyebrow" = "Banco de Tiempo";
+"timebank.headline.month" = "Este mes invertiste";
+"timebank.headline.week" = "Esta semana invertiste";
+"timebank.hoursInYourself" = "horas en ti";
+"timebank.measured" = "Medido por EXUVIA";
+"timebank.month" = "Mes";
+"timebank.noDoubleCount" = "El tiempo que se solapa se cuenta una sola vez. La reducción de pantalla se muestra aparte como estimación.";
+"timebank.offline" = "OFFLINE";
+"timebank.overlap" = "%@ de ellos durante OFFLINE";
+"timebank.title" = "Tiempo de vuelta en tu vida";
+"timebank.week" = "Semana";
+
+/* today */
+"today.alsoFits.eyebrow" = "También encaja";
+"today.alsoFits.title" = "Otras ideas para ahora";
+"today.dismiss" = "Hoy no";
+"today.evolution.a11y" = "Tu evolución, etapa %@. Abre Evolución.";
+"today.greeting.afternoon" = "Buenas tardes";
+"today.greeting.evening" = "Buenas tardes";
+"today.greeting.morning" = "Buenos días";
+"today.greeting.night" = "Buenas noches";
+"today.hero.done" = "invertidos hoy en ti. Es suficiente.";
+"today.hero.minutesLeft" = "te quedan hoy para ti";
+"today.offline.title" = "Pasar a OFFLINE";
+"today.resume.eyebrow" = "Sesión sin terminar";
+"today.rituals.title" = "Tus rituales";
+"today.week.eyebrow" = "Esta semana";
+"today.week.hoursInvested" = "horas invertidas en ti";
+
+/* unit */
+"unit.h" = "h";
+"unit.hours.short" = "h";
+"unit.min" = "min";
+"unit.minutes.short" = "min";

@@ -1,0 +1,472 @@
+import Foundation
+import SwiftUI
+import Observation
+import ExuviaCore
+import ExuviaDesign
+
+/// A moment worth marking (shown once, calmly).
+public enum Moment: Identifiable, Equatable {
+    case stageReached(EvolutionStage)
+    case programCompleted(String)
+    public var id: String {
+        switch self {
+        case .stageReached(let s): return "stage-\(s.rawValue)"
+        case .programCompleted(let p): return "program-\(p)"
+        }
+    }
+}
+
+public enum AppearancePreference: String, CaseIterable, Codable {
+    case dark, light, system
+}
+
+/// The app's single observable store. Views read derived values from here and
+/// call intent methods; every progress mutation goes through `ProgressLedger`.
+@MainActor
+@Observable
+public final class AppModel {
+    public private(set) var state: AppState
+    public let library: ContentLibrary
+    public var moment: Moment?
+    public var lastError: String?
+    public var appearance: AppearancePreference {
+        didSet { UserDefaults.standard.set(appearance.rawValue, forKey: "exuvia.appearance") }
+    }
+
+    @ObservationIgnored let persistence: PersistenceStore
+    @ObservationIgnored let clock: Clock
+    @ObservationIgnored public let restrictions: RestrictionController
+    @ObservationIgnored let analytics: AnalyticsSink
+    @ObservationIgnored let haptics: Haptics
+    @ObservationIgnored let voice: VoiceGuide
+    @ObservationIgnored let notifications: NotificationService?
+    @ObservationIgnored public let storeService: StoreService?
+    @ObservationIgnored var calendar: Calendar
+
+    public init(state: AppState, library: ContentLibrary, persistence: PersistenceStore, clock: Clock = SystemClock(), restrictions: RestrictionController = UnavailableRestrictionController(), analytics: AnalyticsSink = NoopAnalytics(), haptics: Haptics? = nil, voice: VoiceGuide? = nil, notifications: NotificationService? = nil, storeService: StoreService? = nil, calendar: Calendar = .current) {
+        self.state = state
+        self.library = library
+        self.persistence = persistence
+        self.clock = clock
+        self.restrictions = restrictions
+        self.analytics = analytics
+        self.haptics = haptics ?? SystemHaptics()
+        self.voice = voice ?? VoiceGuide()
+        self.notifications = notifications
+        self.storeService = storeService
+        self.calendar = calendar
+        self.appearance = AppearancePreference(rawValue: UserDefaults.standard.string(forKey: "exuvia.appearance") ?? "") ?? .dark
+        self.haptics.isEnabled = state.preferences.haptics
+        self.voice.isEnabled = state.preferences.voiceGuidance
+        storeService?.onEntitlementChange = { [weak self] entitlement in
+            self?.applyEntitlement(entitlement)
+        }
+    }
+
+    /// Production wiring.
+    public static func live() -> AppModel {
+        let persistence = FileStore(directory: SharedContainer.directory())
+        var loadError: String?
+        let state: AppState
+        do {
+            state = try persistence.load() ?? AppState()
+        } catch {
+            loadError = String(describing: error)
+            state = AppState()
+        }
+        let library: ContentLibrary
+        do {
+            library = try ContentLibrary.bundled()
+        } catch {
+            fatalError("Bundled content is invalid: \(error)") // caught by unit tests before shipping
+        }
+        let consentBox = ConsentBox()
+        let analytics = ConsentingAnalytics(sink: ConsoleAnalytics(), consent: { consentBox.value })
+        let model = AppModel(state: state, library: library, persistence: persistence, restrictions: RestrictionControllerFactory.make(), analytics: analytics, notifications: NotificationService(), storeService: StoreService())
+        consentBox.value = state.preferences.analyticsConsent
+        model.consentBox = consentBox
+        model.lastError = loadError
+        return model
+    }
+
+    @ObservationIgnored var consentBox: ConsentBox?
+
+    public var now: Date { clock.now }
+    public var today: DayKey { DayKey(now, calendar: calendar) }
+    public var isPlus: Bool { state.isPlus(at: now) }
+
+    // MARK: Lifecycle
+
+    public func onLaunch() async {
+        storeService?.start()
+        await reconcile()
+    }
+
+    /// Called on launch and whenever the app returns to the foreground.
+    public func reconcile() async {
+        // OFFLINE: finish elapsed sessions, detect revoked authorization.
+        let authorization = restrictions.currentAuthorization()
+        if state.screenTimePermission != authorization && authorization != .unavailable {
+            mutate { $0.screenTimePermission = authorization; return [] }
+        }
+        if let active = state.activeOfflineSession {
+            switch OfflineEngine.reconcile(active, now: now, authorization: authorization) {
+            case .finished(let finished):
+                await restrictions.removeRestrictions(sessionId: finished.id)
+                mutate { ProgressLedger.recordOfflineEnd(finished, in: &$0, library: library, now: now, calendar: calendar) }
+            case .stillRunning(let running):
+                mutate { ProgressLedger.updateOffline(running, in: &$0); return [] }
+            case .unchanged: break
+            }
+        }
+        // Guided sessions: catch up or mark as interrupted.
+        if let guided = state.inProgressGuidedSession {
+            let reconciled = GuidedSessionRecovery.reconcile(guided, now: now)
+            if reconciled.phase.isTerminal {
+                if let record = reconciled.makeSessionRecord(at: now) {
+                    mutate { ProgressLedger.recordActivity(record, in: &$0, library: library, now: now, calendar: calendar) }
+                }
+                mutate { $0.inProgressGuidedSession = nil; return [] }
+            } else {
+                mutate { $0.inProgressGuidedSession = reconciled; return [] }
+            }
+        }
+    }
+
+    // MARK: Mutation plumbing
+
+    func mutate(_ body: (inout AppState) -> [DomainEvent]) {
+        var copy = state
+        let events = body(&copy)
+        state = copy
+        persist()
+        handle(events)
+    }
+
+    private func persist() {
+        do { try persistence.save(state) } catch { lastError = String(describing: error) }
+    }
+
+    private func handle(_ events: [DomainEvent]) {
+        for event in events {
+            event.analytics.forEach(analytics.track)
+            switch event {
+            case .evolutionStageChanged(_, let to):
+                moment = .stageReached(to)
+                haptics.play(.success)
+            case .programCompleted(let id):
+                moment = .programCompleted(id)
+            case .ritualCompleted(_, let partial):
+                if !partial { haptics.play(.soft) }
+            default: break
+            }
+        }
+    }
+
+    func track(_ event: AnalyticsEvent) { analytics.track(event) }
+
+    // MARK: Onboarding
+
+    public func trackOnboardingStarted() { analytics.track(.onboardingStarted) }
+
+    public func completeOnboarding(_ draft: OnboardingDraft) {
+        mutate { s in
+            let now = self.now
+            if s.profile == nil { s.profile = UserProfile(createdAt: now, evolutionSeed: draft.seed) }
+            s.screenTime = ScreenTimeReference(declaredDailyMinutes: draft.dailyScreenMinutes, targetDailyMinutes: draft.targetScreenMinutes, source: .declared, updatedAt: now)
+            s.preferences.goals = draft.goals.sorted { $0.rawValue < $1.rawValue }.map { PersonalGoal(kind: $0) }
+            s.preferences.activity = ActivityPreference(level: draft.level, typicalMinutes: draft.dailySelfMinutes, equipment: draft.equipment.union([.none]), preferredCategories: draft.preferredCategories, intensity: draft.intensity, limitations: draft.limitations)
+            s.preferences.dailySelfMinutes = draft.dailySelfMinutes
+            s.preferences.notifications.enabled = draft.remindersEnabled
+            s.preferences.notifications.dailyReminderMinute = draft.reminderMinute
+            if s.rituals.isEmpty {
+                s.rituals = RitualEngine.starterRituals(for: draft.goals, language: L10n.language, now: now)
+            }
+            s.onboarding = OnboardingState(completedAt: now, lastStage: .firstAction)
+            return []
+        }
+        analytics.track(.onboardingCompleted)
+        if draft.remindersEnabled { scheduleDailyReminder() }
+    }
+
+    // MARK: Permissions
+
+    public func requestScreenTimeAuthorization() async -> ScreenTimePermissionState {
+        let result = await restrictions.requestAuthorization()
+        mutate { $0.screenTimePermission = result; return [] }
+        if result == .approved { analytics.track(.permissionGranted("screen_time")) }
+        return result
+    }
+
+    public func requestNotificationAuthorization() async -> Bool {
+        guard let notifications else { return false }
+        let granted = await notifications.requestAuthorization()
+        if granted { analytics.track(.permissionGranted("notifications")) }
+        return granted
+    }
+
+    // MARK: OFFLINE
+
+    public var activeOffline: OfflineSession? { state.activeOfflineSession }
+
+    @discardableResult
+    public func startOffline(mode: OfflineModeKind, intention: String, minutes: Int) async -> OfflineSession? {
+        guard state.activeOfflineSession == nil else { return state.activeOfflineSession }
+        let id = UUID()
+        let start = now
+        let end = start.addingTimeInterval(Double(minutes * 60))
+        let restriction = await restrictions.applyRestrictions(sessionId: id, until: end)
+        do {
+            let session = try OfflineEngine.start(mode: mode, intention: intention, plannedSeconds: minutes * 60, restriction: restriction, at: start, id: id)
+            mutate { ProgressLedger.startOffline(session, in: &$0) }
+            haptics.play(.success)
+            if state.preferences.notifications.sessionEndAlerts {
+                notifications?.scheduleOfflineEnd(sessionId: id, at: end, title: L("notification.offlineEnd.title"), body: L("notification.offlineEnd.body"))
+            }
+            return session
+        } catch {
+            await restrictions.removeRestrictions(sessionId: id)
+            lastError = L("offline.error.duration")
+            return nil
+        }
+    }
+
+    /// Ends the active session (early or on time). Always safe and always free.
+    @discardableResult
+    public func endOffline() async -> OfflineSession? {
+        guard let active = state.activeOfflineSession else { return nil }
+        let finished = OfflineEngine.finish(active, at: now)
+        await restrictions.removeRestrictions(sessionId: active.id)
+        notifications?.cancelOffline(sessionId: active.id)
+        mutate { ProgressLedger.recordOfflineEnd(finished, in: &$0, library: library, now: now, calendar: calendar) }
+        haptics.play(.soft)
+        return state.offlineSessions.first { $0.id == active.id }
+    }
+
+    public func addOfflineReflection(_ text: String, mood: Int?, sessionId: UUID) {
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || mood != nil else { return }
+        mutate { ProgressLedger.addOfflineReflection(Reflection(text: text, mood: mood, createdAt: now), sessionId: sessionId, in: &$0); return [] }
+    }
+
+    // MARK: Guided activities
+
+    public func plan(for activity: GuidedActivity) -> SessionPlan? {
+        try? library.plan(for: activity)
+    }
+
+    public func canStart(_ activity: GuidedActivity) -> Bool { !activity.isPremium || isPlus }
+
+    public func noteActivityStarted() {
+        if state.activitySessions.isEmpty { analytics.track(.firstActivityStarted) }
+    }
+
+    public func saveInProgress(_ guided: GuidedSessionState) {
+        mutate { $0.inProgressGuidedSession = guided.phase.isTerminal ? nil : guided; return [] }
+    }
+
+    @discardableResult
+    public func finishActivity(_ guided: GuidedSessionState) -> ActivitySession? {
+        guard let record = guided.makeSessionRecord(at: now) else { return nil }
+        mutate { s in
+            s.inProgressGuidedSession = nil
+            return ProgressLedger.recordActivity(record, in: &s, library: library, now: now, calendar: calendar)
+        }
+        return state.activitySessions.first { $0.id == record.id }
+    }
+
+    public func addActivityReflection(_ text: String, effort: Int?, sessionId: UUID) {
+        mutate { ProgressLedger.addActivityReflection(Reflection(text: text, createdAt: now), effort: effort, sessionId: sessionId, in: &$0); return [] }
+    }
+
+    public func toggleFavorite(_ id: String) {
+        mutate { s in
+            if s.preferences.favoriteActivityIds.contains(id) { s.preferences.favoriteActivityIds.remove(id) } else { s.preferences.favoriteActivityIds.insert(id) }
+            return []
+        }
+        haptics.play(.tap)
+    }
+
+    public func dismissRecommendation(_ id: String) {
+        mutate { $0.preferences.dismissedRecommendationIds[id] = now; return [] }
+    }
+
+    public func recommendations(availableMinutes: Int, limit: Int = 5) -> [Recommendation] {
+        let programIds = currentProgramDay?.day.activityIds ?? []
+        let context = RecommendationContext(availableMinutes: availableMinutes, preferences: state.preferences, recentSessions: state.activitySessions, now: now, programActivityIds: programIds, isPlus: isPlus, calendar: calendar)
+        return RecommendationEngine.recommend(from: library, context: context, limit: limit)
+    }
+
+    public func generateSession(_ config: SessionGeneratorConfig) -> GuidedActivity? {
+        try? SessionGenerator.generate(config, library: library)
+    }
+
+    // MARK: Rituals
+
+    public func saveRitual(_ ritual: Ritual) {
+        mutate { s in
+            if let i = s.rituals.firstIndex(where: { $0.id == ritual.id }) { s.rituals[i] = ritual } else { s.rituals.append(ritual) }
+            return []
+        }
+        notifications?.scheduleRitualReminder(ritual, body: L("notification.ritual.body"))
+    }
+
+    public func deleteRitual(_ id: UUID) {
+        mutate { s in
+            if let i = s.rituals.firstIndex(where: { $0.id == id }) { s.rituals[i].archivedAt = now }
+            return []
+        }
+        notifications?.cancelRitualReminders(id)
+    }
+
+    public func setRitualPaused(_ id: UUID, paused: Bool) {
+        mutate { s in
+            if let i = s.rituals.firstIndex(where: { $0.id == id }) { s.rituals[i].isPaused = paused }
+            return []
+        }
+    }
+
+    public func logRitual(_ id: UUID, minutes: Int) {
+        mutate { ProgressLedger.logRitual(id, minutes: minutes, on: today, in: &$0, library: library, now: now, calendar: calendar) }
+    }
+
+    public func undoRitual(_ id: UUID) {
+        mutate { ProgressLedger.undoManualRitual(id, on: today, in: &$0, calendar: calendar, now: now); return [] }
+    }
+
+    public var activeRituals: [Ritual] { state.rituals.filter { $0.archivedAt == nil } }
+
+    public func ritualStatus(_ ritual: Ritual, on day: DayKey? = nil) -> RitualDayStatus {
+        RitualEngine.status(ritual, on: day ?? today, completions: state.ritualCompletions, calendar: calendar)
+    }
+
+    public func ritualWeek(_ ritual: Ritual) -> RitualWeekProgress {
+        RitualEngine.weekProgress(ritual, weekOf: today, completions: state.ritualCompletions, calendar: calendar)
+    }
+
+    // MARK: Programs
+
+    public func enroll(_ program: TransformationProgram) {
+        guard !program.isPremium || isPlus else { return }
+        mutate { ProgressLedger.enroll(program, in: &$0, now: now); return [] }
+        analytics.track(.programStarted(program.id))
+        haptics.play(.success)
+    }
+
+    public func setProgramPaused(_ paused: Bool) {
+        mutate { s in
+            guard let i = s.enrollments.lastIndex(where: { $0.status == .active || $0.status == .paused }) else { return [] }
+            s.enrollments[i] = paused ? ProgramEngine.pause(s.enrollments[i], at: now) : ProgramEngine.resume(s.enrollments[i])
+            return []
+        }
+    }
+
+    public func leaveProgram() {
+        mutate { s in
+            guard let i = s.enrollments.lastIndex(where: { $0.status == .active || $0.status == .paused }) else { return [] }
+            s.enrollments[i] = ProgramEngine.leave(s.enrollments[i])
+            return []
+        }
+    }
+
+    public func completeRestDay() {
+        mutate { ProgressLedger.completeRestDay(in: &$0, library: library, now: now) }
+    }
+
+    public var currentProgramDay: (program: TransformationProgram, enrollment: ProgramEnrollment, day: ProgramDay)? {
+        guard let enrollment = state.activeEnrollment, enrollment.status == .active, let program = library.program(enrollment.programId), let day = ProgramEngine.nextDay(program, enrollment: enrollment) else { return nil }
+        return (program, enrollment, day)
+    }
+
+    // MARK: Derived progress
+
+    public var evolution: EvolutionState { ProgressLedger.evolution(of: state, now: now, calendar: calendar) }
+
+    public func timeBank(_ window: DateInterval) -> TimeBankSummary {
+        TimeBank.summarize(state.intervals, in: window, calendar: calendar)
+    }
+
+    public var todayBank: TimeBankSummary { timeBank(TimeBank.day(containing: now, calendar: calendar)) }
+    public var weekBank: TimeBankSummary { timeBank(TimeBank.week(containing: now, calendar: calendar)) }
+    public var previousWeekBank: TimeBankSummary {
+        timeBank(TimeBank.week(containing: now.addingTimeInterval(-7 * 86_400), calendar: calendar))
+    }
+
+    public var minutesInvestedToday: Int { todayBank.totalMinutes }
+
+    /// Minutes still available today towards the user's own daily intention.
+    public var minutesLeftToday: Int { max(0, state.preferences.dailySelfMinutes - minutesInvestedToday) }
+
+    // MARK: Settings & data
+
+    public func updatePreferences(_ change: (inout UserPreferences) -> Void) {
+        mutate { change(&$0.preferences); return [] }
+        haptics.isEnabled = state.preferences.haptics
+        voice.isEnabled = state.preferences.voiceGuidance
+        consentBox?.value = state.preferences.analyticsConsent
+    }
+
+    public func updateScreenTime(declared: Int, target: Int) {
+        mutate { $0.screenTime = ScreenTimeReference(declaredDailyMinutes: declared, targetDailyMinutes: target, source: .declared, updatedAt: now); return [] }
+    }
+
+    public func addScreenTimeCheckIn(minutes: Int) {
+        mutate { $0.screenTimeCheckIns.append(ScreenTimeCheckIn(dailyMinutes: minutes, at: now)); return [] }
+    }
+
+    public func scheduleDailyReminder() {
+        let prefs = state.preferences.notifications
+        guard prefs.enabled else { notifications?.cancelDaily(); return }
+        notifications?.scheduleDailyReminder(minuteOfDay: prefs.dailyReminderMinute, title: L("notification.daily.title"), body: L("notification.daily.body"))
+    }
+
+    /// The user's own data as JSON (Settings → Export).
+    public func exportData() -> Data {
+        (try? StateCoding.encode(state, pretty: true)) ?? Data()
+    }
+
+    /// Deletes everything stored locally and returns to onboarding.
+    public func deleteAllData() async {
+        if let active = state.activeOfflineSession { await restrictions.removeRestrictions(sessionId: active.id) }
+        notifications?.cancelAll()
+        try? persistence.deleteAll()
+        state = AppState()
+        persist()
+    }
+
+    func applyEntitlement(_ entitlement: SubscriptionEntitlement) {
+        let wasPlus = state.entitlement.tier == .plus
+        guard entitlement != state.entitlement else { return }
+        mutate { $0.entitlement = entitlement; return [] }
+        if !wasPlus && entitlement.tier == .plus { analytics.track(.subscriptionStarted(productId: entitlement.productId ?? "")) }
+        if wasPlus && entitlement.tier == .free { analytics.track(.subscriptionExpired) }
+    }
+
+    func say(_ text: String) { voice.speak(text, language: L10n.language) }
+}
+
+/// Thread-safe flag box for analytics consent.
+final class ConsentBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _value = false
+    var value: Bool {
+        get { lock.lock(); defer { lock.unlock() }; return _value }
+        set { lock.lock(); _value = newValue; lock.unlock() }
+    }
+}
+
+/// Answers collected during onboarding before they are committed.
+public struct OnboardingDraft: Equatable {
+    public var dailyScreenMinutes = 240
+    public var targetScreenMinutes = 180
+    public var goals: Set<PersonalGoalKind> = []
+    public var level: Level = .beginner
+    public var dailySelfMinutes = 25
+    public var equipment: Set<Equipment> = [.none]
+    public var preferredCategories: Set<ActivityCategory> = []
+    public var intensity: Intensity = .moderate
+    public var limitations: Set<MovementLimitation> = []
+    public var remindersEnabled = false
+    public var reminderMinute = 19 * 60
+    public var seed: UInt64 = UInt64.random(in: 1...UInt64.max)
+    public init() {}
+}
