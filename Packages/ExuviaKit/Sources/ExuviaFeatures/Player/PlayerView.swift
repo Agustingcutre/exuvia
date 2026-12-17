@@ -77,6 +77,7 @@ struct PlayerView: View {
 
 /// The running session. Layout: header · demonstration · name & time · cue · controls.
 struct PlayerStage: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Bindable var player: PlayerModel
     @Binding var confirmExit: Bool
     @Binding var showsAlternative: Bool
@@ -91,49 +92,69 @@ struct PlayerStage: View {
                 .padding(.horizontal, Space.margin)
                 .padding(.top, Space.s)
 
-            ZStack {
-                demonstration(segment: segment, state: state, now: now)
-                if state.phase == .countdown || (state.phase == .paused && state.phaseBeforePause == .countdown) {
-                    Numeral("\(Int(state.countdownRemaining(at: now).rounded(.up)))", size: 160, weight: .ultraLight)
-                        .foregroundStyle(Palette.accent)
-                        .transition(.opacity)
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            VStack(alignment: .leading, spacing: Space.s) {
-                if let segment {
-                    HStack(spacing: Space.xs) {
-                        Eyebrow(phaseLabel(segment: segment, state: state), color: segment.kind == .rest ? Palette.inkSecondary : Palette.accent)
-                        if let side = segment.side {
-                            Text("· \(side == .left ? L("player.side.left") : L("player.side.right"))").textStyle(.eyebrow).foregroundStyle(Palette.accent)
+            if typeSize.isAccessibilitySize {
+                // Large text: no decorative placeholder; the information scrolls and the
+                // controls below stay on screen.
+                ExScrollView {
+                    VStack(alignment: .leading, spacing: Space.m) {
+                        if state.phase == .countdown || (state.phase == .paused && state.phaseBeforePause == .countdown) {
+                            Numeral("\(Int(state.countdownRemaining(at: now).rounded(.up)))", size: 96, weight: .ultraLight)
+                                .foregroundStyle(Palette.accent)
+                                .frame(maxWidth: .infinity)
                         }
+                        info(segment: segment, state: state, now: now)
                     }
-                    Text(segment.kind == .rest ? L("player.rest") : segment.title.text)
-                        .textStyle(.display).foregroundStyle(Palette.ink)
-                        .lineLimit(2).minimumScaleFactor(0.7)
-                        .accessibilityAddTraits(.updatesFrequently)
+                    .padding(.vertical, Space.m)
                 }
-                timer(segment: segment, state: state, now: now)
-                if let cue = segment?.kind == .rest ? nil : player.currentCue() {
-                    Text(cue).textStyle(.body).foregroundStyle(Palette.inkSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .id(cue)
-                        .transition(.opacity)
-                        .accessibilityLabel(L("player.cue.a11y", cue))
+            } else {
+                ZStack {
+                    demonstration(segment: segment, state: state, now: now)
+                    if state.phase == .countdown || (state.phase == .paused && state.phaseBeforePause == .countdown) {
+                        Numeral("\(Int(state.countdownRemaining(at: now).rounded(.up)))", size: 160, weight: .ultraLight)
+                            .foregroundStyle(Palette.accent)
+                            .transition(.opacity)
+                    }
                 }
-                if let next = state.nextExerciseSegment {
-                    Text(L("player.upNext", next.title.text)).textStyle(.callout).foregroundStyle(Palette.inkTertiary)
-                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                info(segment: segment, state: state, now: now)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Space.margin)
-            .animation(Motion.fade, value: player.currentCue())
 
             controls(state: state, segment: segment)
                 .padding(.horizontal, Space.margin)
                 .padding(.vertical, Space.l)
         }
+    }
+
+    private func info(segment: SessionSegment?, state: GuidedSessionState, now: Date) -> some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            if let segment {
+                HStack(spacing: Space.xs) {
+                    Eyebrow(phaseLabel(segment: segment, state: state), color: segment.kind == .rest ? Palette.inkSecondary : Palette.accent)
+                    if let side = segment.side {
+                        Text("· \(side == .left ? L("player.side.left") : L("player.side.right"))").textStyle(.eyebrow).foregroundStyle(Palette.accent)
+                    }
+                }
+                Text(segment.kind == .rest ? L("player.rest") : segment.title.text)
+                    .textStyle(.display).foregroundStyle(Palette.ink)
+                    .lineLimit(2).minimumScaleFactor(0.7)
+                    .accessibilityAddTraits(.updatesFrequently)
+            }
+            timer(segment: segment, state: state, now: now)
+            if let cue = segment?.kind == .rest ? nil : player.currentCue() {
+                Text(cue).textStyle(.body).foregroundStyle(Palette.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .id(cue)
+                    .transition(.opacity)
+                    .accessibilityLabel(L("player.cue.a11y", cue))
+            }
+            if let next = state.nextExerciseSegment {
+                Text(L("player.upNext", next.title.text)).textStyle(.callout).foregroundStyle(Palette.inkTertiary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Space.margin)
+        .animation(Motion.fade, value: player.currentCue())
     }
 
     private func header(state: GuidedSessionState) -> some View {
@@ -193,7 +214,7 @@ struct PlayerStage: View {
                     Numeral("\(reps)", size: 96).foregroundStyle(Palette.ink)
                     Text(L("player.reps")).textStyle(.title).foregroundStyle(Palette.inkSecondary)
                     Spacer()
-                    Text(Format.clock(state.segmentElapsed(at: now))).font(.system(size: 17, weight: .light)).monospacedDigit().foregroundStyle(Palette.inkTertiary)
+                    Text(Format.clock(state.segmentElapsed(at: now))).scaledFont(size: 17, weight: .light, maxScale: 1.8).monospacedDigit().foregroundStyle(Palette.inkTertiary)
                 }
                 .accessibilityElement(children: .combine)
             } else {
@@ -228,20 +249,24 @@ struct PlayerStage: View {
                 Spacer()
                 IconButton("forward.end", label: L("player.skip"), size: 52) { player.apply(.skip) }
             }
-            HStack(spacing: Space.l) {
+            // Side by side normally; stacked at accessibility sizes so no label is truncated.
+            let stacked = typeSize.isAccessibilitySize
+            let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.xs)) : AnyLayout(HStackLayout(spacing: Space.l))
+            layout {
                 Button { player.apply(.repeatExercise) } label: { Label(L("player.repeat"), systemImage: "arrow.counterclockwise") }
                     .buttonStyle(.exQuiet)
                     .disabled(segment?.countsAsExercise != true)
-                Spacer()
+                if !stacked { Spacer() }
                 if let id = segment?.exerciseId, let exercise = model.library.exercises[id], !exercise.easierAlternatives.isEmpty {
                     Button { showsAlternative = true } label: { Label(L("player.easier"), systemImage: "leaf") }
                         .buttonStyle(.exQuiet)
                 }
-                Spacer()
+                if !stacked { Spacer() }
                 Button { confirmExit = true } label: { Text(L("player.finish")) }
                     .buttonStyle(.exQuiet)
             }
-            .font(.system(size: 14))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .scaledFont(size: 14, relativeTo: .subheadline, maxScale: 1.8)
         }
     }
 
@@ -276,9 +301,9 @@ struct MovementPlaceholder: View {
             BreathingOrb(progress: 0, tint: category.hue, breathsPerMinute: paused ? 0.001 : 12)
                 .padding(Space.xxl)
                 .opacity(0.8)
-            HStack(spacing: Space.xs) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.xs) {
                 Image(systemName: "figure.mind.and.body").font(.system(size: 11))
-                Text(L("player.demoPending")).textStyle(.caption)
+                Text(L("player.demoPending")).textStyle(.caption).fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(Palette.inkTertiary)
             .padding(Space.m)
@@ -315,6 +340,7 @@ struct AlternativeSheet: View {
 // MARK: - Completion
 
 struct PlayerCompletionView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Bindable var player: PlayerModel
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -333,12 +359,18 @@ struct PlayerCompletionView: View {
                     Text(player.activity.title.text).textStyle(.display).foregroundStyle(Palette.ink)
                 }
                 if let session {
+                    let withOffline = session.offlineSessionId != nil || model.activeOffline != nil
+                    let large = typeSize.isAccessibilitySize
                     HStack(alignment: .top, spacing: Space.xl) {
                         stat(value: "\(Int((Double(session.activeSeconds) / 60).rounded()))", label: L("completion.minutes"))
                         stat(value: "\(session.completedSegments)/\(session.totalSegments)", label: L("completion.steps"))
-                        if session.offlineSessionId != nil || model.activeOffline != nil {
+                        if withOffline && !large {
                             stat(value: "✓", label: L("completion.withOffline"))
                         }
+                    }
+                    if withOffline && large {
+                        // A third narrow column cannot hold the label at accessibility sizes.
+                        Label(L("completion.withOffline"), systemImage: "checkmark").textStyle(.callout).foregroundStyle(Palette.ink)
                     }
                     if session.status == .cancelled || session.activeSeconds < 60 {
                         Text(L("completion.notCounted")).textStyle(.callout).foregroundStyle(Palette.inkSecondary)
@@ -399,6 +431,7 @@ struct PlayerCompletionView: View {
         VStack(alignment: .leading, spacing: 2) {
             Numeral(value, size: 48).foregroundStyle(Palette.ink)
             Text(label).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)
     }

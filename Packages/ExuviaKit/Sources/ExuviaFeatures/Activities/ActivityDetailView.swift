@@ -153,7 +153,7 @@ struct ExerciseRow: View {
         VStack(alignment: .leading, spacing: Space.s) {
             Button { withAnimation(Motion.snappy) { expanded.toggle() } } label: {
                 HStack(alignment: .firstTextBaseline, spacing: Space.m) {
-                    Text(String(format: "%02d", index)).font(.system(size: 13, weight: .medium)).monospacedDigit().foregroundStyle(Palette.inkTertiary)
+                    Text(String(format: "%02d", index)).scaledFont(size: 13, weight: .medium, relativeTo: .footnote, maxScale: 1.8).monospacedDigit().foregroundStyle(Palette.inkTertiary)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(exercise.name.text).textStyle(.headline).foregroundStyle(Palette.ink)
                         Text(measureText).textStyle(.caption).foregroundStyle(Palette.inkSecondary)

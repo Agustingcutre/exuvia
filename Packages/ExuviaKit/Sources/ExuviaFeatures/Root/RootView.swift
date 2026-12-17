@@ -218,6 +218,7 @@ struct ExTabBar: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer { Image(systemName: icon); Text(title) }
         .accessibilityLabel(title)
         .accessibilityAddTraits(selection == tab ? [.isButton, .isSelected] : .isButton)
     }
@@ -251,6 +252,7 @@ struct ExTabBar: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer { Text(offlineActive ? L("tab.offline.active") : L("tab.offline")) }
         .accessibilityLabel(offlineActive ? L("tab.offline.active.a11y") : L("tab.offline"))
         .accessibilityAddTraits(selection == .offline ? [.isButton, .isSelected] : .isButton)
     }

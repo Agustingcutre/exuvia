@@ -5,7 +5,7 @@ import SwiftUI
 /// - Editorial display: the system serif (New York), light weight, for headlines.
 /// - Interface: SF Pro, for everything functional.
 /// - Numerals: SF Pro Thin with tabular digits — time is the hero of the product.
-/// Every style scales with Dynamic Type through `@ScaledMetric`.
+/// Every style scales with Dynamic Type through `@ExScaledMetric`.
 public enum TypeStyle: Sendable {
     case hero          // 46 serif light — manifesto, big statements
     case display       // 34 serif light — screen titles
@@ -87,11 +87,11 @@ extension View {
 
 private struct TextStyleModifier: ViewModifier {
     let style: TypeStyle
-    @ScaledMetric private var scale: CGFloat = 1
+    @ExScaledMetric private var scale: CGFloat
 
     init(style: TypeStyle) {
         self.style = style
-        _scale = ScaledMetric(wrappedValue: 1, relativeTo: style.textStyle)
+        _scale = ExScaledMetric(wrappedValue: 1, relativeTo: style.textStyle)
     }
 
     func body(content: Content) -> some View {
@@ -108,7 +108,7 @@ public struct Numeral: View {
     let text: String
     let size: CGFloat
     let weight: Font.Weight
-    @ScaledMetric(relativeTo: .largeTitle) private var scale: CGFloat = 1
+    @ExScaledMetric(relativeTo: .largeTitle) private var scale: CGFloat = 1
 
     public init(_ text: String, size: CGFloat = 72, weight: Font.Weight = .thin) {
         self.text = text
@@ -137,5 +137,93 @@ public struct Eyebrow: View {
     public var body: some View {
         Text(text).textStyle(.eyebrow).foregroundStyle(color)
             .accessibilityAddTraits(.isHeader)
+    }
+}
+
+// MARK: - Dynamic Type scaling
+
+/// `@ScaledMetric` that also works in macOS snapshots.
+///
+/// On iOS it is exactly `@ScaledMetric`. macOS has no Dynamic Type, so there
+/// `@ScaledMetric` ignores `\.dynamicTypeSize` and snapshots at large sizes
+/// would silently look like the default size. On macOS (snapshot tool only)
+/// this applies Apple's published point sizes per text style instead.
+@propertyWrapper
+public struct ExScaledMetric: DynamicProperty {
+    @ScaledMetric private var scaled: CGFloat
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private let base: CGFloat
+    private let style: Font.TextStyle
+
+    public init(wrappedValue: CGFloat, relativeTo style: Font.TextStyle = .body) {
+        base = wrappedValue
+        self.style = style
+        _scaled = ScaledMetric(wrappedValue: wrappedValue, relativeTo: style)
+    }
+
+    public var wrappedValue: CGFloat {
+        #if os(macOS)
+        return base * DynamicTypeTable.factor(typeSize, relativeTo: style)
+        #else
+        return scaled
+        #endif
+    }
+}
+
+/// Apple's iOS text sizes (HIG, "Dynamic Type sizes") from xSmall to AX5.
+enum DynamicTypeTable {
+    static func points(_ style: Font.TextStyle) -> [CGFloat] {
+        switch style {
+        case .largeTitle:  return [31, 32, 33, 34, 36, 38, 40, 44, 48, 52, 56, 60]
+        case .title:       return [25, 26, 27, 28, 30, 32, 34, 38, 43, 48, 53, 58]
+        case .title2:      return [19, 20, 21, 22, 24, 26, 28, 34, 39, 44, 50, 56]
+        case .title3:      return [17, 18, 19, 20, 22, 24, 26, 31, 37, 43, 49, 55]
+        case .callout:     return [13, 14, 15, 16, 18, 20, 22, 26, 32, 38, 44, 51]
+        case .subheadline: return [12, 13, 14, 15, 17, 19, 21, 25, 30, 36, 42, 49]
+        case .footnote:    return [12, 12, 12, 13, 15, 17, 19, 23, 27, 33, 38, 44]
+        case .caption:     return [11, 11, 11, 12, 14, 16, 18, 22, 26, 32, 37, 43]
+        case .caption2:    return [11, 11, 11, 11, 13, 15, 17, 20, 24, 29, 34, 40]
+        default:           return [14, 15, 16, 17, 19, 21, 23, 28, 33, 40, 47, 53] // body, headline
+        }
+    }
+
+    static func index(_ size: DynamicTypeSize) -> Int {
+        let all: [DynamicTypeSize] = [.xSmall, .small, .medium, .large, .xLarge, .xxLarge, .xxxLarge,
+                                      .accessibility1, .accessibility2, .accessibility3, .accessibility4, .accessibility5]
+        return all.firstIndex(of: size) ?? 3
+    }
+
+    static func factor(_ size: DynamicTypeSize, relativeTo style: Font.TextStyle) -> CGFloat {
+        let p = points(style)
+        return p[index(size)] / p[3]
+    }
+}
+
+extension View {
+    /// A fixed design size that still follows Dynamic Type, for text outside the
+    /// `TypeStyle` scale (numerals, compact labels). `maxScale` keeps dense rows usable.
+    public func scaledFont(size: CGFloat, weight: Font.Weight = .regular, design: Font.Design = .default,
+                           relativeTo style: Font.TextStyle = .body, maxScale: CGFloat = 2.2) -> some View {
+        modifier(ScaledFontModifier(size: size, weight: weight, design: design, style: style, maxScale: maxScale))
+    }
+}
+
+private struct ScaledFontModifier: ViewModifier {
+    let size: CGFloat
+    let weight: Font.Weight
+    let design: Font.Design
+    let maxScale: CGFloat
+    @ExScaledMetric private var scale: CGFloat
+
+    init(size: CGFloat, weight: Font.Weight, design: Font.Design, style: Font.TextStyle, maxScale: CGFloat) {
+        self.size = size
+        self.weight = weight
+        self.design = design
+        self.maxScale = maxScale
+        _scale = ExScaledMetric(wrappedValue: 1, relativeTo: style)
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: size * min(scale, maxScale), weight: weight, design: design))
     }
 }

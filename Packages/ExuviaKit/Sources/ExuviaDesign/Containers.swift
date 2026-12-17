@@ -66,7 +66,7 @@ public struct ExSegmented<Value: Hashable>: View {
                 let selected = option.0 == selection
                 Button { selection = option.0 } label: {
                     Text(option.1)
-                        .font(.system(size: 13, weight: .semibold))
+                        .scaledFont(size: 13, weight: .semibold, relativeTo: .footnote, maxScale: 1.8)
                         .lineLimit(1)
                         .foregroundStyle(selected ? Palette.onAccent : Palette.inkSecondary)
                         .frame(maxWidth: .infinity, minHeight: 32)

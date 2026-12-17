@@ -161,7 +161,7 @@ struct FeaturedRecommendation: View {
                     Spacer()
                     Button { model.dismissRecommendation(activity.id) } label: {
                         Image(systemName: "xmark").font(.system(size: 12, weight: .medium)).foregroundStyle(Palette.inkTertiary)
-                            .frame(width: minimumTapTarget, height: 28)
+                            .frame(width: minimumTapTarget, height: minimumTapTarget)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(L("today.dismiss"))
@@ -233,7 +233,7 @@ struct ActiveOfflineBanner: View {
                         Text(session.intention.isEmpty ? session.mode.title : session.intention).textStyle(.headline).foregroundStyle(Palette.ink).lineLimit(1)
                     }
                     Spacer()
-                    Text(Format.clock(session.remaining(at: model.now))).font(.system(size: 22, weight: .light)).monospacedDigit().foregroundStyle(Palette.ink)
+                    Text(Format.clock(session.remaining(at: model.now))).scaledFont(size: 22, weight: .light, relativeTo: .title2, maxScale: 1.6).monospacedDigit().foregroundStyle(Palette.ink)
                 }
                 .padding(Space.m)
                 .background(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).fill(Palette.forestSurface))

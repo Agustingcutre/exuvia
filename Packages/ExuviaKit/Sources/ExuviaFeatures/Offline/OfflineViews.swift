@@ -335,6 +335,7 @@ struct OfflineRunning: View {
     @Binding var confirmEnd: Bool
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
@@ -348,10 +349,32 @@ struct OfflineRunning: View {
                     Spacer()
                     Color.clear.frame(width: 44, height: 44)
                 }
-                Spacer(minLength: 0)
+                if typeSize.isAccessibilitySize {
+                    // Large text: smaller ring and a scrolling middle, so the intention is never cut.
+                    ExScrollView { center(now: now, ring: 210).padding(.vertical, Space.m) }
+                } else {
+                    Spacer(minLength: 0)
+                    center(now: now, ring: 300)
+                    Spacer(minLength: 0)
+                }
+                Button(L("offline.end")) { confirmEnd = true }
+                    .buttonStyle(.exSecondary)
+                Text(L("offline.essentials")).textStyle(.caption).foregroundStyle(Palette.inkTertiary).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, Space.margin)
+            .padding(.vertical, Space.m)
+            .task(id: Int(now.timeIntervalSince1970)) {
+                if now >= session.plannedEnd { await model.reconcile() }
+            }
+        }
+    }
+
+    private func center(now: Date, ring: CGFloat) -> some View {
+        VStack(spacing: Space.l) {
                 ZStack {
                     BreathingOrb(progress: session.progress(at: now), showsCore: false)
-                        .frame(width: 300, height: 300)
+                        .frame(width: ring, height: ring)
                     VStack(spacing: Space.xxs) {
                         Numeral(Format.clock(session.remaining(at: now)), size: 56, weight: .ultraLight)
                             .foregroundStyle(Palette.ink)
@@ -363,24 +386,15 @@ struct OfflineRunning: View {
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L("offline.active.a11y", Format.duration(seconds: session.remaining(at: now))))
-                Spacer(minLength: 0)
                 VStack(spacing: Space.s) {
                     Text(session.intention.isEmpty ? session.mode.subtitle : session.intention)
                         .textStyle(.title).foregroundStyle(Palette.ink).multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(L("offline.elapsed", Format.clock(session.elapsed(at: now)))).textStyle(.callout).monospacedDigit().foregroundStyle(Palette.inkSecondary)
                     restrictionLine
                 }
-                Spacer(minLength: 0)
-                Button(L("offline.end")) { confirmEnd = true }
-                    .buttonStyle(.exSecondary)
-                Text(L("offline.essentials")).textStyle(.caption).foregroundStyle(Palette.inkTertiary).multilineTextAlignment(.center)
-            }
-            .padding(.horizontal, Space.margin)
-            .padding(.vertical, Space.m)
-            .task(id: Int(now.timeIntervalSince1970)) {
-                if now >= session.plannedEnd { await model.reconcile() }
-            }
         }
+        .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder private var restrictionLine: some View {

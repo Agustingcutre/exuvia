@@ -16,5 +16,5 @@
 9. Contenido pendiente de revisión profesional; sin vídeos/imágenes de ejercicios.
 10. Sin sincronización entre dispositivos ni copia en la nube (solo exportación JSON).
 11. Sin TRIBE, widgets, Live Activity, Watch ni HealthKit.
-12. Accesibilidad implementada en componentes pero sin auditoría con VoiceOver real.
+12. Dynamic Type auditado solo en snapshots de macOS (tamaños de Apple aplicados por tabla); VoiceOver revisado en código pero no recorrido en un iPhone.
 13. Política de privacidad y términos públicos no redactados (enlaces apuntan a URLs a definir).

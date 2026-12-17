@@ -9,7 +9,7 @@
 // The data shown comes from `DemoData` below: a clearly fictional fixture used
 // only here. It is never compiled into the app.
 //
-// Usage: scripts/swiftpm.sh run ExuviaSnapshots [outputDir] [--only name] [--quick]
+// Usage: scripts/swiftpm.sh run ExuviaSnapshots [outputDir] [--only name] [--quick] [--type-size large|xxxl|ax1…ax5]
 
 #if os(macOS)
 // Requires a debug build (`@testable import`).
@@ -149,7 +149,7 @@ struct Shot {
 }
 
 @MainActor
-func render(_ shot: Shot, model: AppModel, router: Router, scheme: ColorScheme, to url: URL) -> Bool {
+func render(_ shot: Shot, model: AppModel, router: Router, scheme: ColorScheme, typeSize: DynamicTypeSize = .large, to url: URL) -> Bool {
     let width: CGFloat = 393
     let content = NavigationStack { shot.build(model, router) }
     let screen = ZStack(alignment: .bottom) {
@@ -170,6 +170,7 @@ func render(_ shot: Shot, model: AppModel, router: Router, scheme: ColorScheme, 
     .environment(\.exStaticRendering, true)
     .environment(\.colorScheme, scheme)
     .environment(\.locale, L10n.locale)
+    .environment(\.dynamicTypeSize, typeSize)
 
     let renderer = ImageRenderer(content: screen)
     renderer.scale = 2
@@ -282,6 +283,16 @@ func main() {
     var quick = false
     if let i = args.firstIndex(of: "--only"), i + 1 < args.count { only = args[i + 1]; args.removeSubrange(i...(i + 1)) }
     if let i = args.firstIndex(of: "--quick") { quick = true; args.remove(at: i) }
+    var typeSize = DynamicTypeSize.large
+    var typeSuffix = ""
+    if let i = args.firstIndex(of: "--type-size"), i + 1 < args.count {
+        let sizes: [String: DynamicTypeSize] = ["large": .large, "xxxl": .xxxLarge, "ax1": .accessibility1, "ax2": .accessibility2,
+                                               "ax3": .accessibility3, "ax4": .accessibility4, "ax5": .accessibility5]
+        guard let size = sizes[args[i + 1]] else { print("unknown --type-size \(args[i + 1])"); exit(2) }
+        typeSize = size
+        typeSuffix = size == .large ? "" : "-\(args[i + 1])"
+        args.removeSubrange(i...(i + 1))
+    }
     let out = URL(fileURLWithPath: args.first ?? "snapshots-tmp", isDirectory: true)
     try? FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 
@@ -306,12 +317,12 @@ func main() {
     var count = 0, failures = 0
     for (lang, scheme) in variants {
         L10n.language = lang
-        let dir = out.appendingPathComponent("\(lang)-\(scheme == .dark ? "dark" : "light")", isDirectory: true)
+        let dir = out.appendingPathComponent("\(lang)-\(scheme == .dark ? "dark" : "light")\(typeSuffix)", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         for shot in shots(library: library) where only == nil || shot.name.contains(only!) {
             let model = DemoData.model(library: library, onboarded: !shot.name.hasPrefix("01-"), activeOffline: shot.name.hasPrefix("07-offline-active") || shot.name.contains("player"))
             let router = Router()
-            if render(shot, model: model, router: router, scheme: scheme, to: dir.appendingPathComponent(shot.name + ".png")) { count += 1 } else { failures += 1; print("failed: \(shot.name)") }
+            if render(shot, model: model, router: router, scheme: scheme, typeSize: typeSize, to: dir.appendingPathComponent(shot.name + ".png")) { count += 1 } else { failures += 1; print("failed: \(shot.name)") }
         }
     }
     print("Rendered \(count) screens to \(out.path) (\(failures) failures)")

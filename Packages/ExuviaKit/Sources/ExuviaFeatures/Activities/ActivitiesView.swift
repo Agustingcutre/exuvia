@@ -235,7 +235,7 @@ struct ActivityTile: View {
                 .clipShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
                 .overlay(alignment: .topLeading) {
                     if activity.isPremium && !model.isPlus {
-                        Text("PLUS").font(.system(size: 10, weight: .bold)).tracking(1.4)
+                        Text("PLUS").scaledFont(size: 10, weight: .bold, relativeTo: .caption2, maxScale: 1.6).tracking(1.4)
                             .padding(.horizontal, 8).padding(.vertical, 4)
                             .background(Capsule().fill(Palette.obsidian.opacity(0.7)))
                             .foregroundStyle(Palette.growth)
@@ -254,20 +254,27 @@ struct ActivityRow: View {
     let activity: GuidedActivity
     let reason: RecommendationReason?
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        // At accessibility sizes the decorative cover goes and titles wrap instead of truncating.
+        let large = typeSize.isAccessibilitySize
         HStack(spacing: Space.m) {
-            CoverArt(category: activity.category, seed: activity.artSeed, showsGlyph: false)
-                .frame(width: 64, height: 64)
-                .clipShape(RoundedRectangle(cornerRadius: Radius.s, style: .continuous))
-                .overlay { CategoryGlyph(activity.category).foregroundStyle(activity.category.hue).padding(20) }
+            if !large {
+                CoverArt(category: activity.category, seed: activity.artSeed, showsGlyph: false)
+                    .frame(width: 64, height: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.s, style: .continuous))
+                    .overlay { CategoryGlyph(activity.category).foregroundStyle(activity.category.hue).padding(20) }
+            }
             VStack(alignment: .leading, spacing: 3) {
-                Text(activity.title.text).textStyle(.headline).foregroundStyle(Palette.ink).lineLimit(1)
-                Text(reason?.title ?? "\(activity.category.title) · \(activity.level.title)").textStyle(.caption).foregroundStyle(Palette.inkSecondary).lineLimit(1)
+                Text(activity.title.text).textStyle(.headline).foregroundStyle(Palette.ink).lineLimit(large ? nil : 1)
+                    .fixedSize(horizontal: false, vertical: large)
+                Text(reason?.title ?? "\(activity.category.title) · \(activity.level.title)").textStyle(.caption).foregroundStyle(Palette.inkSecondary).lineLimit(large ? nil : 1)
+                    .fixedSize(horizontal: false, vertical: large)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
-                Text("\(activity.minutes)").font(.system(size: 22, weight: .light)).monospacedDigit().foregroundStyle(Palette.ink)
+                Text("\(activity.minutes)").scaledFont(size: 22, weight: .light, relativeTo: .title2, maxScale: 1.6).monospacedDigit().foregroundStyle(Palette.ink)
                 Text(L("unit.min")).textStyle(.caption).foregroundStyle(Palette.inkTertiary)
             }
             if activity.isPremium && !model.isPlus {

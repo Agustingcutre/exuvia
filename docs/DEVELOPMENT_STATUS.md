@@ -46,7 +46,8 @@ Fecha: 2026-12-16 · Versión 0.1.0 (build 1)
 | Persistencia local, migraciones, recuperación | Implementada y verificada | |
 | Analítica con consentimiento | Implementada y verificada | Sin proveedor conectado; nada sale del dispositivo |
 | Localización EN/ES | Implementada y verificada | Revisión nativa del copy: recomendada |
-| Accesibilidad (Dynamic Type, VoiceOver, reducir movimiento) | En desarrollo | Implementada en componentes; auditoría con VoiceOver real pendiente |
+| Accesibilidad: Dynamic Type | Implementada y verificada | Las 34 pantallas revisadas a AX3 (y el reproductor a AX5) en snapshots; corregidos 11 fallos (texto fuera de pantalla, truncados, controles inalcanzables). Confirmar en dispositivo |
+| Accesibilidad: VoiceOver, reducir movimiento | Pendiente de prueba física | Etiquetas y rasgos revisados en código; falta recorrerla con VoiceOver en un iPhone |
 | Contenido: 18 actividades, 61 ejercicios, 9 colecciones, 4 programas | Pendiente de revisión profesional | Media: placeholders rotulados |
 | Supabase / sincronización | Planificada | Esquema con RLS preparado, no desplegado |
 | TRIBE | Planificada | Modelos y tablas; sin UI |

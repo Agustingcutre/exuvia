@@ -35,6 +35,12 @@ Serif del sistema (New York) para voz editorial; SF para interfaz. Todos escalan
 
 Números grandes: `Numeral` (SF thin, tabular).
 
+## Accesibilidad
+- **Todo texto escala con Dynamic Type.** Usa `textStyle(_:)`; para tamaños fuera de la escala (números, etiquetas compactas) usa `scaledFont(size:weight:relativeTo:maxScale:)`, nunca `.font(.system(size:))` fijo. Excepciones deliberadas: la tarjeta para compartir (imagen de tamaño fijo), el wordmark/splash y las etiquetas de la barra de pestañas, que usan el visor de contenido grande (mantener pulsado), como las de Apple.
+- `@ExScaledMetric` sustituye a `@ScaledMetric`: en iOS es idéntico; en macOS (solo snapshots) aplica la tabla de tamaños de Apple, porque `@ScaledMetric` ignora `dynamicTypeSize` en macOS.
+- **A tamaños de accesibilidad** (`dynamicTypeSize.isAccessibilitySize`): las pantallas sin scroll (manifiesto, Tu evolución, OFFLINE activo, reproductor) reducen el arte y dejan desplazar el texto con los controles fijos; filas en paralelo pasan a apilarse (cabecera de Evolución, controles del reproductor); las portadas decorativas de las filas desaparecen y los títulos ajustan en varias líneas en vez de truncar.
+- Áreas táctiles ≥ 44 pt. Botones de solo icono con `accessibilityLabel`. Elementos repetidos ambiguos (iniciales de días) con nombre completo y estado `isSelected`; barras de gráficas con día y duración legibles por VoiceOver.
+
 ## Espaciado y forma
 Espacios 4 · 8 · 12 · 16 · 24 · 32 · 48 · 72; margen de pantalla 24. Radios 10 · 18 · 28 · 36 (continuos). Área táctil mínima 44 pt.
 

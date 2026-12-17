@@ -112,12 +112,17 @@ struct RitualEditor: View {
                     HStack {
                         ForEach(1...7, id: \.self) { d in
                             Button { if weekdays.contains(d) { weekdays.remove(d) } else { weekdays.insert(d) } } label: {
-                                Text(weekdayInitial(d)).font(.system(size: 13, weight: .semibold))
+                                Text(weekdayInitial(d)).scaledFont(size: 13, weight: .semibold, relativeTo: .footnote, maxScale: 1.4)
                                     .frame(width: 36, height: 36)
                                     .foregroundStyle(weekdays.contains(d) ? Palette.onAccent : Palette.ink)
                                     .background(Circle().fill(weekdays.contains(d) ? AnyShapeStyle(Palette.accentFill) : AnyShapeStyle(Palette.surface)))
+                                    .frame(maxWidth: .infinity, minHeight: minimumTapTarget)
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            // Initials repeat (T/T, S/S): VoiceOver gets the full day name and its state.
+                            .accessibilityLabel(weekdayName(d))
+                            .accessibilityAddTraits(weekdays.contains(d) ? [.isButton, .isSelected] : .isButton)
                         }
                     }
                 }
@@ -167,6 +172,12 @@ struct RitualEditor: View {
             Button(L("ritual.editor.delete"), role: .destructive) { if let ritual { model.deleteRitual(ritual.id) }; dismiss() }
         } message: { Text(L("ritual.editor.deleteMessage")) }
         .onAppear(perform: load)
+    }
+
+    private func weekdayName(_ iso: Int) -> String {
+        let f = DateFormatter(); f.locale = L10n.locale
+        let symbols = f.standaloneWeekdaySymbols ?? []
+        return symbols.indices.contains(iso % 7) ? symbols[iso % 7] : weekdayInitial(iso)
     }
 
     private func weekdayInitial(_ iso: Int) -> String {
@@ -274,8 +285,8 @@ struct ProgramDetailView: View {
                     ForEach(program.days) { day in
                         let done = enrollment?.completedDays.contains(day.index) ?? false
                         HStack(alignment: .top, spacing: Space.m) {
-                            Text(String(format: "%02d", day.index)).font(.system(size: 13, weight: .medium)).monospacedDigit()
-                                .foregroundStyle(done ? Palette.accent : Palette.inkTertiary).frame(width: 24)
+                            Text(String(format: "%02d", day.index)).scaledFont(size: 13, weight: .medium, relativeTo: .footnote, maxScale: 1.8).monospacedDigit()
+                                .foregroundStyle(done ? Palette.accent : Palette.inkTertiary).fixedSize().frame(minWidth: 24, alignment: .leading)
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(day.title.text).textStyle(.body).foregroundStyle(done ? Palette.inkSecondary : Palette.ink)
                                 Text(dayDetail(day)).textStyle(.caption).foregroundStyle(Palette.inkTertiary)

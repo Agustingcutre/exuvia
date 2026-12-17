@@ -20,7 +20,7 @@ scripts/verify.sh
 ```bash
 Packages/ExuviaKit/.build/debug/ExuviaSnapshots ~/Desktop/exuvia-shots
 ```
-Genera `en-dark`, `en-light`, `es-dark`, `es-light` (393 pt @2x). Úsalo tras cualquier cambio visual y **míralas**. Limitaciones de `ImageRenderer` en macOS:
+Genera `en-dark`, `en-light`, `es-dark`, `es-light` (393 pt @2x). Con `--type-size ax3` (o `xxxl`, `ax1`…`ax5`) renderiza con texto de accesibilidad en carpetas `…-ax3`; revísalo tras cambios de maquetación. Úsalo tras cualquier cambio visual y **míralas**. Limitaciones de `ImageRenderer` en macOS:
 - No dibuja controles nativos (`TextField`, `Picker`, `Toggle`, `Form`, `Link`); por eso existen `ExTextField`, `ExSegmented`, `ExScrollView`, que en modo estático dibujan una versión equivalente. Perfil y editor de rituales (Form) **no** se pueden auditar así.
 - Tipografía y métricas de macOS, sin safe areas reales (se simula 54 pt arriba), sin animación.
 - Las capturas son documentación interna, no material de App Store.

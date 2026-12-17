@@ -27,7 +27,8 @@ Solo Command Line Tools (sin Xcode, sin simulador), y el propietario no puede in
 - Sin botones que no hagan nada. Sin dark patterns. La Evolución no castiga ni premia el exceso.
 - Contenido nuevo: `ExuviaCore/Resources/content.json`, bilingüe, `pending_professional_review` hasta revisión real. Sin media sin licencia.
 - Todo texto de UI con `L("clave")` y entrada en `Resources/{en,es}.lproj/Localizable.strings`. Español neutro (tú).
-- Tras cambios visuales: renderiza snapshots y míralos antes de dar por buena una pantalla. Compilar no basta.
+- Tras cambios visuales: renderiza snapshots y míralos antes de dar por buena una pantalla. Compilar no basta. Incluye `--type-size ax3`.
+- Texto siempre escalable: `textStyle` o `scaledFont`, nunca `.font(.system(size:))` fijo; `@ExScaledMetric`, no `@ScaledMetric`. Ver “Accesibilidad” en `docs/DESIGN_SYSTEM.md`.
 - No eliminar tests para que algo pase. Commits por etapa con mensaje claro.
 
 ## Estado y traspaso

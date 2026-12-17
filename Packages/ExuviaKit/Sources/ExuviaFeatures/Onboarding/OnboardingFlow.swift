@@ -108,30 +108,25 @@ struct ManifestoStage: View {
     private var shown: Int { isStatic ? 3 : reveal }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         VStack(spacing: 0) {
-            Spacer(minLength: Space.l)
-            EvolutionOrganism(OrganismParameters(stage: .awakening, stageProgress: 0.6, balance: [:], vitality: 1, seed: 11))
-                .frame(height: 320)
-                .opacity(shown >= 1 ? 1 : 0)
-                .scaleEffect(shown >= 1 ? 1 : 0.9)
-            Spacer(minLength: Space.l)
-            VStack(alignment: .leading, spacing: Space.m) {
-                Wordmark(size: 15)
-                    .opacity(shown >= 2 ? 1 : 0)
-                Text(L("onboarding.manifesto.title"))
-                    .textStyle(.hero)
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .opacity(shown >= 2 ? 1 : 0)
-                Text(L("onboarding.manifesto.body"))
-                    .textStyle(.body)
-                    .foregroundStyle(Palette.inkSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .opacity(shown >= 3 ? 1 : 0)
+            if typeSize.isAccessibilitySize {
+                // Large text: a smaller organism and scrolling copy, so nothing falls off screen.
+                ExScrollView {
+                    VStack(spacing: Space.l) {
+                        organism.frame(height: 180)
+                        copy
+                    }
+                    .padding(.top, Space.l)
+                }
+            } else {
+                Spacer(minLength: Space.l)
+                organism.frame(height: 320)
+                Spacer(minLength: Space.l)
+                copy
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Space.margin)
             Button(L("onboarding.manifesto.cta"), action: next)
                 .buttonStyle(.exPrimary)
                 .padding(.horizontal, Space.margin)
@@ -148,6 +143,34 @@ struct ManifestoStage: View {
                 }
             }
         }
+    }
+}
+
+extension ManifestoStage {
+    private var organism: some View {
+        EvolutionOrganism(OrganismParameters(stage: .awakening, stageProgress: 0.6, balance: [:], vitality: 1, seed: 11))
+            .opacity(shown >= 1 ? 1 : 0)
+            .scaleEffect(shown >= 1 ? 1 : 0.9)
+            .accessibilityHidden(true)
+    }
+
+    private var copy: some View {
+        VStack(alignment: .leading, spacing: Space.m) {
+            Wordmark(size: 15)
+                .opacity(shown >= 2 ? 1 : 0)
+            Text(L("onboarding.manifesto.title"))
+                .textStyle(.hero)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .opacity(shown >= 2 ? 1 : 0)
+            Text(L("onboarding.manifesto.body"))
+                .textStyle(.body)
+                .foregroundStyle(Palette.inkSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .opacity(shown >= 3 ? 1 : 0)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Space.margin)
     }
 }
 
@@ -431,22 +454,42 @@ struct EvolutionStageView: View {
     let draft: OnboardingDraft
     let next: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     var body: some View {
         VStack(spacing: 0) {
-            Spacer()
-            EvolutionOrganism(OrganismParameters(stage: .seed, stageProgress: 0.3, balance: balance, vitality: 1, seed: draft.seed))
-                .frame(height: 340)
-            Spacer()
-            VStack(alignment: .leading, spacing: Space.s) {
-                Eyebrow(L("onboarding.evolution.eyebrow"))
-                Text(L("onboarding.evolution.title")).textStyle(.display).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
-                Text(L("onboarding.evolution.body")).textStyle(.body).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
+            if typeSize.isAccessibilitySize {
+                ExScrollView {
+                    VStack(spacing: Space.l) {
+                        organism.frame(height: 180)
+                        copy
+                    }
+                    .padding(.top, Space.l)
+                }
+            } else {
+                Spacer()
+                organism.frame(height: 340)
+                Spacer()
+                copy
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, Space.margin)
             Button(L("common.continue"), action: next).buttonStyle(.exPrimary)
                 .padding(.horizontal, Space.margin).padding(.vertical, Space.m)
         }
+    }
+
+    private var organism: some View {
+        EvolutionOrganism(OrganismParameters(stage: .seed, stageProgress: 0.3, balance: balance, vitality: 1, seed: draft.seed))
+            .accessibilityHidden(true)
+    }
+
+    private var copy: some View {
+        VStack(alignment: .leading, spacing: Space.s) {
+            Eyebrow(L("onboarding.evolution.eyebrow"))
+            Text(L("onboarding.evolution.title")).textStyle(.display).foregroundStyle(Palette.ink).fixedSize(horizontal: false, vertical: true)
+            Text(L("onboarding.evolution.body")).textStyle(.body).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, Space.margin)
     }
 
     private var balance: [DimensionKind: Double] {
@@ -512,9 +555,30 @@ struct FirstActionRow: View {
     let detail: String
     let category: ActivityCategory?
     let seed: Int
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: Space.m) {
+            // The cover is decorative; at accessibility sizes the text gets the full width.
+            if !typeSize.isAccessibilitySize { cover }
+            VStack(alignment: .leading, spacing: Space.xxs) {
+                Eyebrow(eyebrow)
+                Text(title).textStyle(.headline).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(detail).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "arrow.right").foregroundStyle(Palette.accent)
+        }
+        .padding(typeSize.isAccessibilitySize ? Space.m : Space.s)
+        .background(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).fill(Palette.surface))
+        .overlay(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).strokeBorder(Palette.hairline, lineWidth: 1))
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private var cover: some View {
             Group {
                 if let category {
                     CoverArt(category: category, seed: seed, showsGlyph: false)
@@ -527,19 +591,5 @@ struct FirstActionRow: View {
             }
             .frame(width: 84, height: 84)
             .clipShape(RoundedRectangle(cornerRadius: Radius.m, style: .continuous))
-            VStack(alignment: .leading, spacing: Space.xxs) {
-                Eyebrow(eyebrow)
-                Text(title).textStyle(.headline).foregroundStyle(Palette.ink).multilineTextAlignment(.leading)
-                Text(detail).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
-            }
-            Spacer()
-            Image(systemName: "arrow.right").foregroundStyle(Palette.accent)
-        }
-        .padding(Space.s)
-        .background(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).fill(Palette.surface))
-        .overlay(RoundedRectangle(cornerRadius: Radius.l, style: .continuous).strokeBorder(Palette.hairline, lineWidth: 1))
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
     }
 }

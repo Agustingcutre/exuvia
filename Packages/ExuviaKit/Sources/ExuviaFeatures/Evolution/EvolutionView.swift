@@ -26,6 +26,7 @@ struct EvolutionView: View {
 
 struct EvolutionContent: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var contemplating: Bool
     @Binding var showsShare: Bool
     @Binding var editingRitual: Ritual?
@@ -51,20 +52,24 @@ struct EvolutionContent: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint(L("evolution.contemplate.hint"))
-                HStack(alignment: .firstTextBaseline) {
+                // Stage and active days side by side; stacked at accessibility sizes.
+                let stacked = typeSize.isAccessibilitySize
+                let header = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+                header {
                     VStack(alignment: .leading, spacing: Space.xxs) {
                         Text(L("evolution.stageNumber", evolution.stage.rawValue + 1)).textStyle(.eyebrow).foregroundStyle(Palette.accent)
                         Text(evolution.stage.title).textStyle(.hero).foregroundStyle(Palette.ink)
                             .lineLimit(1).minimumScaleFactor(0.55)
                     }
                     .layoutPriority(1)
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 2) {
+                    if !stacked { Spacer() }
+                    VStack(alignment: stacked ? .leading : .trailing, spacing: 2) {
                         Numeral("\(evolution.totalActiveDays)", size: 40, weight: .light).foregroundStyle(Palette.ink)
                         Text(L("evolution.activeDays")).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
-                            .multilineTextAlignment(.trailing)
+                            .multilineTextAlignment(stacked ? .leading : .trailing)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .frame(maxWidth: 130, alignment: .trailing)
+                    .frame(maxWidth: stacked ? .infinity : 130, alignment: stacked ? .leading : .trailing)
                 }
                 Text(evolution.stage.meaning).textStyle(.body).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 StageTrack(stage: evolution.stage, progress: evolution.stageProgress)
@@ -96,7 +101,7 @@ struct StageTrack: View {
                         }
                     }
                     .frame(height: 3)
-                    Text(s.title).font(.system(size: 9, weight: .semibold)).tracking(0.8).textCase(.uppercase)
+                    Text(s.title).scaledFont(size: 9, weight: .semibold, relativeTo: .caption2, maxScale: 1.5).tracking(0.8).textCase(.uppercase)
                         .foregroundStyle(s <= stage ? Palette.ink : Palette.inkTertiary)
                         .lineLimit(1).minimumScaleFactor(0.6)
                 }
@@ -222,6 +227,8 @@ struct BucketComposition: View {
 struct WeekBars: View {
     let summary: TimeBankSummary
     @Environment(\.colorScheme) private var scheme
+    @ExScaledMetric(relativeTo: .caption2) private var axisScale: CGFloat = 1
+    private var axisSize: CGFloat { 10 * min(axisScale, 1.6) }
 
     var body: some View {
         let start = DayKey(summary.window.start)
@@ -236,12 +243,15 @@ struct WeekBars: View {
             )
             .foregroundStyle(scheme == .dark ? Palette.growth : Palette.growth600)
             .clipShape(Capsule())
+            // Bars are plotted by index; VoiceOver must hear the day, not "0".
+            .accessibilityLabel(Format.fullWeekday(day.startDate()))
+            .accessibilityValue(Format.duration(minutes: Int(((summary.byDay[day] ?? 0) / 60).rounded())))
         }
         .chartXScale(domain: -0.5...6.5)
         .chartYAxis {
             AxisMarks(position: .trailing) { _ in
                 AxisGridLine().foregroundStyle(Palette.hairline)
-                AxisValueLabel().font(.system(size: 10)).foregroundStyle(Palette.inkTertiary)
+                AxisValueLabel().font(.system(size: axisSize)).foregroundStyle(Palette.inkTertiary)
             }
         }
         .chartXAxis {
@@ -251,7 +261,7 @@ struct WeekBars: View {
                         Text(Format.shortWeekday(days[i].startDate()))
                     }
                 }
-                .font(.system(size: 10, weight: .semibold))
+                .font(.system(size: axisSize, weight: .semibold))
                 .foregroundStyle(Palette.inkSecondary)
             }
         }
@@ -260,6 +270,13 @@ struct WeekBars: View {
 }
 
 extension Format {
+    static func fullWeekday(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.locale = L10n.locale
+        f.setLocalizedDateFormatFromTemplate("EEEE")
+        return f.string(from: date)
+    }
+
     static func shortWeekday(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = L10n.locale
@@ -305,7 +322,7 @@ struct ScreenTimeSection: View {
 
     private func value(_ v: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(v).font(.system(size: 22, weight: .light)).monospacedDigit().foregroundStyle(Palette.ink)
+            Text(v).scaledFont(size: 22, weight: .light, relativeTo: .title2, maxScale: 1.6).monospacedDigit().foregroundStyle(Palette.ink)
                 .lineLimit(1).minimumScaleFactor(0.7)
             Text(label).textStyle(.caption).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
         }
