@@ -43,6 +43,8 @@ struct TodayContent: View {
                 FeaturedRecommendation(recommendation: first)
             }
 
+            DailyPlanCard()
+
             OfflineQuickStart()
 
             RitualsToday()
@@ -379,7 +381,7 @@ struct ProgramTodayRow: View {
                     }
                 }
                 if let minutes = day.offlineMinutes {
-                    Button { router.route = .offlineSetup(.custom, activity: nil) } label: {
+                    Button { router.route = .offlineSetup(.custom, activity: nil, minutes: minutes) } label: {
                         HStack {
                             Image(systemName: "moon.circle").foregroundStyle(Palette.accent)
                             Text(L("program.offlineTarget", Format.duration(minutes: minutes))).textStyle(.body).foregroundStyle(Palette.ink)

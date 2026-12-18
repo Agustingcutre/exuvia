@@ -34,6 +34,8 @@ FAMILIES = {
     "stage.{}.meaning": "seed awakening growth metamorphosis bloom",
     "bucket.{}": "training mobility yoga mind outdoor life offline",
     "reason.{}": "programDay recovery matchesGoal fitsYourTime goodForThisMoment somethingNew favorite gentlerToday",
+    "plan.part.{}": "morning afternoon evening",
+    "plan.reason.{}": "wakeUp matchesGoal fitsYourTime programDay gentlerToday recovery windDown disconnect yourChoice resting",
     "provider.{}": "appleHealth whoop garmin oura fitbit polar samsungHealth xiaomi",
     "energy.{}": "low okay high",
 }

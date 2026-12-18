@@ -12,13 +12,13 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 ## Entorno de verificación
 | Comprobación | Resultado |
 |---|---|
-| `scripts/swiftpm.sh test` | 72 tests (Swift Testing) en verde |
+| `scripts/swiftpm.sh test` | 83 tests (Swift Testing) en verde |
 | `scripts/swiftpm.sh build` (macOS) | compila sin errores |
 | `scripts/swiftpm.sh catalyst` | ExuviaFeatures compila para Mac Catalyst; confirmado por símbolos que se compilan los caminos `#if os(iOS)` (FamilyControls, HealthKit, UIKit hápticos) |
 | `scripts/check_strings.py` | todas las claves de UI en EN y ES, formatos coherentes |
 | `scripts/typecheck_extensions.sh` | las dos extensiones compilan por tipos contra los frameworks iOS (FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI) |
-| Snapshots | 36 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
-| Target de app + extensiones con SDK iOS | **En verde** en GitHub Actions (Xcode 16.4, Swift 6.1.2; ejecución 50363336989, commit 696294a): tests en macOS y en el simulador de iOS, app para simulador, app + extensiones para dispositivo (sin firmar), arranque en el simulador y capturas. Capturas revisadas: el manifiesto se ve correcto en iOS real (tipografía New York, márgenes, Dynamic Island, EN/ES); guardadas en `docs/snapshots/ios-*.jpg`. El script solo captura la primera pantalla; el tema claro se captura desde el siguiente commit |
+| Snapshots | 37 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
+| Target de app + extensiones con SDK iOS | **En verde** en GitHub Actions (Xcode 16.4, Swift 6.1.2; última en verde: ejecución 50380595621, commit bd28921, que ya incluye los límites diarios): tests en macOS y en el simulador de iOS, app para simulador, app + extensiones para dispositivo (sin firmar), arranque en el simulador y capturas. Capturas revisadas: el manifiesto se ve correcto en iOS real (tipografía New York, márgenes, Dynamic Island, EN/ES); guardadas en `docs/snapshots/ios-*.jpg`. El script solo captura la primera pantalla, en oscuro y claro (argumento de arranque `-exuvia.appearance`). La comprobación de que la app sigue abierta ya no falla por SIGPIPE con `pipefail` |
 
 ## Por funcionalidad
 | Área | Estado | Notas |
@@ -28,6 +28,7 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 | Onboarding (9 etapas) | Implementada y verificada | Petición de permisos reales: pendiente de prueba física |
 | Navegación (Hoy, Actividades, OFFLINE, Evolución) | Implementada y verificada | ≤2 interacciones a OFFLINE/actividad |
 | Hoy (recomendación, accesos, rituales, resumen) | Implementada y verificada | |
+| Plan diario adaptativo opcional (§22) | Implementada y verificada | Mañana, tarde y noche dentro de la intención diaria; se suaviza con un día más ligero o una sesión intensa reciente; cambiar, mover, descansar, quitar, "Hoy no" y ajuste en Perfil. Lo hecho se deriva de sesiones reales; los momentos pasados sin hacer desaparecen. 10 tests; tarjeta revisada en snapshots (EN/ES, oscuro/claro, AX3) |
 | Biblioteca, colecciones, filtros, detalle | Implementada y verificada | |
 | Generador de sesiones (PLUS) | Implementada y verificada | Determinista, con explicación |
 | Motor de sesiones guiadas | Implementada y verificada | 14 tests: plan, estados, pausa, recuperación |

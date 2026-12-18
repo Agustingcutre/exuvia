@@ -171,6 +171,7 @@ struct OfflineHistorySection: View {
 struct OfflineSetupView: View {
     let initialMode: OfflineModeKind?
     let pairedActivity: GuidedActivity?
+    var initialMinutes: Int? = nil
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
@@ -217,7 +218,7 @@ struct OfflineSetupView: View {
         .exScreenBackground()
         .onAppear {
             mode = initialMode ?? .focus
-            minutes = Double(pairedActivity.map { $0.minutes + 5 } ?? (mode.suggestedMinutes.first ?? 25))
+            minutes = Double(initialMinutes ?? pairedActivity.map { $0.minutes + 5 } ?? (mode.suggestedMinutes.first ?? 25))
             intention = pairedActivity?.title.text ?? ""
         }
         .onChange(of: mode) { _, new in

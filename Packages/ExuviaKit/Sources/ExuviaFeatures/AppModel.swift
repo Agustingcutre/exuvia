@@ -599,11 +599,49 @@ public final class AppModel {
         mutate { $0.preferences.dismissedRecommendationIds[id] = now; return [] }
     }
 
-    public func recommendations(availableMinutes: Int, limit: Int = 5) -> [Recommendation] {
+    func recommendationContext(availableMinutes: Int) -> RecommendationContext {
         let programIds = currentProgramDay?.day.activityIds ?? []
-        let context = RecommendationContext(availableMinutes: availableMinutes, preferences: state.preferences, recentSessions: state.activitySessions, now: now, programActivityIds: programIds, isPlus: isPlus, calendar: calendar, wellness: wellnessHint)
-        return RecommendationEngine.recommend(from: library, context: context, limit: limit)
+        return RecommendationContext(availableMinutes: availableMinutes, preferences: state.preferences, recentSessions: state.activitySessions, now: now, programActivityIds: programIds, isPlus: isPlus, calendar: calendar, wellness: wellnessHint)
     }
+
+    public func recommendations(availableMinutes: Int, limit: Int = 5) -> [Recommendation] {
+        RecommendationEngine.recommend(from: library, context: recommendationContext(availableMinutes: availableMinutes), limit: limit)
+    }
+
+    // MARK: Daily plan (§22)
+
+    /// Today's optional plan: the stored one, or a fresh proposal until the person
+    /// first sees it (`keepTodayPlan`). Nil when they turned the plan off.
+    public var todayPlan: DailyPlan? {
+        guard state.preferences.showsDailyPlan, state.onboarding.isComplete else { return nil }
+        let today = DayKey(now, calendar: calendar)
+        if let stored = state.dailyPlans.last(where: { $0.day == today }) { return stored }
+        return DailyPlanEngine.propose(from: library, context: recommendationContext(availableMinutes: state.preferences.dailySelfMinutes))
+    }
+
+    /// Stores today's proposal so it stays put during the day while sessions are recorded.
+    public func keepTodayPlan() {
+        let today = DayKey(now, calendar: calendar)
+        guard let plan = todayPlan, !state.dailyPlans.contains(where: { $0.day == today }) else { return }
+        mutate { s in s.dailyPlans = DailyPlanEngine.store(plan, in: s.dailyPlans, calendar: calendar); return [] }
+    }
+
+    public func planStatus(_ slot: PlanSlot, in plan: DailyPlan) -> PlanSlotStatus {
+        DailyPlanEngine.status(of: slot, in: plan, activitySessions: state.activitySessions, offlineSessions: state.offlineSessions, now: now, calendar: calendar)
+    }
+
+    private func editTodayPlan(_ change: (DailyPlan) -> DailyPlan) {
+        guard let plan = todayPlan else { return }
+        let edited = change(plan)
+        mutate { s in s.dailyPlans = DailyPlanEngine.store(edited, in: s.dailyPlans, calendar: calendar); return [] }
+        haptics.play(.tap)
+    }
+
+    public func changePlanSlot(_ id: UUID) { editTodayPlan { DailyPlanEngine.change($0, slot: id) } }
+    public func movePlanSlot(_ id: UUID, to part: PlanPart) { editTodayPlan { DailyPlanEngine.move($0, slot: id, to: part) } }
+    public func restPlanSlot(_ id: UUID) { editTodayPlan { DailyPlanEngine.rest($0, slot: id) } }
+    public func removePlanSlot(_ id: UUID) { editTodayPlan { DailyPlanEngine.remove($0, slot: id) } }
+    public func setTodayPlanHidden(_ hidden: Bool) { editTodayPlan { var p = $0; p.isHidden = hidden; return p } }
 
     public func generateSession(_ config: SessionGeneratorConfig) -> GuidedActivity? {
         try? SessionGenerator.generate(config, library: library)

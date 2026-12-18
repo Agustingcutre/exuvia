@@ -5,16 +5,17 @@
 scripts/verify.sh
 ```
 1. **Strings** — `scripts/check_strings.py`: cada `L("…")` y cada familia dinámica (`category.*`, `offline.mode.*`, `stage.*`…) existe en EN y ES; mismas claves en ambas tablas; especificadores de formato coherentes.
-2. **Tests unitarios** — `Packages/ExuviaKit/Tests/ExuviaCoreTests` (Swift Testing, 72 tests):
+2. **Tests unitarios** — `Packages/ExuviaKit/Tests/ExuviaCoreTests` (Swift Testing, 83 tests):
    - Motor guiado: aplanado de bloques/lados/rondas, cuenta atrás, pausa/reanudación, saltos, recuperación de segmentos perdidos, sesiones interrumpidas, nunca termina en descanso.
    - Banco de Tiempo: unión de intervalos, solapamiento actividad/OFFLINE contado una vez, medido vs declarado, cruces de medianoche.
    - Evolución: umbrales, saturación, tope diario, no regresión de etapa, equilibrio.
    - OFFLINE: límites de duración, reconciliación (vencida, permiso revocado), estado voluntario.
    - Rituales y programas: frecuencias, parciales, autocompletado, idempotencia.
    - Recomendaciones: filtros duros, determinismo, explicación.
+   - Plan diario: momentos ya pasados fuera, día más suave, recuperación, programa, ediciones, estado derivado de sesiones reales, retención.
    - Persistencia: ida y vuelta, `.bak`, rechazo de esquema futuro. Contenido: validador sobre `content.json`.
 3. **Build macOS** y **build Mac Catalyst** (el segundo compila el código `#if os(iOS)`).
-4. **Snapshots** — `ExuviaSnapshots` renderiza 36 pantallas con datos de ejemplo construidos a través de `ProgressLedger` (no estado inventado a mano).
+4. **Snapshots** — `ExuviaSnapshots` renderiza 37 pantallas con datos de ejemplo construidos a través de `ProgressLedger` (no estado inventado a mano).
 
 ## Auditoría visual
 ```bash

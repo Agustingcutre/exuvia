@@ -30,7 +30,7 @@ Estados: **Verificada** (implementada y verificada con lo disponible sin iPhone:
 | 20 | Garmin, Oura, Fitbit, Polar, Samsung, Xiaomi | Planificada (adaptador `WellnessProvider`) |
 | 21 | App de Apple Watch | Planificada |
 | 22 | Motor adaptativo determinista: objetivos, tiempo, equipo, intensidad reciente, programa, momento del día, energía declarada, sueño/VFC/FC en reposo; ninguna métrica sola decide | Verificada (tests) |
-| 22 | Plan diario adaptativo opcional | Planificada |
+| 22 | Plan diario adaptativo opcional | Implementada y verificada (tarjeta en Hoy; ver DEVELOPMENT_STATUS.md) |
 | 23 | Generador de sesiones (PLUS) | Verificada |
 | 24 | Rituales | Verificada |
 | 25 | Time Bank: medido / declarado / estimado, unión de intervalos | Verificada |

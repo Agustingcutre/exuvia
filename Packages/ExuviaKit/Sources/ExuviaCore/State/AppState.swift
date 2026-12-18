@@ -22,6 +22,8 @@ public struct AppState: Codable, Equatable, Sendable {
     public var usageLimits: [AppUsageLimit]
     /// Wearable connections, authorized health metrics and energy check-ins. Schema 2.
     public var wellness: WellnessState
+    /// Optional daily plans (§22), last two weeks. Schema 2.
+    public var dailyPlans: [DailyPlan]
     public var activitySessions: [ActivitySession]
     /// A guided session in progress, persisted for recovery after termination.
     public var inProgressGuidedSession: GuidedSessionState?
@@ -47,6 +49,7 @@ public struct AppState: Codable, Equatable, Sendable {
         restrictionSchedules = []
         usageLimits = []
         wellness = WellnessState()
+        dailyPlans = []
         activitySessions = []
         inProgressGuidedSession = nil
         intervals = []

@@ -62,19 +62,24 @@ public enum StateMigrations {
             }
             current += 1
         }
+        // Schema 2 is still unreleased and grows additively: development builds may
+        // hold a schema-2 file from before a field existed. The step is idempotent.
+        if version == 2 { data = try migrate1to2(data) }
         return data
     }
 
     /// Schema 2: recurring schedules, OFFLINE session origin, automatic
-    /// immersive mode and wellness (wearables, energy check-ins). Every pre-existing session was started by the user.
+    /// immersive mode, wellness (wearables, energy check-ins) and daily plans. Every pre-existing session was started by the user.
     static func migrate1to2(_ data: Data) throws -> Data {
         guard var root = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { return data }
         root["schemaVersion"] = 2
         if root["restrictionSchedules"] == nil { root["restrictionSchedules"] = [Any]() }
         if root["usageLimits"] == nil { root["usageLimits"] = [Any]() }
+        if root["dailyPlans"] == nil { root["dailyPlans"] = [Any]() }
         if root["wellness"] == nil { root["wellness"] = ["connections": [Any](), "metrics": [Any](), "checkIns": [Any]()] }
         if var prefs = root["preferences"] as? [String: Any] {
             if prefs["automaticOfflineDuringActivities"] == nil { prefs["automaticOfflineDuringActivities"] = true }
+            if prefs["showsDailyPlan"] == nil { prefs["showsDailyPlan"] = true }
             root["preferences"] = prefs
         }
         if let sessions = root["offlineSessions"] as? [[String: Any]] {

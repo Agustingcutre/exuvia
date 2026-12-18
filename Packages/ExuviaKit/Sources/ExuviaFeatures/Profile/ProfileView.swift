@@ -72,6 +72,12 @@ struct ProfileView: View {
 
             DevicesSection()
 
+            Section {
+                Toggle(L("profile.dailyPlan"), isOn: Binding(get: { model.state.preferences.showsDailyPlan }, set: { v in model.updatePreferences { $0.showsDailyPlan = v } }))
+            } footer: {
+                Text(L("profile.dailyPlan.footer"))
+            }
+
             Section(L("profile.guidance")) {
                 Toggle(L("profile.voice"), isOn: Binding(get: { model.state.preferences.voiceGuidance }, set: { v in model.updatePreferences { $0.voiceGuidance = v } }))
                 Toggle(L("profile.haptics"), isOn: Binding(get: { model.state.preferences.haptics }, set: { v in model.updatePreferences { $0.haptics = v } }))

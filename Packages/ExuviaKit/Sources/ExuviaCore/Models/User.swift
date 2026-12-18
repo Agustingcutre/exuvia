@@ -100,8 +100,10 @@ public struct UserPreferences: Codable, Hashable, Sendable {
     /// Automatic immersive mode (§13): guided activities pause the chosen apps by
     /// themselves when Screen Time is authorized and apps are selected.
     public var automaticOfflineDuringActivities: Bool
+    /// The optional daily plan on Today (§22). Off hides it entirely.
+    public var showsDailyPlan: Bool
 
-    public init(goals: [PersonalGoal] = [], activity: ActivityPreference = .init(), dailySelfMinutes: Int = 30, notifications: NotificationPreference = .init(), voiceGuidance: Bool = true, haptics: Bool = true, analyticsConsent: Bool = false, dismissedRecommendationIds: [String: Date] = [:], favoriteActivityIds: Set<String> = [], automaticOfflineDuringActivities: Bool = true) {
+    public init(goals: [PersonalGoal] = [], activity: ActivityPreference = .init(), dailySelfMinutes: Int = 30, notifications: NotificationPreference = .init(), voiceGuidance: Bool = true, haptics: Bool = true, analyticsConsent: Bool = false, dismissedRecommendationIds: [String: Date] = [:], favoriteActivityIds: Set<String> = [], automaticOfflineDuringActivities: Bool = true, showsDailyPlan: Bool = true) {
         self.goals = goals
         self.activity = activity
         self.dailySelfMinutes = dailySelfMinutes
@@ -112,6 +114,7 @@ public struct UserPreferences: Codable, Hashable, Sendable {
         self.dismissedRecommendationIds = dismissedRecommendationIds
         self.favoriteActivityIds = favoriteActivityIds
         self.automaticOfflineDuringActivities = automaticOfflineDuringActivities
+        self.showsDailyPlan = showsDailyPlan
     }
 
     public var goalKinds: Set<PersonalGoalKind> { Set(goals.map(\.kind)) }

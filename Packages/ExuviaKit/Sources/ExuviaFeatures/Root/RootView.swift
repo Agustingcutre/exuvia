@@ -10,14 +10,14 @@ public enum MainTab: String, CaseIterable, Hashable {
 public enum Route: Identifiable, Equatable {
     case player(GuidedActivity, withOffline: Bool)
     case resumePlayer
-    case offlineSetup(OfflineModeKind?, activity: GuidedActivity?)
+    case offlineSetup(OfflineModeKind?, activity: GuidedActivity?, minutes: Int? = nil)
     case offlineActive
     case paywall(source: String)
     public var id: String {
         switch self {
         case .player(let a, let o): return "player-\(a.id)-\(o)"
         case .resumePlayer: return "resume"
-        case .offlineSetup(let m, let a): return "offline-setup-\(m?.rawValue ?? "")-\(a?.id ?? "")"
+        case .offlineSetup(let m, let a, let minutes): return "offline-setup-\(m?.rawValue ?? "")-\(a?.id ?? "")-\(minutes ?? 0)"
         case .offlineActive: return "offline-active"
         case .paywall(let s): return "paywall-\(s)"
         }
@@ -170,8 +170,8 @@ struct RouteView: View {
             } else {
                 Color.clear
             }
-        case .offlineSetup(let mode, let activity):
-            OfflineSetupView(initialMode: mode, pairedActivity: activity)
+        case .offlineSetup(let mode, let activity, let minutes):
+            OfflineSetupView(initialMode: mode, pairedActivity: activity, initialMinutes: minutes)
         case .offlineActive:
             OfflineActiveView()
         case .paywall(let source):

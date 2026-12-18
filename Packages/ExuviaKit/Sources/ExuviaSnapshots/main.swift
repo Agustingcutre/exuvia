@@ -135,13 +135,24 @@ enum DemoData {
             let session = try! OfflineEngine.start(mode: .nature, intention: L10n.language == "es" ? "Caminar hasta el río" : "Walk to the river", plannedSeconds: 60 * 60, restriction: .enforced, at: now.addingTimeInterval(-23 * 60 - 14))
             _ = ProgressLedger.startOffline(session, in: &s)
         }
+        // Today's plan, proposed at 07:30; the morning moment was done at 08:02 (snapshots only).
+        let morning = at(daysAgo: 0, 7, 30)
+        var dayPlan = DailyPlanEngine.propose(from: library, context: RecommendationContext(availableMinutes: 30, preferences: s.preferences, recentSessions: s.activitySessions.filter { $0.startedAt < morning }, now: morning, calendar: calendar))
+        if let index = dayPlan.slots.firstIndex(where: { $0.part == .morning }) { dayPlan.slots[index].item = .activity("mindful-pause-5") }
+        for index in dayPlan.slots.indices where dayPlan.slots[index].part != .morning && dayPlan.slots[index].activityId == "mindful-pause-5" {
+            dayPlan.slots[index].item = .activity("evening-reflection-10")
+        }
+        s.dailyPlans = [dayPlan]
         s.lastSeenStage = ProgressLedger.evolution(of: s, now: now, calendar: calendar).stage
         return s
     }
 
-    static func model(library: ContentLibrary, onboarded: Bool = true, activeOffline: Bool = false) -> AppModel {
+    /// Thursday 17 Dec, 07:40: a fresh day with the whole plan ahead.
+    static var nextMorning: Date { calendar.date(byAdding: .day, value: 1, to: at(daysAgo: 0, 7, 40))! }
+
+    static func model(library: ContentLibrary, onboarded: Bool = true, activeOffline: Bool = false, clock: Date? = nil) -> AppModel {
         let state = onboarded ? self.state(library: library, activeOffline: activeOffline) : AppState()
-        return AppModel(state: state, library: library, persistence: InMemoryStore(state), clock: ManualClock(now), restrictions: SnapshotRestrictions(socialReachedAt: now.addingTimeInterval(-3 * 3600 - 20 * 60)), analytics: NoopAnalytics(), haptics: SilentHaptics(), calendar: calendar)
+        return AppModel(state: state, library: library, persistence: InMemoryStore(state), clock: ManualClock(clock ?? now), restrictions: SnapshotRestrictions(socialReachedAt: now.addingTimeInterval(-3 * 3600 - 20 * 60)), analytics: NoopAnalytics(), haptics: SilentHaptics(), calendar: calendar)
     }
 }
 
@@ -224,7 +235,14 @@ func shots(library: ContentLibrary) -> [Shot] {
         }
     }
     add("02-today", tab: .today) { _, _ in TodayView() }
-    add("02-today-full", height: 1700, tab: .today) { _, _ in TodayView() }
+    add("02-today-full", height: 2200, tab: .today) { _, _ in TodayView() }
+    add("02-today-plan", height: 1100) { m, _ in
+        ExScrollView {
+            DailyPlanCard(expanded: m.todayPlan?.slots.first { $0.part == .afternoon }?.id)
+                .padding(.horizontal, Space.margin)
+        }
+        .exScreenBackground()
+    }
     add("03-activities", tab: .activities) { _, _ in ActivitiesView() }
     add("03-activities-full", height: 2600, tab: .activities) { _, _ in ActivitiesView() }
     if let activity = library.activity("morning-mobility-5") {
@@ -351,7 +369,7 @@ func main() {
         let dir = out.appendingPathComponent("\(lang)-\(scheme == .dark ? "dark" : "light")\(typeSuffix)", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         for shot in shots(library: library) where only == nil || shot.name.contains(only!) {
-            let model = DemoData.model(library: library, onboarded: !shot.name.hasPrefix("01-"), activeOffline: shot.name.hasPrefix("07-offline-active") || shot.name.contains("player"))
+            let model = DemoData.model(library: library, onboarded: !shot.name.hasPrefix("01-"), activeOffline: shot.name.hasPrefix("07-offline-active") || shot.name.contains("player"), clock: shot.name == "02-today-plan" ? DemoData.nextMorning : nil)
             let router = Router()
             if render(shot, model: model, router: router, scheme: scheme, typeSize: typeSize, to: dir.appendingPathComponent(shot.name + ".png")) { count += 1 } else { failures += 1; print("failed: \(shot.name)") }
         }

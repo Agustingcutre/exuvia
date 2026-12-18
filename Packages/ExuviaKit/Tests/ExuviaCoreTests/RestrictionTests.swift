@@ -164,8 +164,10 @@ struct MigrationTests {
         root.removeValue(forKey: "restrictionSchedules")
         root.removeValue(forKey: "usageLimits")
         root.removeValue(forKey: "wellness")
+        root.removeValue(forKey: "dailyPlans")
         var prefs = root["preferences"] as! [String: Any]
         prefs.removeValue(forKey: "automaticOfflineDuringActivities")
+        prefs.removeValue(forKey: "showsDailyPlan")
         root["preferences"] = prefs
         root["offlineSessions"] = (root["offlineSessions"] as! [[String: Any]]).map { var s = $0; s.removeValue(forKey: "origin"); return s }
         let v1 = try JSONSerialization.data(withJSONObject: root)
@@ -177,8 +179,23 @@ struct MigrationTests {
         #expect(migrated.usageLimits.isEmpty)
         #expect(migrated.wellness.metrics.isEmpty)
         #expect(migrated.preferences.automaticOfflineDuringActivities)
+        #expect(migrated.dailyPlans.isEmpty)
+        #expect(migrated.preferences.showsDailyPlan)
         #expect(migrated.offlineSessions.first?.origin == .manual)
         #expect(migrated.offlineSessions.first?.id == session.id)
+    }
+
+    /// Schema 2 is unreleased and grows additively: an older schema-2 file still opens.
+    @Test func earlySchemaTwoFileGainsNewFields() throws {
+        var root = try JSONSerialization.jsonObject(with: StateCoding.encode(AppState())) as! [String: Any]
+        root.removeValue(forKey: "dailyPlans")
+        var prefs = root["preferences"] as! [String: Any]
+        prefs.removeValue(forKey: "showsDailyPlan")
+        root["preferences"] = prefs
+        let early = try JSONSerialization.data(withJSONObject: root)
+        let state = try StateCoding.decode(early)
+        #expect(state.dailyPlans.isEmpty)
+        #expect(state.preferences.showsDailyPlan)
     }
 
 }

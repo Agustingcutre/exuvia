@@ -15,6 +15,7 @@ Fuente: `Packages/ExuviaKit/Sources/ExuviaCore/Models` y `State/AppState.swift`.
 | restrictionSchedules | [RestrictionSchedule] | esquema 2: nombre, modo, días (weekday de Calendar, 1 = domingo), inicio/fin `ClockTime` (hora local de pared), activo |
 | wellness | WellnessState | esquema 2: conexiones (proveedor, última sincronización, último error, escribir entrenamientos), métricas `HealthMetric` (tipo, valor, unidad, periodo, proveedor, fuente, método, `fetchedAt`; 30 días) y registros de energía **declarados** |
 | usageLimits | [AppUsageLimit] | esquema 2: nombre, minutos al día, activo. Las apps (tokens opacos) y la hora en que se alcanzó viven en el App Group, no aquí |
+| dailyPlans | [DailyPlan] | esquema 2: plan opcional por día (14 días): momentos (mañana/tarde/noche) con actividad, OFFLINE o descanso, motivo y alternativas; oculto "hoy no". Lo hecho **no** se guarda: se deriva de las sesiones reales. `preferences.showsDailyPlan` lo desactiva |
 | activitySessions | [ActivitySession] | actividad + versión, categoría, inicio/fin, estado, segundos activos, segmentos, OFFLINE vinculada, esfuerzo percibido, reflexión |
 | inProgressGuidedSession | GuidedSessionState? | sesión guiada en curso para recuperación |
 | intervals | [TimeIntervalRecord] | registros del Banco de Tiempo: id = id de origen, intervalo, origen, `source` (measured/declared/estimated), categoría, `withOffline` |

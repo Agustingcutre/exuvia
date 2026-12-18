@@ -136,3 +136,5 @@ extension EvolutionStage { var title: String { L("stage.\(String(describing: sel
     var meaning: String { L("stage.\(String(describing: self)).meaning") } }
 extension TimeBankBucket { var title: String { L("bucket.\(rawValue)") } }
 extension RecommendationReason { var title: String { L("reason.\(rawValue)") } }
+extension PlanPart { var title: String { L("plan.part.\(rawValue)") } }
+extension PlanReason { var title: String { L("plan.reason.\(rawValue)") } }
