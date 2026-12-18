@@ -25,6 +25,24 @@ public protocol RestrictionController: AnyObject, Sendable {
     func reconcile(expected: [RestrictionReason: Date]) async
     /// Removes every shield, monitor and the user's app selection ("Delete all data").
     func resetAll() async
+
+    // Daily usage limits (§12)
+    /// Whether this build can show Apple's app picker for a limit.
+    var canPickApps: Bool { get }
+    /// How many apps, categories and sites were chosen for a limit (never which).
+    func limitSelectionCount(_ id: UUID) -> Int
+    /// When iOS last reported the limit reached (written by the monitor extension).
+    func limitReachedAt(_ id: UUID) -> Date?
+    /// Registers one repeating daily monitor with a threshold event per enabled
+    /// limit that has apps; drops monitors, shields and app choices of the rest.
+    func syncLimits(_ limits: [AppUsageLimit]) async -> RestrictionState
+}
+
+public extension RestrictionController {
+    var canPickApps: Bool { false }
+    func limitSelectionCount(_ id: UUID) -> Int { 0 }
+    func limitReachedAt(_ id: UUID) -> Date? { nil }
+    func syncLimits(_ limits: [AppUsageLimit]) async -> RestrictionState { .voluntary }
 }
 
 /// Used on platforms or builds without the Family Controls entitlement.

@@ -71,6 +71,7 @@ public enum StateMigrations {
         guard var root = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { return data }
         root["schemaVersion"] = 2
         if root["restrictionSchedules"] == nil { root["restrictionSchedules"] = [Any]() }
+        if root["usageLimits"] == nil { root["usageLimits"] = [Any]() }
         if root["wellness"] == nil { root["wellness"] = ["connections": [Any](), "metrics": [Any](), "checkIns": [Any]()] }
         if var prefs = root["preferences"] as? [String: Any] {
             if prefs["automaticOfflineDuringActivities"] == nil { prefs["automaticOfflineDuringActivities"] = true }

@@ -36,6 +36,8 @@ enum DemoData {
 
     /// Wednesday 16 Dec 2026, 18:40 local.
     static var now: Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 18, minute: 40))! }
+    static let socialLimit = UUID(uuidString: "0000A001-0000-4000-8000-000000000001")!
+    static let videoLimit = UUID(uuidString: "0000A001-0000-4000-8000-000000000002")!
 
     static func at(daysAgo: Int, _ hour: Int, _ minute: Int = 0) -> Date {
         let day = calendar.date(byAdding: .day, value: -daysAgo, to: now)!
@@ -124,6 +126,11 @@ enum DemoData {
             RestrictionSchedule(name: es ? "Noche sin pantalla" : "Screen-free nights", mode: .sleep, weekdays: Set(1...7), start: ClockTime(hour: 22, minute: 30), end: ClockTime(hour: 7, minute: 0), createdAt: now.addingTimeInterval(-9 * 86400)),
             RestrictionSchedule(name: es ? "Trabajo profundo" : "Deep work", mode: .focus, weekdays: [2, 3, 4, 5, 6], start: ClockTime(hour: 9, minute: 0), end: ClockTime(hour: 11, minute: 30), createdAt: now.addingTimeInterval(-5 * 86400)),
         ]
+        // Daily limits: one reached this afternoon, one still counting (snapshots only).
+        s.usageLimits = [
+            AppUsageLimit(id: DemoData.socialLimit, name: es ? "Redes sociales" : "Social apps", minutesPerDay: 30, createdAt: now.addingTimeInterval(-6 * 86400)),
+            AppUsageLimit(id: DemoData.videoLimit, name: es ? "Vídeo" : "Video", minutesPerDay: 45, createdAt: now.addingTimeInterval(-3 * 86400)),
+        ]
         if activeOffline {
             let session = try! OfflineEngine.start(mode: .nature, intention: L10n.language == "es" ? "Caminar hasta el río" : "Walk to the river", plannedSeconds: 60 * 60, restriction: .enforced, at: now.addingTimeInterval(-23 * 60 - 14))
             _ = ProgressLedger.startOffline(session, in: &s)
@@ -134,7 +141,7 @@ enum DemoData {
 
     static func model(library: ContentLibrary, onboarded: Bool = true, activeOffline: Bool = false) -> AppModel {
         let state = onboarded ? self.state(library: library, activeOffline: activeOffline) : AppState()
-        return AppModel(state: state, library: library, persistence: InMemoryStore(state), clock: ManualClock(now), restrictions: SnapshotRestrictions(), analytics: NoopAnalytics(), haptics: SilentHaptics(), calendar: calendar)
+        return AppModel(state: state, library: library, persistence: InMemoryStore(state), clock: ManualClock(now), restrictions: SnapshotRestrictions(socialReachedAt: now.addingTimeInterval(-3 * 3600 - 20 * 60)), analytics: NoopAnalytics(), haptics: SilentHaptics(), calendar: calendar)
     }
 }
 
@@ -148,6 +155,12 @@ final class SnapshotRestrictions: RestrictionController, @unchecked Sendable {
     func syncSchedules(_ schedules: [RestrictionSchedule]) async -> RestrictionState { .enforced }
     func reconcile(expected: [RestrictionReason: Date]) async {}
     func resetAll() async {}
+    var canPickApps: Bool { true }
+    func limitSelectionCount(_ id: UUID) -> Int { id == DemoData.socialLimit ? 4 : id == DemoData.videoLimit ? 2 : 0 }
+    let socialReachedAt: Date
+    init(socialReachedAt: Date) { self.socialReachedAt = socialReachedAt }
+    func limitReachedAt(_ id: UUID) -> Date? { id == DemoData.socialLimit ? socialReachedAt : nil }
+    func syncLimits(_ limits: [AppUsageLimit]) async -> RestrictionState { .enforced }
 }
 
 final class SilentHaptics: Haptics {
@@ -232,7 +245,8 @@ func shots(library: ContentLibrary) -> [Shot] {
         add("05-player-rest") { m, _ in PlayerView(player: demoPlayer(training, model: m, seconds: 9, restFirst: true)) }
     }
     add("06-offline-home", tab: .offline) { _, _ in OfflineHomeView() }
-    add("06-offline-home-full", height: 2300, tab: .offline) { _, _ in OfflineHomeView() }
+    add("06-offline-home-full", height: 2450, tab: .offline) { _, _ in OfflineHomeView() }
+    add("06-offline-limit-editor") { m, _ in NavigationStack { LimitEditor(limit: m.state.usageLimits[0], isNew: false) } }
     add("06-offline-schedule-editor") { m, _ in NavigationStack { ScheduleEditor(schedule: m.state.restrictionSchedules[0], isNew: false) } }
     add("06-offline-setup") { _, _ in OfflineSetupView(initialMode: .nature, pairedActivity: nil) }
     add("07-offline-active") { m, _ in OfflineActiveView() }

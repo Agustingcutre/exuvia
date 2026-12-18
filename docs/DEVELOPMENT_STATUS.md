@@ -12,12 +12,12 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 ## Entorno de verificación
 | Comprobación | Resultado |
 |---|---|
-| `scripts/swiftpm.sh test` | 67 tests (Swift Testing) en verde |
+| `scripts/swiftpm.sh test` | 72 tests (Swift Testing) en verde |
 | `scripts/swiftpm.sh build` (macOS) | compila sin errores |
 | `scripts/swiftpm.sh catalyst` | ExuviaFeatures compila para Mac Catalyst; confirmado por símbolos que se compilan los caminos `#if os(iOS)` (FamilyControls, HealthKit, UIKit hápticos) |
 | `scripts/check_strings.py` | todas las claves de UI en EN y ES, formatos coherentes |
 | `scripts/typecheck_extensions.sh` | las dos extensiones compilan por tipos contra los frameworks iOS (FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI) |
-| Snapshots | 35 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
+| Snapshots | 36 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
 | Target de app + extensiones con SDK iOS | **En verde** en GitHub Actions (Xcode 16.4, Swift 6.1.2; ejecución 50363336989, commit 696294a): tests en macOS y en el simulador de iOS, app para simulador, app + extensiones para dispositivo (sin firmar), arranque en el simulador y capturas. Capturas revisadas: el manifiesto se ve correcto en iOS real (tipografía New York, márgenes, Dynamic Island, EN/ES); guardadas en `docs/snapshots/ios-*.jpg`. El script solo captura la primera pantalla; el tema claro se captura desde el siguiente commit |
 
 ## Por funcionalidad
@@ -37,7 +37,7 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 | Motor de restricciones con varios motivos (un almacén por motivo, reconciliación) | Implementada, pendiente de prueba física | Reglas verificadas por tests (caso 3 de §43); ver [SCREEN_TIME_INTEGRATION.md](SCREEN_TIME_INTEGRATION.md) |
 | Modo inmersivo automático (§13) | Implementada, pendiente de prueba física | Se activa al empezar una actividad y termina con ella; se amplía en pausas largas; ajuste en Perfil |
 | Horarios recurrentes (§12) | Implementada, pendiente de prueba física | Editor propio revisado en snapshots (EN/ES, oscuro/claro, AX3); monitores DeviceActivity repetitivos |
-| Límites diarios por app (§12) | Planificada | Requiere `DeviceActivityEvent` con umbral; sin implementar |
+| Límites diarios por app (§12) | Implementada, pendiente de prueba física | Apps propias por límite, umbral de `DeviceActivityEvent`, pausa hasta medianoche; reglas con 5 tests; sección y editor revisados en snapshots (EN/ES, oscuro/claro, AX3) |
 | Fin automático por DeviceActivityMonitor | Pendiente de prueba física | |
 | Pantalla de escudo (ShieldConfiguration) | Pendiente de prueba física | Compila por tipos |
 | Modo OFFLINE MIND | Implementada y verificada | Añadido por la spec v2 |

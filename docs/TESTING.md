@@ -5,7 +5,7 @@
 scripts/verify.sh
 ```
 1. **Strings** — `scripts/check_strings.py`: cada `L("…")` y cada familia dinámica (`category.*`, `offline.mode.*`, `stage.*`…) existe en EN y ES; mismas claves en ambas tablas; especificadores de formato coherentes.
-2. **Tests unitarios** — `Packages/ExuviaKit/Tests/ExuviaCoreTests` (Swift Testing, 45 tests):
+2. **Tests unitarios** — `Packages/ExuviaKit/Tests/ExuviaCoreTests` (Swift Testing, 72 tests):
    - Motor guiado: aplanado de bloques/lados/rondas, cuenta atrás, pausa/reanudación, saltos, recuperación de segmentos perdidos, sesiones interrumpidas, nunca termina en descanso.
    - Banco de Tiempo: unión de intervalos, solapamiento actividad/OFFLINE contado una vez, medido vs declarado, cruces de medianoche.
    - Evolución: umbrales, saturación, tope diario, no regresión de etapa, equilibrio.
@@ -14,7 +14,7 @@ scripts/verify.sh
    - Recomendaciones: filtros duros, determinismo, explicación.
    - Persistencia: ida y vuelta, `.bak`, rechazo de esquema futuro. Contenido: validador sobre `content.json`.
 3. **Build macOS** y **build Mac Catalyst** (el segundo compila el código `#if os(iOS)`).
-4. **Snapshots** — `ExuviaSnapshots` renderiza 34 pantallas con datos de ejemplo construidos a través de `ProgressLedger` (no estado inventado a mano).
+4. **Snapshots** — `ExuviaSnapshots` renderiza 36 pantallas con datos de ejemplo construidos a través de `ProgressLedger` (no estado inventado a mano).
 
 ## Auditoría visual
 ```bash
@@ -43,6 +43,7 @@ cd Packages/ExuviaKit && xcodebuild test -scheme ExuviaKit-Package -destination 
 4. OFFLINE de 5 min (por debajo del mínimo de DeviceActivity): fin por la app/notificación.
 4b. Modo inmersivo (§13, casos 1–3): empezar yoga sin sesión OFFLINE → las apps elegidas muestran el escudo; pausar 20 min → sigue el escudo; terminar → desaparece. Con un horario activo a la vez, al terminar la actividad el escudo del horario **sigue**. Repetir cerrando la app a la fuerza a mitad de la actividad: el escudo debe irse como tarde al fin previsto (plan + 15 min).
 4c. Horarios: crear uno que empiece en 2 min y dure 15; cerrar la app; comprobar que el escudo aparece y desaparece solo. Uno nocturno (22:30–07:00) y uno solo entre semana. Revocar el permiso de Tiempo de uso con un horario activo: la app debe decir “sin activar” y no quedar escudos.
+4d. Límites diarios: límite de 5 min sobre una app; usarla 5 min → escudo con la app cerrada; comprobar que el escudo sigue tras las 23:59 y desaparece a las 00:00. Crear un límite por la tarde tras haber usado ya la app (iOS 17.4+: debe contar el uso previo). Pausar un límite alcanzado → apps libres al momento. Un límite y un horario a la vez: pausar el límite no quita el escudo del horario.
 5. Reproductor: bloqueo de pantalla durante la voz, llamada entrante, auriculares, modo silencio, hápticos, recuperar tras matar la app.
 6. Compra en sandbox (mensual y anual con prueba), restaurar, expiración acelerada; revisar que nada de OFFLINE queda tras el paywall.
 7. Exportar y borrar datos. Notificaciones con y sin permiso.

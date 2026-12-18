@@ -71,6 +71,7 @@ struct OfflineHomeContent: View {
             }
 
             OfflineSchedulesSection()
+            OfflineLimitsSection()
 
             RestrictionSettingsSection(showsPicker: $showsPicker)
 

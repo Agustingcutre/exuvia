@@ -162,6 +162,8 @@ struct MigrationTests {
         var root = try JSONSerialization.jsonObject(with: StateCoding.encode(state)) as! [String: Any]
         root["schemaVersion"] = 1
         root.removeValue(forKey: "restrictionSchedules")
+        root.removeValue(forKey: "usageLimits")
+        root.removeValue(forKey: "wellness")
         var prefs = root["preferences"] as! [String: Any]
         prefs.removeValue(forKey: "automaticOfflineDuringActivities")
         root["preferences"] = prefs
@@ -172,8 +174,84 @@ struct MigrationTests {
         let migrated = try StateCoding.decode(v1)
         #expect(migrated.schemaVersion == 2)
         #expect(migrated.restrictionSchedules.isEmpty)
+        #expect(migrated.usageLimits.isEmpty)
+        #expect(migrated.wellness.metrics.isEmpty)
         #expect(migrated.preferences.automaticOfflineDuringActivities)
         #expect(migrated.offlineSessions.first?.origin == .manual)
         #expect(migrated.offlineSessions.first?.id == session.id)
+    }
+
+}
+
+@Suite("Daily usage limits")
+struct UsageLimitTests {
+    let cal = Fixtures.utc
+    let afternoon = Fixtures.date(2026, 12, 16, 15, 20)
+
+    func limit(_ minutes: Int = 30, enabled: Bool = true) -> AppUsageLimit {
+        AppUsageLimit(name: "Social", minutesPerDay: minutes, isEnabled: enabled, createdAt: Fixtures.base)
+    }
+
+    @Test func reachedLimitPausesAppsUntilMidnightOnly() {
+        let social = limit()
+        let midnight = Fixtures.date(2026, 12, 17, 0, 0)
+        #expect(UsageLimitEngine.pausedUntil(social, reachedAt: afternoon, now: afternoon.addingTimeInterval(3600), calendar: cal) == midnight)
+        // Next day: a fresh allowance, even if the extension never ran at midnight.
+        #expect(UsageLimitEngine.pausedUntil(social, reachedAt: afternoon, now: midnight.addingTimeInterval(60), calendar: cal) == nil)
+        // Not reached, or paused by the person: nothing is shielded.
+        #expect(UsageLimitEngine.pausedUntil(social, reachedAt: nil, now: afternoon, calendar: cal) == nil)
+        #expect(UsageLimitEngine.pausedUntil(limit(enabled: false), reachedAt: afternoon, now: afternoon.addingTimeInterval(60), calendar: cal) == nil)
+    }
+
+    @Test func limitIsItsOwnReasonAlongsideSessionsAndSchedules() {
+        let social = limit()
+        let night = RestrictionSchedule(name: "", mode: .sleep, weekdays: Set(1...7), start: ClockTime(hour: 22, minute: 30), end: ClockTime(hour: 7, minute: 0), createdAt: Fixtures.base)
+        let at2300 = Fixtures.date(2026, 12, 16, 23, 0)
+        let expected = RestrictionEngine.expected(sessions: [], schedules: [night], limits: [social], limitReachedAt: [social.id: afternoon], authorization: .approved, now: at2300, calendar: cal)
+        #expect(Set(expected.keys) == [night.reason, social.reason])
+        #expect(expected[social.reason] == Fixtures.date(2026, 12, 17, 0, 0))
+
+        // Pausing the limit releases only its apps; the night schedule keeps going.
+        var paused = social; paused.isEnabled = false
+        let after = RestrictionEngine.expected(sessions: [], schedules: [night], limits: [paused], limitReachedAt: [social.id: afternoon], authorization: .approved, now: at2300, calendar: cal)
+        #expect(RestrictionEngine.storesToClear(applied: [night.reason.storeName, social.reason.storeName], expected: after.keys) == [social.reason.storeName])
+
+        // Without Screen Time permission nothing is claimed.
+        #expect(RestrictionEngine.expected(sessions: [], schedules: [], limits: [social], limitReachedAt: [social.id: afternoon], authorization: .denied, now: at2300, calendar: cal).isEmpty)
+    }
+
+    @Test func validationAndSharedMonitorBudget() {
+        #expect(throws: UsageLimitError.noApps) { try UsageLimitEngine.validate(limit(), selectedItems: 0, schedules: [], limits: []) }
+        #expect(throws: UsageLimitError.outOfRange) { try UsageLimitEngine.validate(limit(4), selectedItems: 1, schedules: [], limits: []) }
+        #expect(throws: UsageLimitError.outOfRange) { try UsageLimitEngine.validate(limit(245), selectedItems: 1, schedules: [], limits: []) }
+
+        // Schedules and limits share the 19 DeviceActivity monitors.
+        let weekdays = (0..<3).map { _ in RestrictionSchedule(name: "", mode: .focus, weekdays: [2, 3, 4, 5, 6], start: ClockTime(hour: 9, minute: 0), end: ClockTime(hour: 11, minute: 0), createdAt: Fixtures.base) }
+        let three = (0..<3).map { _ in limit() }
+        #expect(RestrictionScheduleEngine.monitorsInUse(schedules: weekdays, limits: three) == 18)
+        #expect(throws: Never.self) { try UsageLimitEngine.validate(limit(), selectedItems: 2, schedules: weekdays, limits: three) }
+        let four = three + [limit()]
+        #expect(throws: UsageLimitError.tooMany) { try UsageLimitEngine.validate(limit(), selectedItems: 2, schedules: weekdays, limits: four) }
+        #expect(throws: RestrictionScheduleError.tooMany) { try RestrictionScheduleEngine.validate(weekdays[0], among: Array(weekdays.dropFirst()) + [RestrictionSchedule(name: "", mode: .sleep, weekdays: [1, 7], start: ClockTime(hour: 22, minute: 0), end: ClockTime(hour: 7, minute: 0), createdAt: Fixtures.base)], limits: four) }
+        // Paused limits free their monitor.
+        #expect(RestrictionScheduleEngine.monitorsInUse(schedules: [], limits: [limit(enabled: false)]) == 0)
+    }
+
+    @Test func minutesStepInFivesWithinRange() {
+        #expect(UsageLimitEngine.stepped(30, by: 1) == 35)
+        #expect(UsageLimitEngine.stepped(30, by: -1) == 25)
+        #expect(UsageLimitEngine.stepped(32, by: 1) == 35)
+        #expect(UsageLimitEngine.stepped(32, by: -1) == 30)
+        #expect(UsageLimitEngine.stepped(5, by: -1) == 5)
+        #expect(UsageLimitEngine.stepped(240, by: 1) == 240)
+    }
+
+    @Test func limitNamesFollowTheStoreContract() {
+        let id = UUID()
+        let reason = RestrictionReason.limit(id)
+        #expect(reason.storeName == "exuvia.limit.\(id.uuidString.lowercased())")
+        #expect(RestrictionReason(name: reason.storeName) == reason)
+        // Keys for the app choice and "reached at" never parse as a reason.
+        #expect(RestrictionReason(name: "exuvia.limit.selection.\(id.uuidString.lowercased())") == nil)
     }
 }

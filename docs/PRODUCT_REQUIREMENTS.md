@@ -19,7 +19,7 @@ Estados: **Verificada** (implementada y verificada con lo disponible sin iPhone:
 | 12 | OFFLINE inmediato y por duración, modos FOCUS/BODY/MIND/SOCIAL/NATURE/CREATE/SLEEP/CUSTOM, cierre y reflexión | Verificada |
 | 12 | Bloqueo real con FamilyControls/ManagedSettings | Prueba física + Autorización externa (entitlement de distribución) |
 | 12 | Horarios recurrentes | Prueba física (reglas con tests, editor en capturas) |
-| 12 | Límites diarios por app | Planificada |
+| 12 | Límites diarios por app (apps propias, pausa hasta medianoche) | Prueba física (reglas con tests, editor en capturas) |
 | 13 | Modo inmersivo automático: la actividad restringe y al terminar solo retira lo suyo; sesiones abandonadas recuperadas | Prueba física (reglas con tests) |
 | 14 | Pantalla de escudo propia | Prueba física (compila por tipos) |
 | 15–16 | Biblioteca, colecciones, filtros, detalle, descubrimiento | Verificada |

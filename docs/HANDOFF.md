@@ -38,3 +38,4 @@ La Mac de desarrollo no puede instalar Xcode (sin espacio, y no se va a cambiar)
 8. Compilación en la nube (GitHub Actions) y subida manual a TestFlight.
 9. Spec v2: motor de restricciones por motivo, modo inmersivo automático, horarios recurrentes, modo MIND.
 10. Wearables: modelo multiproveedor, motor de bienestar, Apple Health, documentos nuevos (requisitos, dirección de arte, competencia, wearables, seguridad).
+11. Límites diarios por app (Fase 3 completa a nivel de código).

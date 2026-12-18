@@ -105,6 +105,7 @@ public final class AppModel {
         storeService?.start()
         await reconcile()
         if !state.restrictionSchedules.isEmpty { _ = await restrictions.syncSchedules(state.restrictionSchedules) }
+        if !state.usageLimits.isEmpty { _ = await restrictions.syncLimits(state.usageLimits) }
         await syncWellness()
     }
 
@@ -149,7 +150,11 @@ public final class AppModel {
     }
 
     var expectedRestrictions: [RestrictionReason: Date] {
-        RestrictionEngine.expected(sessions: state.offlineSessions, schedules: state.restrictionSchedules, authorization: restrictions.currentAuthorization(), now: now, calendar: calendar)
+        RestrictionEngine.expected(sessions: state.offlineSessions, schedules: state.restrictionSchedules, limits: state.usageLimits, limitReachedAt: limitReachedAt, authorization: restrictions.currentAuthorization(), now: now, calendar: calendar)
+    }
+
+    var limitReachedAt: [UUID: Date] {
+        Dictionary(uniqueKeysWithValues: state.usageLimits.compactMap { l in restrictions.limitReachedAt(l.id).map { (l.id, $0) } })
     }
 
     // MARK: Mutation plumbing
@@ -440,7 +445,7 @@ public final class AppModel {
     @discardableResult
     public func saveSchedule(_ schedule: RestrictionSchedule) async -> Bool {
         do {
-            try RestrictionScheduleEngine.validate(schedule, among: state.restrictionSchedules)
+            try RestrictionScheduleEngine.validate(schedule, among: state.restrictionSchedules, limits: state.usageLimits)
         } catch RestrictionScheduleError.noWeekdays {
             lastError = L("schedule.error.days"); return false
         } catch RestrictionScheduleError.tooShort {
@@ -471,6 +476,73 @@ public final class AppModel {
     /// Registers schedules with the system and applies any window already open.
     public func syncSchedules() async {
         _ = await restrictions.syncSchedules(state.restrictionSchedules)
+        await restrictions.reconcile(expected: expectedRestrictions)
+    }
+
+    // MARK: Daily usage limits (§12)
+
+    public enum LimitStatus: Equatable {
+        /// iOS reported the limit reached; the apps are paused until this time (next midnight).
+        case reachedUntil(Date)
+        /// Registered: iOS counts today's use and will report the limit.
+        case watching
+        case paused
+        /// No apps chosen yet.
+        case needsApps
+        /// No Screen Time permission (or a build without it): nothing can be enforced.
+        case needsSetup
+    }
+
+    public func limitStatus(_ limit: AppUsageLimit) -> LimitStatus {
+        guard limit.isEnabled else { return .paused }
+        guard restrictions.currentAuthorization() == .approved else { return .needsSetup }
+        guard restrictions.limitSelectionCount(limit.id) > 0 else { return .needsApps }
+        if let until = UsageLimitEngine.pausedUntil(limit, reachedAt: restrictions.limitReachedAt(limit.id), now: now, calendar: calendar) {
+            return .reachedUntil(until)
+        }
+        return .watching
+    }
+
+    /// Validates, stores and registers a limit. Returns false (with `lastError`) when invalid.
+    @discardableResult
+    public func saveLimit(_ limit: AppUsageLimit) async -> Bool {
+        do {
+            try UsageLimitEngine.validate(limit, selectedItems: restrictions.limitSelectionCount(limit.id), schedules: state.restrictionSchedules, limits: state.usageLimits)
+        } catch UsageLimitError.noApps {
+            lastError = L("limit.error.noApps"); return false
+        } catch UsageLimitError.outOfRange {
+            lastError = L("limit.error.range"); return false
+        } catch {
+            lastError = L("limit.error.tooMany"); return false
+        }
+        mutate { s in
+            if let i = s.usageLimits.firstIndex(where: { $0.id == limit.id }) { s.usageLimits[i] = limit } else { s.usageLimits.append(limit) }
+            return []
+        }
+        await syncLimits()
+        return true
+    }
+
+    /// Pausing lifts a reached limit at once: the person can always take back control (§43 case 11).
+    public func setLimitEnabled(_ id: UUID, _ enabled: Bool) async {
+        guard var limit = state.usageLimits.first(where: { $0.id == id }) else { return }
+        limit.isEnabled = enabled
+        await saveLimit(limit)
+    }
+
+    public func deleteLimit(_ id: UUID) async {
+        mutate { $0.usageLimits.removeAll { $0.id == id }; return [] }
+        await syncLimits()
+    }
+
+    /// Drops the app choice of a limit that was never saved (editor cancelled).
+    public func discardUnsavedLimit(_ id: UUID) async {
+        guard !state.usageLimits.contains(where: { $0.id == id }) else { return }
+        await syncLimits()
+    }
+
+    public func syncLimits() async {
+        _ = await restrictions.syncLimits(state.usageLimits)
         await restrictions.reconcile(expected: expectedRestrictions)
     }
 

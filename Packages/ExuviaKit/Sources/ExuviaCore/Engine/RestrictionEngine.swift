@@ -14,6 +14,10 @@ public struct RestrictionReason: Hashable, Sendable, Codable, CustomStringConver
         case session
         /// A recurring schedule (for example SLEEP every night at 22:30).
         case schedule
+        /// A daily usage limit that was reached today. Applied by the
+        /// DeviceActivity monitor extension when iOS reports the threshold;
+        /// lifted at the start of the next day.
+        case limit
     }
 
     public var kind: Kind
@@ -26,6 +30,7 @@ public struct RestrictionReason: Hashable, Sendable, Codable, CustomStringConver
 
     public static func session(_ id: UUID) -> RestrictionReason { .init(kind: .session, ownerId: id) }
     public static func schedule(_ id: UUID) -> RestrictionReason { .init(kind: .schedule, ownerId: id) }
+    public static func limit(_ id: UUID) -> RestrictionReason { .init(kind: .limit, ownerId: id) }
 
     static let prefix = "exuvia"
 
@@ -122,10 +127,16 @@ public enum RestrictionScheduleEngine {
         schedule.isEnabled ? (schedule.everyDay ? 1 : schedule.weekdays.count) : 0
     }
 
-    public static func validate(_ schedule: RestrictionSchedule, among others: [RestrictionSchedule]) throws {
+    /// Monitors used by everything except `excluding` (schedules and daily limits share the budget).
+    public static func monitorsInUse(schedules: [RestrictionSchedule], limits: [AppUsageLimit], excluding id: UUID? = nil) -> Int {
+        schedules.filter { $0.id != id }.map(monitorCount).reduce(0, +)
+            + limits.filter { $0.id != id }.map(UsageLimitEngine.monitorCount).reduce(0, +)
+    }
+
+    public static func validate(_ schedule: RestrictionSchedule, among others: [RestrictionSchedule], limits: [AppUsageLimit] = []) throws {
         guard !schedule.weekdays.isEmpty else { throw RestrictionScheduleError.noWeekdays }
         guard schedule.durationMinutes >= minimumMinutes else { throw RestrictionScheduleError.tooShort }
-        let rest = others.filter { $0.id != schedule.id }.map(monitorCount).reduce(0, +)
+        let rest = monitorsInUse(schedules: others, limits: limits, excluding: schedule.id)
         guard rest + monitorCount(schedule) <= maximumMonitors else { throw RestrictionScheduleError.tooMany }
     }
 
@@ -177,7 +188,9 @@ public enum RestrictionEngine {
     /// - A schedule counts while one of its windows contains `now`.
     /// - Nothing counts without Screen Time authorization: the app never claims
     ///   a block it cannot apply.
-    public static func expected(sessions: [OfflineSession], schedules: [RestrictionSchedule], authorization: ScreenTimePermissionState, now: Date, calendar: Calendar) -> [RestrictionReason: Date] {
+    /// - A daily limit counts from the moment iOS reported it reached (`limitReachedAt`,
+    ///   written by the monitor extension) until the next midnight, while enabled.
+    public static func expected(sessions: [OfflineSession], schedules: [RestrictionSchedule], limits: [AppUsageLimit] = [], limitReachedAt: [UUID: Date] = [:], authorization: ScreenTimePermissionState, now: Date, calendar: Calendar) -> [RestrictionReason: Date] {
         guard authorization == .approved else { return [:] }
         var reasons: [RestrictionReason: Date] = [:]
         for s in sessions where s.status == .active && s.restriction == .enforced && now < s.plannedEnd {
@@ -188,12 +201,80 @@ public enum RestrictionEngine {
                 reasons[schedule.reason] = w.end
             }
         }
+        for limit in limits {
+            if let until = UsageLimitEngine.pausedUntil(limit, reachedAt: limitReachedAt[limit.id], now: now, calendar: calendar) {
+                reasons[limit.reason] = until
+            }
+        }
         return reasons
     }
 
     /// Store names to clear: everything previously applied that is no longer expected.
     public static func storesToClear(applied: Set<String>, expected: some Collection<RestrictionReason>) -> Set<String> {
         applied.subtracting(expected.map(\.storeName))
+    }
+}
+
+// MARK: - Daily usage limits (§12)
+
+/// "30 minutes of these apps a day". The apps are chosen with Apple's picker
+/// (opaque tokens kept by the platform layer); EXUVIA never learns which apps
+/// they are or how long they were used. iOS counts the time and notifies the
+/// DeviceActivity monitor extension when the threshold is reached; the
+/// extension pauses those apps until the next day.
+public struct AppUsageLimit: Codable, Hashable, Sendable, Identifiable {
+    public var id: UUID
+    public var name: String
+    public var minutesPerDay: Int
+    public var isEnabled: Bool
+    public var createdAt: Date
+
+    public init(id: UUID = UUID(), name: String, minutesPerDay: Int, isEnabled: Bool = true, createdAt: Date) {
+        self.id = id
+        self.name = String(name.prefix(60))
+        self.minutesPerDay = minutesPerDay
+        self.isEnabled = isEnabled
+        self.createdAt = createdAt
+    }
+
+    public var reason: RestrictionReason { .limit(id) }
+}
+
+public enum UsageLimitError: Error, Equatable {
+    case outOfRange
+    case noApps
+    case tooMany
+}
+
+public enum UsageLimitEngine {
+    public static let minimumMinutes = 5
+    public static let maximumMinutes = 240
+    public static let step = 5
+
+    /// One repeating daily monitor per enabled limit.
+    public static func monitorCount(_ limit: AppUsageLimit) -> Int { limit.isEnabled ? 1 : 0 }
+
+    public static func validate(_ limit: AppUsageLimit, selectedItems: Int, schedules: [RestrictionSchedule], limits: [AppUsageLimit]) throws {
+        guard (minimumMinutes...maximumMinutes).contains(limit.minutesPerDay) else { throw UsageLimitError.outOfRange }
+        guard selectedItems > 0 else { throw UsageLimitError.noApps }
+        let rest = RestrictionScheduleEngine.monitorsInUse(schedules: schedules, limits: limits, excluding: limit.id)
+        guard rest + monitorCount(limit) <= RestrictionScheduleEngine.maximumMonitors else { throw UsageLimitError.tooMany }
+    }
+
+    /// Moves to the next or previous 5-minute step, within range.
+    public static func stepped(_ minutes: Int, by delta: Int) -> Int {
+        let snapped = delta > 0 ? (minutes / step + 1) * step : ((minutes + step - 1) / step - 1) * step
+        return min(maximumMinutes, max(minimumMinutes, snapped))
+    }
+
+    /// When a reached limit stops pausing apps: the next midnight after it was
+    /// reached. Nil when the limit is off, was not reached, or was reached on an
+    /// earlier day (a new day starts with a fresh allowance).
+    public static func pausedUntil(_ limit: AppUsageLimit, reachedAt: Date?, now: Date, calendar: Calendar) -> Date? {
+        guard limit.isEnabled, let reachedAt, reachedAt <= now,
+              calendar.isDate(reachedAt, inSameDayAs: now),
+              let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: reachedAt)) else { return nil }
+        return midnight
     }
 }
 

@@ -18,6 +18,8 @@ public struct AppState: Codable, Equatable, Sendable {
     public var offlineSessions: [OfflineSession]
     /// Recurring restriction windows (OFFLINE schedules). Added in schema 2.
     public var restrictionSchedules: [RestrictionSchedule]
+    /// Daily usage limits (schema 2). App choices live in the platform layer as opaque tokens.
+    public var usageLimits: [AppUsageLimit]
     /// Wearable connections, authorized health metrics and energy check-ins. Schema 2.
     public var wellness: WellnessState
     public var activitySessions: [ActivitySession]
@@ -43,6 +45,7 @@ public struct AppState: Codable, Equatable, Sendable {
         screenTimePermission = .notDetermined
         offlineSessions = []
         restrictionSchedules = []
+        usageLimits = []
         wellness = WellnessState()
         activitySessions = []
         inProgressGuidedSession = nil

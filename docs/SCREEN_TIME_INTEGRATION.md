@@ -25,6 +25,7 @@ Una app puede estar bloqueada a la vez por varios motivos. Cada motivo es un `Re
 | Sesión OFFLINE manual | `exuvia.session.<uuid>` | `exuvia.session.<uuid>` (único, ≥ 15 min) | al pulsar Terminar o al llegar su fin |
 | Sesión automática de una actividad | `exuvia.session.<uuid>` (origen `activity`) | igual | con la actividad (completada, terminada antes, cancelada o abandonada) |
 | Horario recurrente | `exuvia.schedule.<uuid>` | `exuvia.schedule.<uuid>` (diario) o `….<díaSemana>` (uno por día elegido), repetitivos | en cada fin de franja |
+| Límite diario alcanzado | `exuvia.limit.<uuid>` | `exuvia.limit.<uuid>` (00:00–23:59, repetitivo, con un evento de umbral) | al empezar el día siguiente, o al pausar o borrar el límite |
 
 iOS escuda la **unión** de todos los almacenes con nombre. Terminar un motivo borra **solo su almacén**, así que el resto sigue vigente sin lógica adicional. Esto cubre el caso 3 de §43 (actividad + horario) y está probado en `RestrictionTests.activityEndingKeepsScheduleInForce`.
 
@@ -51,6 +52,17 @@ iOS escuda la **unión** de todos los almacenes con nombre. Terminar un motivo b
 - Si una franja ya está abierta cuando se crea o se reanuda el horario, la app aplica el escudo directamente (la reconciliación lo hace).
 - Sin permiso o sin apps elegidas, el horario se guarda y la lista dice “Guardado, sin activar”.
 
+## Límites diarios (§12)
+
+- Modelo `AppUsageLimit`: nombre, minutos al día (5–240, de 5 en 5), activo. Cada límite tiene **sus propias apps**, elegidas con `FamilyActivityPicker` y guardadas como tokens opacos en el App Group (`exuvia.limit.selection.<uuid>`), no en el estado de la app. EXUVIA guarda solo cuántas son, nunca cuáles.
+- Registro (`syncLimits`): un monitor repetitivo 00:00–23:59 por límite activo con apps, con un `DeviceActivityEvent` cuyo umbral son los minutos del límite. En iOS 17.4+ con `includesPastActivity: true`, para que un límite creado por la tarde cuente el uso de todo el día. Solo se vuelve a registrar si cambia la configuración (huella de minutos + apps), porque reiniciar un monitor puede poner a cero la cuenta.
+- **iOS cuenta el tiempo, no EXUVIA.** Al llegar al umbral, la extensión recibe `eventDidReachThreshold`, escuda las apps del límite en su almacén y anota la hora (`exuvia.limit.reachedAt.<uuid>`). Es la única información de uso que EXUVIA recibe: que el límite se alcanzó, y cuándo.
+- Al empezar el día (`intervalDidStart`) la extensión borra el almacén y la hora. Si la extensión no llegara a ejecutarse, la reconciliación de la app hace lo mismo: un límite alcanzado otro día no se espera (`UsageLimitEngine.pausedUntil`).
+- `intervalDidEnd` (23:59) **no** levanta el escudo, para que dure hasta la medianoche.
+- Pausar o borrar el límite libera sus apps al momento (caso 11): la persona siempre recupera el control, gratis.
+- Los horarios y los límites comparten el presupuesto de 19 monitores.
+- Sin permiso, el límite se puede crear, pero la UI dice que necesita el permiso de Tiempo de uso y que solo funciona en un iPhone; nunca se muestra como activo.
+
 ## Recuperación (reglas 12–13)
 
 `AppModel.reconcile()` se ejecuta al abrir la app y al volver a primer plano:
@@ -70,7 +82,8 @@ Los escudos de ManagedSettings no afectan a Teléfono, llamadas de emergencia ni
 
 | Qué | Cómo | Estado |
 |---|---|---|
-| Reglas (motivos, horarios, DST, límites, ampliación, migración) | `swift test` (`RestrictionTests`) | Implementada y verificada |
+| Reglas (motivos, horarios, DST, límites, ampliación, migración) | `swift test` (`RestrictionTests`, `UsageLimitTests`) | Implementada y verificada |
+| Límites diarios: aviso de iOS al umbral, pausa hasta medianoche, cuenta del uso previo del día | iPhone físico | Pendiente de prueba física |
 | Código FamilyControls/DeviceActivity de la app | `scripts/swiftpm.sh catalyst` (tipos contra frameworks iOS) | Compila |
 | Extensiones | `scripts/typecheck_extensions.sh` y build de dispositivo en CI | Compilan (tipos) |
 | Bloqueo real, horarios con la app cerrada, reinicio | iPhone físico con el entitlement de desarrollo; plan en TESTING.md | Pendiente de prueba física |

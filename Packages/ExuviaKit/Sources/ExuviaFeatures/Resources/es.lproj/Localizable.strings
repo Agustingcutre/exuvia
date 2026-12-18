@@ -662,3 +662,37 @@
 "onboarding.devices.eyebrow" = "Dispositivos · opcional";
 "onboarding.devices.explain" = "Conecta Salud de Apple para que el sueño y la recuperación orienten las sugerencias. Puedes omitirlo.";
 "onboarding.devices.connected" = "Salud de Apple conectada";
+
+/* Daily usage limits */
+"limit.title" = "Límites diarios";
+"limit.empty" = "Da a algunas apps un tiempo al día. Cuando se acaba, se pausan hasta mañana.";
+"limit.add" = "Añadir un límite";
+"limit.edit" = "Editar límite";
+"limit.new" = "Nuevo límite";
+"limit.editor.title" = "Límite diario";
+"limit.defaultName" = "Límite diario";
+"limit.row.summary" = "%@ al día · %d elegidas";
+"limit.status.reached" = "Alcanzado hoy · en pausa hasta medianoche";
+"limit.status.watching" = "Activo · iOS cuenta el uso de hoy";
+"limit.status.paused" = "En pausa";
+"limit.status.needsApps" = "Elige las apps";
+"limit.status.needsSetup" = "Necesita el permiso de Tiempo de uso";
+"limit.editor.headline" = "Un tiempo al día, y luego descansan.";
+"limit.editor.perDay" = "Al día";
+"limit.editor.less" = "Menos tiempo";
+"limit.editor.more" = "Más tiempo";
+"limit.editor.apps" = "Apps";
+"limit.editor.noApps" = "Aún no has elegido apps.";
+"limit.editor.appsChosen" = "%d apps, categorías o webs";
+"limit.editor.chooseApps" = "Elegir apps";
+"limit.editor.changeApps" = "Cambiar apps";
+"limit.editor.name" = "Nombre";
+"limit.editor.explain" = "EXUVIA nunca ve qué apps eliges ni cuánto las usas. iOS cuenta el tiempo; al llegar al límite, EXUVIA pausa esas apps hasta medianoche. Puedes pausar el límite cuando quieras.";
+"limit.editor.needsSetup" = "Los límites necesitan el permiso de Tiempo de uso y solo funcionan en un iPhone. Actívalo en OFFLINE › Bloqueo de apps.";
+"limit.editor.pause" = "Pausar límite";
+"limit.editor.resume" = "Reanudar límite";
+"limit.editor.delete" = "Eliminar límite";
+"limit.editor.deleteConfirm" = "¿Eliminar este límite? Sus apps quedan libres al momento.";
+"limit.error.noApps" = "Elige al menos una app, categoría o web.";
+"limit.error.range" = "Elige entre 5 minutos y 4 horas.";
+"limit.error.tooMany" = "iOS solo puede vigilar un número limitado de horarios y límites. Pausa o elimina uno antes.";

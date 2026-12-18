@@ -662,3 +662,37 @@
 "onboarding.devices.eyebrow" = "Devices · optional";
 "onboarding.devices.explain" = "Connect Apple Health so sleep and recovery can shape suggestions. You can skip this.";
 "onboarding.devices.connected" = "Apple Health connected";
+
+/* Daily usage limits */
+"limit.title" = "Daily limits";
+"limit.empty" = "Give some apps a daily allowance. When it runs out, they pause until tomorrow.";
+"limit.add" = "Add a limit";
+"limit.edit" = "Edit limit";
+"limit.new" = "New limit";
+"limit.editor.title" = "Daily limit";
+"limit.defaultName" = "Daily limit";
+"limit.row.summary" = "%@ a day · %d chosen";
+"limit.status.reached" = "Reached today · paused until midnight";
+"limit.status.watching" = "On · iOS is counting today";
+"limit.status.paused" = "Paused";
+"limit.status.needsApps" = "Choose the apps";
+"limit.status.needsSetup" = "Needs Screen Time permission";
+"limit.editor.headline" = "A daily allowance, then they rest.";
+"limit.editor.perDay" = "Per day";
+"limit.editor.less" = "Less time";
+"limit.editor.more" = "More time";
+"limit.editor.apps" = "Apps";
+"limit.editor.noApps" = "No apps chosen yet.";
+"limit.editor.appsChosen" = "%d apps, categories or sites";
+"limit.editor.chooseApps" = "Choose apps";
+"limit.editor.changeApps" = "Change apps";
+"limit.editor.name" = "Name";
+"limit.editor.explain" = "EXUVIA never sees which apps you choose or how long you use them. iOS counts the time; when it reaches the limit, EXUVIA pauses those apps until midnight. You can pause the limit at any time.";
+"limit.editor.needsSetup" = "Limits need Screen Time permission and only work on an iPhone. Allow it in OFFLINE › App blocking.";
+"limit.editor.pause" = "Pause limit";
+"limit.editor.resume" = "Resume limit";
+"limit.editor.delete" = "Delete limit";
+"limit.editor.deleteConfirm" = "Delete this limit? Its apps are released right away.";
+"limit.error.noApps" = "Choose at least one app, category or site.";
+"limit.error.range" = "Choose between 5 minutes and 4 hours.";
+"limit.error.tooMany" = "iOS can only watch a limited number of schedules and limits. Pause or delete one first.";

@@ -31,6 +31,11 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
     static let selectionKey = "exuvia.familyActivitySelection"
     static let appliedStoresKey = "exuvia.restrictions.appliedStores"
     static let monitoredKey = "exuvia.restrictions.monitoredActivities"
+    /// Daily limits: `[monitor name: configuration signature]` currently registered.
+    static let monitoredLimitsKey = "exuvia.restrictions.monitoredLimits"
+    /// Per-limit app choice and "reached at" (written by the extension); `<prefix><uuid-lowercase>`.
+    static let limitSelectionPrefix = "exuvia.limit.selection."
+    static let limitReachedPrefix = "exuvia.limit.reachedAt."
 
     private let defaults = UserDefaults(suiteName: SharedContainer.appGroupIdentifier) ?? .standard
     private let lock = NSLock()
@@ -51,6 +56,94 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
     public var hasSelection: Bool {
         let s = selection
         return !s.applicationTokens.isEmpty || !s.categoryTokens.isEmpty || !s.webDomainTokens.isEmpty
+    }
+
+    // MARK: Per-limit app choice
+
+    private static func key(_ prefix: String, _ id: UUID) -> String { prefix + id.uuidString.lowercased() }
+
+    public func limitSelection(_ id: UUID) -> FamilyActivitySelection {
+        guard let data = defaults.data(forKey: Self.key(Self.limitSelectionPrefix, id)),
+              let value = try? PropertyListDecoder().decode(FamilyActivitySelection.self, from: data) else { return FamilyActivitySelection() }
+        return value
+    }
+
+    public func setLimitSelection(_ selection: FamilyActivitySelection, for id: UUID) {
+        if let data = try? PropertyListEncoder().encode(selection) { defaults.set(data, forKey: Self.key(Self.limitSelectionPrefix, id)) }
+    }
+
+    public var canPickApps: Bool { true }
+
+    public func limitSelectionCount(_ id: UUID) -> Int {
+        let s = limitSelection(id)
+        return s.applicationTokens.count + s.categoryTokens.count + s.webDomainTokens.count
+    }
+
+    public func limitReachedAt(_ id: UUID) -> Date? {
+        let t = defaults.double(forKey: Self.key(Self.limitReachedPrefix, id))
+        return t > 0 ? Date(timeIntervalSince1970: t) : nil
+    }
+
+    /// Stable fingerprint of a limit's configuration (FNV-1a over minutes + selection bytes),
+    /// so monitors are re-registered only when something changed: restarting a
+    /// monitor would otherwise reset today's count on older iOS versions.
+    private func signature(_ limit: AppUsageLimit) -> String {
+        var hash: UInt64 = 0xcbf2_9ce4_8422_2325
+        let bytes = Array("\(limit.minutesPerDay)|".utf8) + [UInt8](defaults.data(forKey: Self.key(Self.limitSelectionPrefix, limit.id)) ?? Data())
+        for b in bytes { hash = (hash ^ UInt64(b)) &* 0x0000_0100_0000_01B3 }
+        return String(hash, radix: 16)
+    }
+
+    private func thresholdEvent(_ s: FamilyActivitySelection, minutes: Int) -> DeviceActivityEvent {
+        let threshold = DateComponents(minute: minutes)
+        if #available(iOS 17.4, *) {
+            // Counts what was already used today, so a limit created in the
+            // afternoon still means "N minutes today".
+            return DeviceActivityEvent(applications: s.applicationTokens, categories: s.categoryTokens, webDomains: s.webDomainTokens, threshold: threshold, includesPastActivity: true)
+        }
+        return DeviceActivityEvent(applications: s.applicationTokens, categories: s.categoryTokens, webDomains: s.webDomainTokens, threshold: threshold)
+    }
+
+    private func forgetReached(_ id: UUID) { defaults.removeObject(forKey: Self.key(Self.limitReachedPrefix, id)) }
+
+    public func syncLimits(_ limits: [AppUsageLimit]) async -> RestrictionState {
+        let center = DeviceActivityCenter()
+        let approved = currentAuthorization() == .approved
+        var registered = (defaults.dictionary(forKey: Self.monitoredLimitsKey) as? [String: String]) ?? [:]
+        var wanted: [String: (AppUsageLimit, String)] = [:]
+        if approved {
+            for limit in limits where limit.isEnabled && limitSelectionCount(limit.id) > 0 {
+                wanted[limit.reason.storeName] = (limit, signature(limit))
+            }
+        }
+        // Deleted, paused or emptied limits: stop watching and lift their pause now.
+        for name in registered.keys where wanted[name] == nil {
+            center.stopMonitoring([DeviceActivityName(name)])
+            clear(storeName: name)
+            if let reason = RestrictionReason(name: name) { forgetReached(reason.ownerId) }
+            registered[name] = nil
+        }
+        // New or changed limits: (re)register a daily 00:00–23:59 monitor with one threshold event.
+        for (name, (limit, sig)) in wanted where registered[name] != sig {
+            clear(storeName: name)
+            forgetReached(limit.id)
+            let activity = DeviceActivityName(name)
+            let schedule = DeviceActivitySchedule(intervalStart: DateComponents(hour: 0, minute: 0), intervalEnd: DateComponents(hour: 23, minute: 59), repeats: true)
+            center.stopMonitoring([activity])
+            do {
+                try center.startMonitoring(activity, during: schedule, events: [DeviceActivityEvent.Name(name): thresholdEvent(limitSelection(limit.id), minutes: limit.minutesPerDay)])
+                registered[name] = sig
+            } catch {
+                registered[name] = nil
+            }
+        }
+        defaults.set(registered, forKey: Self.monitoredLimitsKey)
+        // App choices of limits that no longer exist (or were never saved).
+        let kept = Set(limits.map { Self.key(Self.limitSelectionPrefix, $0.id) })
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(Self.limitSelectionPrefix) && !kept.contains(key) {
+            defaults.removeObject(forKey: key)
+        }
+        return approved ? .enforced : .voluntary
     }
 
     public var selectionSummary: (apps: Int, categories: Int, domains: Int) {
@@ -88,7 +181,7 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
     }
 
     private func shield(_ reason: RestrictionReason) {
-        let s = selection
+        let s = reason.kind == .limit ? limitSelection(reason.ownerId) : selection
         let store = store(reason)
         store.shield.applications = s.applicationTokens.isEmpty ? nil : s.applicationTokens
         store.shield.applicationCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
@@ -186,8 +279,11 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
     // MARK: Recovery
 
     public func reconcile(expected: [RestrictionReason: Date]) async {
-        let approved = currentAuthorization() == .approved && hasSelection
-        let keep: [RestrictionReason] = approved ? Array(expected.keys) : []
+        let approved = currentAuthorization() == .approved
+        // A daily limit shields its own apps; everything else shields the OFFLINE selection.
+        let keep: [RestrictionReason] = approved
+            ? expected.keys.filter { $0.kind == .limit ? limitSelectionCount($0.ownerId) > 0 : hasSelection }
+            : []
         for name in RestrictionEngine.storesToClear(applied: lock.withLock { appliedStores }, expected: keep) {
             clear(storeName: name)
         }
@@ -205,22 +301,28 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
         center.stopMonitoring()
         for name in lock.withLock({ appliedStores }) { clear(storeName: name) }
         ManagedSettingsStore(named: Self.legacyStoreName).clearAllSettings()
-        for key in [Self.selectionKey, Self.appliedStoresKey, Self.monitoredKey, "exuvia.offline.clearedByExtensionAt", "exuvia.offline.plannedEnd"] {
+        for key in [Self.selectionKey, Self.appliedStoresKey, Self.monitoredKey, Self.monitoredLimitsKey, "exuvia.offline.clearedByExtensionAt", "exuvia.offline.plannedEnd"] {
+            defaults.removeObject(forKey: key)
+        }
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("exuvia.limit.") {
             defaults.removeObject(forKey: key)
         }
     }
 }
 
-/// Wraps the system picker so feature code stays platform-agnostic.
+/// Wraps the system picker so feature code stays platform-agnostic. Without a
+/// `limitId` it edits the OFFLINE selection; with one, that limit's own apps.
 public struct ExuviaActivityPicker: View {
     let controller: FamilyControlsRestrictionController
+    let limitId: UUID?
     @State private var selection: FamilyActivitySelection
     let onDone: () -> Void
 
-    public init(controller: FamilyControlsRestrictionController, onDone: @escaping () -> Void) {
+    public init(controller: FamilyControlsRestrictionController, limitId: UUID? = nil, onDone: @escaping () -> Void) {
         self.controller = controller
+        self.limitId = limitId
         self.onDone = onDone
-        _selection = State(initialValue: controller.selection)
+        _selection = State(initialValue: limitId.map(controller.limitSelection) ?? controller.selection)
     }
 
     public var body: some View {
@@ -229,7 +331,7 @@ public struct ExuviaActivityPicker: View {
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(L("common.done")) {
-                            controller.selection = selection
+                            if let limitId { controller.setLimitSelection(selection, for: limitId) } else { controller.selection = selection }
                             onDone()
                         }
                     }

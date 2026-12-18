@@ -93,6 +93,37 @@ public struct OfflineModeGlyph: View {
     }
 }
 
+/// Two chambers and a narrow waist: a daily allowance of time.
+public struct HourglassGlyph: View {
+    public init() {}
+    public var body: some View {
+        HourglassShape().stroke(style: StrokeStyle(lineWidth: 1.4, lineCap: .round, lineJoin: .round))
+            .aspectRatio(1, contentMode: .fit)
+            .accessibilityHidden(true)
+    }
+}
+
+struct HourglassShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let s = min(rect.width, rect.height)
+        let x0 = rect.midX - s * 0.3, x1 = rect.midX + s * 0.3
+        let top = rect.midY - s * 0.42, bottom = rect.midY + s * 0.42
+        var p = Path()
+        p.move(to: CGPoint(x: x0 - s * 0.06, y: top)); p.addLine(to: CGPoint(x: x1 + s * 0.06, y: top))
+        p.move(to: CGPoint(x: x0 - s * 0.06, y: bottom)); p.addLine(to: CGPoint(x: x1 + s * 0.06, y: bottom))
+        p.move(to: CGPoint(x: x0, y: top))
+        p.addQuadCurve(to: CGPoint(x: rect.midX - s * 0.04, y: rect.midY), control: CGPoint(x: x0, y: rect.midY - s * 0.12))
+        p.addQuadCurve(to: CGPoint(x: x0, y: bottom), control: CGPoint(x: x0, y: rect.midY + s * 0.12))
+        p.move(to: CGPoint(x: x1, y: top))
+        p.addQuadCurve(to: CGPoint(x: rect.midX + s * 0.04, y: rect.midY), control: CGPoint(x: x1, y: rect.midY - s * 0.12))
+        p.addQuadCurve(to: CGPoint(x: x1, y: bottom), control: CGPoint(x: x1, y: rect.midY + s * 0.12))
+        // A little sand settled in the lower chamber.
+        p.move(to: CGPoint(x: rect.midX - s * 0.16, y: bottom - s * 0.04))
+        p.addQuadCurve(to: CGPoint(x: rect.midX + s * 0.16, y: bottom - s * 0.04), control: CGPoint(x: rect.midX, y: bottom - s * 0.2))
+        return p
+    }
+}
+
 /// A ring around a single point: one thing at a time.
 struct FocusGlyph: Shape {
     func path(in rect: CGRect) -> Path {
