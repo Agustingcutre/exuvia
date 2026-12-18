@@ -22,7 +22,10 @@ for lang in en es; do
     # argument domain and are read as "exuvia.appearance".
     xcrun simctl launch "$UDID" "$BUNDLE_ID" -AppleLanguages "($lang)" -AppleLocale "$lang" -exuvia.appearance "$appearance"
     sleep 10   # splash + manifesto reveal
-    if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "$BUNDLE_ID"; then
+    # Read the whole list first: `launchctl list | grep -q` under pipefail fails
+    # at random when grep exits early and launchctl dies of SIGPIPE.
+    services="$(xcrun simctl spawn "$UDID" launchctl list 2>/dev/null || true)"
+    if ! grep -q "$BUNDLE_ID" <<< "$services"; then
       echo "::error::EXUVIA is not running after launch ($lang, $appearance) — it probably crashed."
       xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Exuvia"' --style compact > "$OUT/crash-$lang-$appearance.log" 2>&1 || true
       exit 1
