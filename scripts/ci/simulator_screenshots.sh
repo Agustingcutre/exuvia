@@ -17,7 +17,10 @@ for lang in en es; do
   for appearance in dark light; do
     xcrun simctl ui "$UDID" appearance "$appearance"
     xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
-    xcrun simctl launch "$UDID" "$BUNDLE_ID" -AppleLanguages "($lang)" -AppleLocale "$lang"
+    # EXUVIA starts in dark (its main identity) whatever the system says, so the
+    # app's own preference is passed too; launch arguments land in UserDefaults'
+    # argument domain and are read as "exuvia.appearance".
+    xcrun simctl launch "$UDID" "$BUNDLE_ID" -AppleLanguages "($lang)" -AppleLocale "$lang" -exuvia.appearance "$appearance"
     sleep 10   # splash + manifesto reveal
     if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "$BUNDLE_ID"; then
       echo "::error::EXUVIA is not running after launch ($lang, $appearance) — it probably crashed."

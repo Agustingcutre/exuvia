@@ -18,7 +18,7 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 | `scripts/check_strings.py` | todas las claves de UI en EN y ES, formatos coherentes |
 | `scripts/typecheck_extensions.sh` | las dos extensiones compilan por tipos contra los frameworks iOS (FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI) |
 | Snapshots | 35 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
-| Target de app + extensiones con SDK iOS | **En verde** en GitHub Actions (Xcode 16.4, Swift 6.1.2; ejecución 50363336989, commit 696294a): tests en macOS y en el simulador de iOS, app para simulador, app + extensiones para dispositivo (sin firmar), arranque en el simulador y capturas. Las capturas del simulador aún no se han revisado |
+| Target de app + extensiones con SDK iOS | **En verde** en GitHub Actions (Xcode 16.4, Swift 6.1.2; ejecución 50363336989, commit 696294a): tests en macOS y en el simulador de iOS, app para simulador, app + extensiones para dispositivo (sin firmar), arranque en el simulador y capturas. Capturas revisadas: el manifiesto se ve correcto en iOS real (tipografía New York, márgenes, Dynamic Island, EN/ES); guardadas en `docs/snapshots/ios-*.jpg`. El script solo captura la primera pantalla; el tema claro se captura desde el siguiente commit |
 
 ## Por funcionalidad
 | Área | Estado | Notas |
