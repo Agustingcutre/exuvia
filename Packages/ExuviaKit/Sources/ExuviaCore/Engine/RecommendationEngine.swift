@@ -3,6 +3,8 @@ import Foundation
 /// Why something is recommended. Rendered as a short localized sentence.
 public enum RecommendationReason: String, Codable, Sendable {
     case programDay, recovery, matchesGoal, fitsYourTime, goodForThisMoment, somethingNew, favorite
+    /// Today's check-in or several of the person's own signals suggest a gentler option.
+    case gentlerToday
 }
 
 public struct Recommendation: Hashable, Sendable, Identifiable {
@@ -20,8 +22,11 @@ public struct RecommendationContext: Sendable {
     public var programActivityIds: [String]
     public var isPlus: Bool
     public var calendar: Calendar
+    /// Optional. Without it, recommendations use declared preferences only (§43 case 5).
+    public var wellness: WellnessHint
 
-    public init(availableMinutes: Int, preferences: UserPreferences, recentSessions: [ActivitySession], now: Date, programActivityIds: [String] = [], isPlus: Bool = false, calendar: Calendar = .current) {
+    public init(availableMinutes: Int, preferences: UserPreferences, recentSessions: [ActivitySession], now: Date, programActivityIds: [String] = [], isPlus: Bool = false, calendar: Calendar = .current, wellness: WellnessHint = .noData) {
+        self.wellness = wellness
         self.availableMinutes = availableMinutes
         self.preferences = preferences
         self.recentSessions = recentSessions
@@ -59,12 +64,16 @@ public enum RecommendationEngine {
             if !library.loads(of: activity).isDisjoint(with: prefs.activity.limitations) { continue }
             if activity.level > prefs.activity.level && activity.level == .advanced { continue }
             if recentVigorous && activity.intensity == .vigorous { continue }
+            let lighter = context.wellness.level == .lighter
+            if lighter && activity.intensity == .vigorous { continue }
 
             // Soft scoring.
             var score = 0.0
             var reasons: [(RecommendationReason, Double)] = []
             if context.programActivityIds.contains(activity.id) { reasons.append((.programDay, 6)) }
             if recentVigorous && activity.intensity == .gentle && activity.dimension == .body { reasons.append((.recovery, 3)) }
+            if lighter && activity.intensity == .gentle && [.mobility, .yoga, .mind].contains(activity.category) { reasons.append((.gentlerToday, 3.2)) }
+            if lighter && activity.intensity == .moderate { score -= 1 }
             let goalMatches = activity.goals.filter { goals.contains($0) }.count
             if goalMatches > 0 { reasons.append((.matchesGoal, 2.2 * Double(min(goalMatches, 2)))) }
             if prefs.activity.preferredCategories.contains(activity.category) { score += 1.5 }

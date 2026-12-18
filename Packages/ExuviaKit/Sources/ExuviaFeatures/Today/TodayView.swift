@@ -31,6 +31,7 @@ struct TodayContent: View {
         VStack(alignment: .leading, spacing: Space.xl) {
             topBar
             hero(minutesLeft: minutesLeft)
+            TodayCheckIn()
 
             if let active = model.activeOffline {
                 ActiveOfflineBanner(session: active) { router.route = .offlineActive }

@@ -18,6 +18,8 @@ public enum AnalyticsEvent: Equatable, Sendable {
     case paywallViewed(source: String)
     case subscriptionStarted(productId: String)
     case subscriptionExpired
+    /// Provider only: no health values ever go to analytics.
+    case wearableConnected(WearableProviderKind)
 
     public var name: String {
         switch self {
@@ -36,6 +38,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .paywallViewed: return "paywall_viewed"
         case .subscriptionStarted: return "subscription_started"
         case .subscriptionExpired: return "subscription_expired"
+        case .wearableConnected: return "wearable_connected"
         }
     }
 
@@ -48,6 +51,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
         case .evolutionStageChanged(let stage): return ["stage": String(stage.rawValue)]
         case .paywallViewed(let source): return ["source": source]
         case .subscriptionStarted(let id): return ["product": id]
+        case .wearableConnected(let provider): return ["provider": provider.rawValue]
         default: return [:]
         }
     }

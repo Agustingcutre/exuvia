@@ -41,9 +41,13 @@ public final class AppModel {
     @ObservationIgnored let voice: VoiceGuide
     @ObservationIgnored let notifications: NotificationService?
     @ObservationIgnored public let storeService: StoreService?
+    @ObservationIgnored let wellnessProviders: [WellnessProvider]
     @ObservationIgnored var calendar: Calendar
+    /// True while a wearable sync is running (drives a quiet indicator).
+    public private(set) var isSyncingWellness = false
 
-    public init(state: AppState, library: ContentLibrary, persistence: PersistenceStore, clock: Clock = SystemClock(), restrictions: RestrictionController = UnavailableRestrictionController(), analytics: AnalyticsSink = NoopAnalytics(), haptics: Haptics? = nil, voice: VoiceGuide? = nil, notifications: NotificationService? = nil, storeService: StoreService? = nil, calendar: Calendar = .current) {
+    public init(state: AppState, library: ContentLibrary, persistence: PersistenceStore, clock: Clock = SystemClock(), restrictions: RestrictionController = UnavailableRestrictionController(), analytics: AnalyticsSink = NoopAnalytics(), haptics: Haptics? = nil, voice: VoiceGuide? = nil, notifications: NotificationService? = nil, storeService: StoreService? = nil, wellnessProviders: [WellnessProvider] = [], calendar: Calendar = .current) {
+        self.wellnessProviders = wellnessProviders
         self.state = state
         self.library = library
         self.persistence = persistence
@@ -82,7 +86,7 @@ public final class AppModel {
         }
         let consentBox = ConsentBox()
         let analytics = ConsentingAnalytics(sink: ConsoleAnalytics(), consent: { consentBox.value })
-        let model = AppModel(state: state, library: library, persistence: persistence, restrictions: RestrictionControllerFactory.make(), analytics: analytics, notifications: NotificationService(), storeService: StoreService())
+        let model = AppModel(state: state, library: library, persistence: persistence, restrictions: RestrictionControllerFactory.make(), analytics: analytics, notifications: NotificationService(), storeService: StoreService(), wellnessProviders: WellnessProviderFactory.make())
         consentBox.value = state.preferences.analyticsConsent
         model.consentBox = consentBox
         model.lastError = loadError
@@ -101,6 +105,7 @@ public final class AppModel {
         storeService?.start()
         await reconcile()
         if !state.restrictionSchedules.isEmpty { _ = await restrictions.syncSchedules(state.restrictionSchedules) }
+        await syncWellness()
     }
 
     /// Called on launch and whenever the app returns to the foreground.
@@ -261,6 +266,109 @@ public final class AppModel {
         return state.offlineSessions.first { $0.id == active.id }
     }
 
+    // MARK: Wearables and wellness (§20, §22)
+
+    func wellnessProvider(_ kind: WearableProviderKind) -> WellnessProvider? {
+        wellnessProviders.first { $0.kind == kind && $0.isAvailable }
+    }
+
+    /// Whether this device and build can connect the provider right now.
+    public func canConnect(_ kind: WearableProviderKind) -> Bool {
+        kind.integration == .available && wellnessProvider(kind) != nil
+    }
+
+    public var wellnessHint: WellnessHint {
+        WellnessEngine.hint(state.wellness, now: now, calendar: calendar)
+    }
+
+    public var todaysEnergy: DeclaredEnergy? {
+        WellnessEngine.todaysCheckIn(state.wellness.checkIns, now: now, calendar: calendar)?.energy
+    }
+
+    /// The person's own word about today. Tapping the same value again clears it.
+    public func checkInEnergy(_ energy: DeclaredEnergy?) {
+        mutate { s in
+            s.wellness.checkIns.removeAll { calendar.isDate($0.at, inSameDayAs: now) }
+            if let energy { s.wellness.checkIns.append(EnergyCheckIn(energy: energy, at: now)) }
+            s.wellness.checkIns = s.wellness.checkIns.filter { now.timeIntervalSince($0.at) < Double(WellnessEngine.retentionDays) * 86_400 }
+            return []
+        }
+        haptics.play(.tap)
+    }
+
+    @discardableResult
+    public func connectWearable(_ kind: WearableProviderKind) async -> Bool {
+        guard canConnect(kind), let provider = wellnessProvider(kind) else { return false }
+        guard await provider.requestAccess() else {
+            lastError = L("devices.error.request")
+            return false
+        }
+        mutate { s in
+            s.wellness.connections.removeAll { $0.provider == kind }
+            s.wellness.connections.append(WearableConnection(provider: kind, connectedAt: now))
+            return []
+        }
+        analytics.track(.wearableConnected(kind))
+        await syncWellness(force: true)
+        return true
+    }
+
+    /// Stops reading and deletes what EXUVIA stored from the provider. System
+    /// permissions (Health app) stay with the person; the UI says where to revoke them.
+    public func disconnectWearable(_ kind: WearableProviderKind) {
+        mutate { s in
+            s.wellness.connections.removeAll { $0.provider == kind }
+            s.wellness.metrics.removeAll { $0.provider == kind }
+            return []
+        }
+    }
+
+    public func setWritesWorkouts(_ kind: WearableProviderKind, _ on: Bool) {
+        mutate { s in
+            if let i = s.wellness.connections.firstIndex(where: { $0.provider == kind }) { s.wellness.connections[i].writesWorkouts = on }
+            return []
+        }
+    }
+
+    /// Reads the last two weeks from every connected provider (at most every 15 min unless forced).
+    public func syncWellness(force: Bool = false) async {
+        let due = state.wellness.connections.filter { c in
+            c.status == .connected && (force || c.lastSyncAt.map { now.timeIntervalSince($0) > 15 * 60 } ?? true)
+        }
+        guard !due.isEmpty, !isSyncingWellness else { return }
+        isSyncingWellness = true
+        defer { isSyncingWellness = false }
+        let since = now.addingTimeInterval(-Double(WellnessEngine.baselineDays + 1) * 86_400)
+        for connection in due {
+            guard let provider = wellnessProvider(connection.provider) else { continue }
+            let fetchedAt = now
+            do {
+                let incoming = try await provider.fetch(since: since, now: fetchedAt)
+                mutate { s in
+                    s.wellness.metrics = WellnessEngine.merge(s.wellness.metrics, with: incoming, now: fetchedAt)
+                    if let i = s.wellness.connections.firstIndex(where: { $0.provider == connection.provider }) {
+                        s.wellness.connections[i].lastSyncAt = fetchedAt
+                        s.wellness.connections[i].lastError = nil
+                    }
+                    return []
+                }
+            } catch {
+                mutate { s in
+                    if let i = s.wellness.connections.firstIndex(where: { $0.provider == connection.provider }) {
+                        s.wellness.connections[i].lastError = L("devices.error.sync")
+                    }
+                    return []
+                }
+            }
+        }
+    }
+
+    public func latestMetric(_ kind: HealthMetricKind) -> HealthMetric? {
+        kind == .sleepDuration
+            ? WellnessEngine.lastNightSleep(state.wellness.metrics, now: now)
+            : state.wellness.metrics.filter { $0.kind == kind && $0.end <= now }.max { $0.end < $1.end }
+    }
+
     // MARK: Automatic immersive mode (§13)
 
     public enum ImmersiveAvailability: Equatable {
@@ -394,6 +502,12 @@ public final class AppModel {
             s.inProgressGuidedSession = nil
             return ProgressLedger.recordActivity(record, in: &s, library: library, now: now, calendar: calendar)
         }
+        // Apple Health workout, once per session, only if the person allowed it.
+        if let connection = state.wellness.connection(.appleHealth), connection.writesWorkouts,
+           let provider = wellnessProvider(.appleHealth), record.status != .cancelled {
+            let title = library.activity(record.activityId)?.title.text ?? ""
+            Task { _ = await provider.record(record, title: title) }
+        }
         return state.activitySessions.first { $0.id == record.id }
     }
 
@@ -415,7 +529,7 @@ public final class AppModel {
 
     public func recommendations(availableMinutes: Int, limit: Int = 5) -> [Recommendation] {
         let programIds = currentProgramDay?.day.activityIds ?? []
-        let context = RecommendationContext(availableMinutes: availableMinutes, preferences: state.preferences, recentSessions: state.activitySessions, now: now, programActivityIds: programIds, isPlus: isPlus, calendar: calendar)
+        let context = RecommendationContext(availableMinutes: availableMinutes, preferences: state.preferences, recentSessions: state.activitySessions, now: now, programActivityIds: programIds, isPlus: isPlus, calendar: calendar, wellness: wellnessHint)
         return RecommendationEngine.recommend(from: library, context: context, limit: limit)
     }
 

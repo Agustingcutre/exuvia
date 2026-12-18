@@ -400,6 +400,21 @@ struct PermissionsStage: View {
                 point("eye.slash", L("onboarding.permissions.point2"))
                 point("hand.raised", L("onboarding.permissions.point3"))
                 PermissionStatusView(state: permission)
+                if model.canConnect(.appleHealth) {
+                    // CONNECT YOUR DEVICES (§10): optional, skippable, never required.
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Eyebrow(L("onboarding.devices.eyebrow"))
+                        if model.state.wellness.connection(.appleHealth) != nil {
+                            Label(L("onboarding.devices.connected"), systemImage: "checkmark").textStyle(.callout).foregroundStyle(Palette.accent)
+                        } else {
+                            Text(L("onboarding.devices.explain")).textStyle(.callout).foregroundStyle(Palette.inkSecondary).fixedSize(horizontal: false, vertical: true)
+                            Button(L("devices.connect", WearableProviderKind.appleHealth.title)) {
+                                Task { await model.connectWearable(.appleHealth) }
+                            }
+                            .buttonStyle(ExButtonStyle(.secondary, fullWidth: false))
+                        }
+                    }
+                }
             }
             .padding(.top, Space.m)
         } footer: {

@@ -612,7 +612,6 @@
 "schedule.status.needsSetup" = "Saved, not active: allow Screen Time and choose apps";
 "schedule.editor.title" = "Schedule";
 "schedule.editor.name" = "Name (optional)";
-"schedule.editor.mode" = "Mode";
 "schedule.editor.days" = "Days";
 "schedule.editor.start" = "Starts";
 "schedule.editor.end" = "Ends";
@@ -629,3 +628,37 @@
 "schedule.editor.resume" = "Resume schedule";
 "schedule.editor.earlier" = "%@ earlier";
 "schedule.editor.later" = "%@ later";
+
+/* Wellness and devices */
+"today.energy.question" = "How are you today?";
+"energy.low" = "Low on energy";
+"energy.okay" = "Okay";
+"energy.high" = "Full of energy";
+"today.sleep.measured" = "Last night %@ asleep · %@ · read at %@";
+"reason.gentlerToday" = "Gentler today, as you said";
+"provider.appleHealth" = "Apple Health";
+"provider.whoop" = "WHOOP";
+"provider.garmin" = "Garmin";
+"provider.oura" = "Oura";
+"provider.fitbit" = "Fitbit";
+"provider.polar" = "Polar";
+"provider.samsungHealth" = "Samsung Health";
+"provider.xiaomi" = "Xiaomi";
+"devices.title" = "Devices";
+"devices.footer" = "EXUVIA works fully without any device. %@: planned, not available yet.";
+"devices.connect" = "Connect %@";
+"devices.appleHealth.explain" = "Sleep, resting heart rate, HRV, steps and workouts help suggest gentler days. Data stays on this iPhone. Apple Watch and apps that share with Health are included.";
+"devices.appleHealth.revoke" = "To stop sharing completely, turn EXUVIA off in the Health app › Sharing.";
+"devices.writeWorkouts" = "Save activities as workouts";
+"devices.syncNow" = "Read again now";
+"devices.disconnect" = "Disconnect and delete data read";
+"devices.status.connected" = "Connected";
+"devices.status.synced" = "Connected · read at %@";
+"devices.status.noData" = "Connected · no data shared yet (read at %@)";
+"devices.status.unavailable" = "Not available on this device";
+"devices.status.needsBackend" = "Coming: needs EXUVIA’s secure server. Not connectable yet.";
+"devices.error.request" = "Apple Health could not show its permission screen.";
+"devices.error.sync" = "Could not read the latest data.";
+"onboarding.devices.eyebrow" = "Devices · optional";
+"onboarding.devices.explain" = "Connect Apple Health so sleep and recovery can shape suggestions. You can skip this.";
+"onboarding.devices.connected" = "Apple Health connected";

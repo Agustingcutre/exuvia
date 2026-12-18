@@ -78,7 +78,7 @@ public struct RootView: View {
             withAnimation(Motion.fade) { showsSplash = false }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await model.reconcile() } }
+            if phase == .active { Task { await model.reconcile(); await model.syncWellness() } }
         }
         .animation(Motion.gentle, value: model.state.onboarding.isComplete)
     }

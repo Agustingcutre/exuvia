@@ -33,7 +33,9 @@ FAMILIES = {
     "stage.{}": "seed awakening growth metamorphosis bloom",
     "stage.{}.meaning": "seed awakening growth metamorphosis bloom",
     "bucket.{}": "training mobility yoga mind outdoor life offline",
-    "reason.{}": "programDay recovery matchesGoal fitsYourTime goodForThisMoment somethingNew favorite",
+    "reason.{}": "programDay recovery matchesGoal fitsYourTime goodForThisMoment somethingNew favorite gentlerToday",
+    "provider.{}": "appleHealth whoop garmin oura fitbit polar samsungHealth xiaomi",
+    "energy.{}": "low okay high",
 }
 
 LINE = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;\s*$')

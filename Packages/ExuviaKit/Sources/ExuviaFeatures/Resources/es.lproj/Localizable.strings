@@ -612,7 +612,6 @@
 "schedule.status.needsSetup" = "Guardado, sin activar: permite Tiempo de uso y elige apps";
 "schedule.editor.title" = "Horario";
 "schedule.editor.name" = "Nombre (opcional)";
-"schedule.editor.mode" = "Modo";
 "schedule.editor.days" = "Días";
 "schedule.editor.start" = "Empieza";
 "schedule.editor.end" = "Termina";
@@ -629,3 +628,37 @@
 "schedule.editor.resume" = "Reanudar horario";
 "schedule.editor.earlier" = "%@ antes";
 "schedule.editor.later" = "%@ después";
+
+/* Wellness and devices */
+"today.energy.question" = "¿Cómo estás hoy?";
+"energy.low" = "Con poca energía";
+"energy.okay" = "Bien";
+"energy.high" = "Con energía";
+"today.sleep.measured" = "Anoche %@ dormido · %@ · leído a las %@";
+"reason.gentlerToday" = "Más suave hoy, como dijiste";
+"provider.appleHealth" = "Salud de Apple";
+"provider.whoop" = "WHOOP";
+"provider.garmin" = "Garmin";
+"provider.oura" = "Oura";
+"provider.fitbit" = "Fitbit";
+"provider.polar" = "Polar";
+"provider.samsungHealth" = "Samsung Health";
+"provider.xiaomi" = "Xiaomi";
+"devices.title" = "Dispositivos";
+"devices.footer" = "EXUVIA funciona completa sin ningún dispositivo. %@: planificados, aún no disponibles.";
+"devices.connect" = "Conectar %@";
+"devices.appleHealth.explain" = "El sueño, la frecuencia cardíaca en reposo, la VFC, los pasos y los entrenamientos ayudan a proponer días más suaves. Los datos se quedan en este iPhone. Incluye Apple Watch y las apps que comparten con Salud.";
+"devices.appleHealth.revoke" = "Para dejar de compartir del todo, desactiva EXUVIA en la app Salud › Compartir.";
+"devices.writeWorkouts" = "Guardar actividades como entrenamientos";
+"devices.syncNow" = "Volver a leer ahora";
+"devices.disconnect" = "Desconectar y borrar los datos leídos";
+"devices.status.connected" = "Conectado";
+"devices.status.synced" = "Conectado · leído a las %@";
+"devices.status.noData" = "Conectado · aún sin datos compartidos (leído a las %@)";
+"devices.status.unavailable" = "No disponible en este dispositivo";
+"devices.status.needsBackend" = "Próximamente: necesita el servidor seguro de EXUVIA. Aún no se puede conectar.";
+"devices.error.request" = "Salud no pudo mostrar su pantalla de permisos.";
+"devices.error.sync" = "No se pudieron leer los datos más recientes.";
+"onboarding.devices.eyebrow" = "Dispositivos · opcional";
+"onboarding.devices.explain" = "Conecta Salud de Apple para que el sueño y la recuperación orienten las sugerencias. Puedes omitirlo.";
+"onboarding.devices.connected" = "Salud de Apple conectada";

@@ -112,6 +112,13 @@ enum DemoData {
                 _ = ProgressLedger.logRitual(reading.id, minutes: 20, on: DayKey(at(daysAgo: d, 22), calendar: calendar), in: &s, library: library, now: at(daysAgo: d, 22), calendar: calendar)
             }
         }
+        // Fixture: Apple Health connected with a usual week of sleep (snapshots only).
+        s.wellness.connections = [WearableConnection(provider: .appleHealth, connectedAt: now.addingTimeInterval(-8 * 86400), lastSyncAt: now.addingTimeInterval(-38 * 60))]
+        s.wellness.metrics = (0...7).map { d -> HealthMetric in
+            let end = calendar.date(byAdding: .day, value: -d, to: calendar.date(bySettingHour: 7, minute: 10, second: 0, of: now)!)!
+            let hours = d == 0 ? 6.75 : 7.4
+            return HealthMetric(kind: .sleepDuration, value: hours * 3600, start: end.addingTimeInterval(-hours * 3600), end: end, provider: .appleHealth, sourceName: "Apple Watch", fetchedAt: now.addingTimeInterval(-38 * 60))
+        }
         let es = L10n.language == "es"
         s.restrictionSchedules = [
             RestrictionSchedule(name: es ? "Noche sin pantalla" : "Screen-free nights", mode: .sleep, weekdays: Set(1...7), start: ClockTime(hour: 22, minute: 30), end: ClockTime(hour: 7, minute: 0), createdAt: now.addingTimeInterval(-9 * 86400)),

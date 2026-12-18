@@ -70,6 +70,8 @@ struct ProfileView: View {
                 Text(L("profile.autoOffline.footer") + " " + L("profile.screenTime.footer"))
             }
 
+            DevicesSection()
+
             Section(L("profile.guidance")) {
                 Toggle(L("profile.voice"), isOn: Binding(get: { model.state.preferences.voiceGuidance }, set: { v in model.updatePreferences { $0.voiceGuidance = v } }))
                 Toggle(L("profile.haptics"), isOn: Binding(get: { model.state.preferences.haptics }, set: { v in model.updatePreferences { $0.haptics = v } }))

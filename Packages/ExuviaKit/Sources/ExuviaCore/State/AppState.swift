@@ -18,6 +18,8 @@ public struct AppState: Codable, Equatable, Sendable {
     public var offlineSessions: [OfflineSession]
     /// Recurring restriction windows (OFFLINE schedules). Added in schema 2.
     public var restrictionSchedules: [RestrictionSchedule]
+    /// Wearable connections, authorized health metrics and energy check-ins. Schema 2.
+    public var wellness: WellnessState
     public var activitySessions: [ActivitySession]
     /// A guided session in progress, persisted for recovery after termination.
     public var inProgressGuidedSession: GuidedSessionState?
@@ -41,6 +43,7 @@ public struct AppState: Codable, Equatable, Sendable {
         screenTimePermission = .notDetermined
         offlineSessions = []
         restrictionSchedules = []
+        wellness = WellnessState()
         activitySessions = []
         inProgressGuidedSession = nil
         intervals = []

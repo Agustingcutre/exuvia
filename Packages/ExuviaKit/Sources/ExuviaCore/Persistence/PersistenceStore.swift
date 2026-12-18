@@ -65,12 +65,13 @@ public enum StateMigrations {
         return data
     }
 
-    /// Schema 2: recurring schedules, OFFLINE session origin and automatic
-    /// immersive mode. Every pre-existing session was started by the user.
+    /// Schema 2: recurring schedules, OFFLINE session origin, automatic
+    /// immersive mode and wellness (wearables, energy check-ins). Every pre-existing session was started by the user.
     static func migrate1to2(_ data: Data) throws -> Data {
         guard var root = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { return data }
         root["schemaVersion"] = 2
         if root["restrictionSchedules"] == nil { root["restrictionSchedules"] = [Any]() }
+        if root["wellness"] == nil { root["wellness"] = ["connections": [Any](), "metrics": [Any](), "checkIns": [Any]()] }
         if var prefs = root["preferences"] as? [String: Any] {
             if prefs["automaticOfflineDuringActivities"] == nil { prefs["automaticOfflineDuringActivities"] = true }
             root["preferences"] = prefs

@@ -60,6 +60,9 @@ targets:
         UIUserInterfaceStyle: Automatic
         # Spoken guidance keeps working when the screen locks during a session.
         UIBackgroundModes: [audio]
+        # Apple Health (optional). Localized in App/Resources/*.lproj/InfoPlist.strings.
+        NSHealthShareUsageDescription: EXUVIA reads sleep, resting heart rate, HRV, steps and workouts you choose to share, to suggest gentler days. Data stays on your iPhone.
+        NSHealthUpdateUsageDescription: EXUVIA can save the activities you finish as workouts in Health.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.exuvia.ios

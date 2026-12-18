@@ -1,0 +1,3 @@
+/* Apple Health permission prompts */
+"NSHealthShareUsageDescription" = "EXUVIA reads sleep, resting heart rate, HRV, steps and workouts you choose to share, to suggest gentler days. Data stays on your iPhone.";
+"NSHealthUpdateUsageDescription" = "EXUVIA can save the activities you finish as workouts in Health.";
