@@ -96,6 +96,14 @@ enum Format {
         return f.string(from: date)
     }
 
+    /// "Tue 22:30"
+    static func weekdayAndTime(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.locale = L10n.locale
+        f.setLocalizedDateFormatFromTemplate("EEEjmm")
+        return f.string(from: date)
+    }
+
     static func time(_ date: Date) -> String {
         let f = DateFormatter()
         f.locale = L10n.locale

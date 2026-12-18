@@ -100,6 +100,7 @@ public final class AppModel {
     public func onLaunch() async {
         storeService?.start()
         await reconcile()
+        if !state.restrictionSchedules.isEmpty { _ = await restrictions.syncSchedules(state.restrictionSchedules) }
     }
 
     /// Called on launch and whenever the app returns to the foreground.
@@ -112,7 +113,7 @@ public final class AppModel {
         if let active = state.activeOfflineSession {
             switch OfflineEngine.reconcile(active, now: now, authorization: authorization) {
             case .finished(let finished):
-                await restrictions.removeRestrictions(sessionId: finished.id)
+                await restrictions.removeRestrictions(.session(finished.id))
                 mutate { ProgressLedger.recordOfflineEnd(finished, in: &$0, library: library, now: now, calendar: calendar) }
             case .stillRunning(let running):
                 mutate { ProgressLedger.updateOffline(running, in: &$0); return [] }
@@ -131,6 +132,19 @@ public final class AppModel {
                 mutate { $0.inProgressGuidedSession = reconciled; return [] }
             }
         }
+        // An automatic OFFLINE session lives only as long as its activity (§13.10).
+        if let active = state.activeOfflineSession, active.origin == .activity,
+           active.linkedActivitySessionId != state.inProgressGuidedSession?.sessionId,
+           now.timeIntervalSince(active.startedAt) > 10 {
+            await endOffline()
+        }
+        // Recovery: no shield may outlive its reason (abandoned sessions,
+        // crashes, restarts, deleted schedules, revoked permission).
+        await restrictions.reconcile(expected: expectedRestrictions)
+    }
+
+    var expectedRestrictions: [RestrictionReason: Date] {
+        RestrictionEngine.expected(sessions: state.offlineSessions, schedules: state.restrictionSchedules, authorization: restrictions.currentAuthorization(), now: now, calendar: calendar)
     }
 
     // MARK: Mutation plumbing
@@ -211,13 +225,17 @@ public final class AppModel {
 
     @discardableResult
     public func startOffline(mode: OfflineModeKind, intention: String, minutes: Int) async -> OfflineSession? {
+        await startOffline(mode: mode, intention: intention, seconds: minutes * 60, origin: .manual, linkedActivity: nil)
+    }
+
+    private func startOffline(mode: OfflineModeKind, intention: String, seconds: Int, origin: OfflineSessionOrigin, linkedActivity: UUID?) async -> OfflineSession? {
         guard state.activeOfflineSession == nil else { return state.activeOfflineSession }
         let id = UUID()
         let start = now
-        let end = start.addingTimeInterval(Double(minutes * 60))
-        let restriction = await restrictions.applyRestrictions(sessionId: id, until: end)
+        let end = start.addingTimeInterval(Double(seconds))
+        let restriction = await restrictions.applyRestrictions(.session(id), until: end)
         do {
-            let session = try OfflineEngine.start(mode: mode, intention: intention, plannedSeconds: minutes * 60, restriction: restriction, at: start, id: id)
+            let session = try OfflineEngine.start(mode: mode, intention: intention, plannedSeconds: seconds, restriction: restriction, at: start, id: id, origin: origin, linkedActivitySessionId: linkedActivity)
             mutate { ProgressLedger.startOffline(session, in: &$0) }
             haptics.play(.success)
             if state.preferences.notifications.sessionEndAlerts {
@@ -225,7 +243,7 @@ public final class AppModel {
             }
             return session
         } catch {
-            await restrictions.removeRestrictions(sessionId: id)
+            await restrictions.removeRestrictions(.session(id))
             lastError = L("offline.error.duration")
             return nil
         }
@@ -236,11 +254,116 @@ public final class AppModel {
     public func endOffline() async -> OfflineSession? {
         guard let active = state.activeOfflineSession else { return nil }
         let finished = OfflineEngine.finish(active, at: now)
-        await restrictions.removeRestrictions(sessionId: active.id)
+        await restrictions.removeRestrictions(.session(active.id))
         notifications?.cancelOffline(sessionId: active.id)
         mutate { ProgressLedger.recordOfflineEnd(finished, in: &$0, library: library, now: now, calendar: calendar) }
         haptics.play(.soft)
         return state.offlineSessions.first { $0.id == active.id }
+    }
+
+    // MARK: Automatic immersive mode (§13)
+
+    public enum ImmersiveAvailability: Equatable {
+        /// Activities pause the chosen apps by themselves.
+        case automatic
+        /// The user turned automatic mode off in settings.
+        case off
+        /// Screen Time is not authorized (or not available on this device).
+        case needsAuthorization
+        /// Authorized, but no app or category is selected yet.
+        case needsSelection
+    }
+
+    public var immersiveAvailability: ImmersiveAvailability {
+        guard state.preferences.automaticOfflineDuringActivities else { return .off }
+        guard restrictions.currentAuthorization() == .approved else { return .needsAuthorization }
+        guard restrictions.hasSelection else { return .needsSelection }
+        return .automatic
+    }
+
+    /// Called when a guided activity begins. Links to an OFFLINE session already
+    /// running (which keeps running afterwards) or, in automatic mode, starts
+    /// one owned by the activity. Returns the linked session id, if any.
+    public func beginImmersion(activity: GuidedActivity, guidedSessionId: UUID, plannedSeconds: Int) async -> UUID? {
+        if let active = state.activeOfflineSession { return active.id }
+        guard immersiveAvailability == .automatic else { return nil }
+        let seconds = ImmersiveOfflinePolicy.plannedSeconds(forActivitySeconds: plannedSeconds)
+        return await startOffline(mode: activity.suggestedOfflineMode, intention: activity.title.text, seconds: seconds, origin: .activity, linkedActivity: guidedSessionId)?.id
+    }
+
+    /// Called when a guided activity ends in any way. Ends only the OFFLINE
+    /// session the activity started; a manual session or a schedule stays (§13.10–11).
+    public func endImmersion(guidedSessionId: UUID) async {
+        guard let active = state.activeOfflineSession, active.origin == .activity,
+              active.linkedActivitySessionId == guidedSessionId else { return }
+        await endOffline()
+    }
+
+    /// Keeps an automatic session covering a paused or slow activity.
+    public func extendImmersionIfNeeded(guidedSessionId: UUID, activityRemainingSeconds: Int) async {
+        guard let active = state.activeOfflineSession, active.linkedActivitySessionId == guidedSessionId,
+              let seconds = ImmersiveOfflinePolicy.extendedPlannedSeconds(session: active, activityRemainingSeconds: activityRemainingSeconds, now: now) else { return }
+        let extended = OfflineEngine.extend(active, toPlannedSeconds: seconds, at: now)
+        guard extended.plannedSeconds != active.plannedSeconds else { return }
+        if extended.restriction == .enforced {
+            _ = await restrictions.applyRestrictions(.session(extended.id), until: extended.plannedEnd)
+        }
+        mutate { ProgressLedger.updateOffline(extended, in: &$0); return [] }
+    }
+
+    // MARK: Recurring schedules (§12)
+
+    public enum ScheduleStatus: Equatable {
+        case activeUntil(Date)
+        case next(Date)
+        case paused
+        case needsSetup
+    }
+
+    public func scheduleStatus(_ schedule: RestrictionSchedule) -> ScheduleStatus {
+        guard schedule.isEnabled else { return .paused }
+        guard restrictions.currentAuthorization() == .approved, restrictions.hasSelection else { return .needsSetup }
+        if let w = RestrictionScheduleEngine.activeWindow(of: schedule, at: now, calendar: calendar) { return .activeUntil(w.end) }
+        if let w = RestrictionScheduleEngine.nextWindow(of: schedule, after: now, calendar: calendar) { return .next(w.start) }
+        return .paused
+    }
+
+    /// Validates, stores and registers a schedule. Returns false (with `lastError`) when invalid.
+    @discardableResult
+    public func saveSchedule(_ schedule: RestrictionSchedule) async -> Bool {
+        do {
+            try RestrictionScheduleEngine.validate(schedule, among: state.restrictionSchedules)
+        } catch RestrictionScheduleError.noWeekdays {
+            lastError = L("schedule.error.days"); return false
+        } catch RestrictionScheduleError.tooShort {
+            lastError = L("schedule.error.short"); return false
+        } catch {
+            lastError = L("schedule.error.tooMany"); return false
+        }
+        mutate { s in
+            if let i = s.restrictionSchedules.firstIndex(where: { $0.id == schedule.id }) { s.restrictionSchedules[i] = schedule } else { s.restrictionSchedules.append(schedule) }
+            return []
+        }
+        await syncSchedules()
+        return true
+    }
+
+    public func setScheduleEnabled(_ id: UUID, _ enabled: Bool) async {
+        guard var schedule = state.restrictionSchedules.first(where: { $0.id == id }) else { return }
+        schedule.isEnabled = enabled
+        await saveSchedule(schedule)
+    }
+
+    public func deleteSchedule(_ id: UUID) async {
+        mutate { $0.restrictionSchedules.removeAll { $0.id == id }; return [] }
+        await restrictions.removeRestrictions(.schedule(id))
+        await syncSchedules()
+    }
+
+    /// Registers schedules with the system and applies any window already open.
+    public func syncSchedules() async {
+        _ = await restrictions.syncSchedules(state.restrictionSchedules)
+        await restrictions.reconcile(expected: expectedRestrictions)
     }
 
     public func addOfflineReflection(_ text: String, mood: Int?, sessionId: UUID) {

@@ -14,5 +14,6 @@ step "Strings";   python3 scripts/check_strings.py
 step "Tests";     scripts/swiftpm.sh test
 step "Build";     scripts/swiftpm.sh build
 step "Catalyst";  scripts/swiftpm.sh catalyst
+step "Extensions"; scripts/typecheck_extensions.sh
 step "Snapshots"; Packages/ExuviaKit/.build/debug/ExuviaSnapshots "$ROOT/Packages/ExuviaKit/snapshots-tmp" --quick
 printf '\nAll checks passed.\n'

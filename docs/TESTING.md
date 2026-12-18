@@ -41,6 +41,8 @@ cd Packages/ExuviaKit && xcodebuild test -scheme ExuviaKit-Package -destination 
 2. Permiso de Screen Time: conceder, denegar, revocar en Ajustes y volver (la UI debe pasar a voluntario).
 3. OFFLINE de 15 min con 2 apps seleccionadas: escudo visible al abrirlas, terminar antes, terminar a tiempo, **cerrar la app a la fuerza y esperar al fin** (la extensión debe quitar el escudo), reiniciar el teléfono a mitad.
 4. OFFLINE de 5 min (por debajo del mínimo de DeviceActivity): fin por la app/notificación.
+4b. Modo inmersivo (§13, casos 1–3): empezar yoga sin sesión OFFLINE → las apps elegidas muestran el escudo; pausar 20 min → sigue el escudo; terminar → desaparece. Con un horario activo a la vez, al terminar la actividad el escudo del horario **sigue**. Repetir cerrando la app a la fuerza a mitad de la actividad: el escudo debe irse como tarde al fin previsto (plan + 15 min).
+4c. Horarios: crear uno que empiece en 2 min y dure 15; cerrar la app; comprobar que el escudo aparece y desaparece solo. Uno nocturno (22:30–07:00) y uno solo entre semana. Revocar el permiso de Tiempo de uso con un horario activo: la app debe decir “sin activar” y no quedar escudos.
 5. Reproductor: bloqueo de pantalla durante la voz, llamada entrante, auriculares, modo silencio, hápticos, recuperar tras matar la app.
 6. Compra en sandbox (mensual y anual con prueba), restaurar, expiración acelerada; revisar que nada de OFFLINE queda tras el paywall.
 7. Exportar y borrar datos. Notificaciones con y sin permiso.

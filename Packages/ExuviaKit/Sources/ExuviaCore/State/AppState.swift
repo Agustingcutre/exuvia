@@ -5,7 +5,7 @@ import Foundation
 /// so related views (Today, Time Bank, Rituals, Programs, Evolution) update
 /// together without duplicate records.
 public struct AppState: Codable, Equatable, Sendable {
-    public static let currentSchemaVersion = 1
+    public static let currentSchemaVersion = 2
 
     public var schemaVersion: Int
     public var profile: UserProfile?
@@ -16,6 +16,8 @@ public struct AppState: Codable, Equatable, Sendable {
     public var screenTimePermission: ScreenTimePermissionState
 
     public var offlineSessions: [OfflineSession]
+    /// Recurring restriction windows (OFFLINE schedules). Added in schema 2.
+    public var restrictionSchedules: [RestrictionSchedule]
     public var activitySessions: [ActivitySession]
     /// A guided session in progress, persisted for recovery after termination.
     public var inProgressGuidedSession: GuidedSessionState?
@@ -38,6 +40,7 @@ public struct AppState: Codable, Equatable, Sendable {
         screenTimeCheckIns = []
         screenTimePermission = .notDetermined
         offlineSessions = []
+        restrictionSchedules = []
         activitySessions = []
         inProgressGuidedSession = nil
         intervals = []

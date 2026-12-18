@@ -1,7 +1,7 @@
 # Limitaciones conocidas
 
 ## Del entorno de desarrollo
-1. **Sin Xcode ni simulador, y sin poder instalarlos** (poco espacio; la Mac no se va a cambiar). Toda compilación iOS va por GitHub Actions ([CI.md](CI.md)), cuyos flujos aún no se han ejecutado. La app no se ha ejecutado en iOS. El target de app, las extensiones y el asset catalog no se han compilado con el SDK de iOS. La extensión de Shield (`ManagedSettingsUI`) no se ha podido comprobar por tipos.
+1. **Sin Xcode ni simulador, y sin poder instalarlos** (poco espacio; la Mac no se va a cambiar). Toda compilación iOS va por GitHub Actions ([CI.md](CI.md)); las primeras ejecuciones fallaron antes de llegar a iOS por diferencias de Swift 6.1 y están corregidas. La app aún no se ha ejecutado en iOS. Las extensiones se comprueban por tipos contra los frameworks iOS de Catalyst (`scripts/typecheck_extensions.sh`).
 2. **Snapshots ≠ iOS**: renderizados en macOS con `ImageRenderer`; fuentes, safe areas y controles nativos difieren. Perfil y editor de rituales (Form) no auditados visualmente.
 3. Command Line Tools con dos defectos esquivados en `scripts/swiftpm.sh` (no se tocaron archivos del sistema).
 
@@ -18,3 +18,6 @@
 11. Sin TRIBE, widgets, Live Activity, Watch ni HealthKit.
 12. Dynamic Type auditado solo en snapshots de macOS (tamaños de Apple aplicados por tabla); VoiceOver revisado en código pero no recorrido en un iPhone.
 13. Política de privacidad y términos públicos no redactados (enlaces apuntan a URLs a definir).
+14. **Horarios y DeviceActivity**: iOS limita cuántas actividades puede vigilar una app. EXUVIA reserva 19 (un horario diario usa 1; uno por días, 1 por día) y lo avisa al guardar. El límite exacto y el comportamiento de franjas que cruzan la medianoche con días concretos deben verificarse en dispositivo.
+15. **Límites diarios por app** (“30 min de Instagram al día”) no están implementados: requieren `DeviceActivityEvent` con umbral y la extensión de monitor; planificado.
+16. **Sin `ShieldActionExtension`**: el escudo solo permite cerrar la app bloqueada; no abre EXUVIA ni ofrece “5 minutos más”. Es deliberado (§14: no prometer lo que la API no garantiza y no avergonzar).

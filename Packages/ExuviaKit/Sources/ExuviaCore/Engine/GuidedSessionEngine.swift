@@ -117,6 +117,14 @@ public struct GuidedSessionState: Codable, Hashable, Sendable {
         return accumulatedActiveSeconds + inSegment
     }
 
+    /// Planned seconds still ahead: the rest of the current segment plus every later one.
+    public func remainingSeconds(at now: Date) -> Int {
+        guard !phase.isTerminal else { return 0 }
+        let later = plan.segments.dropFirst(segmentIndex + 1).reduce(0) { $0 + $1.seconds }
+        let current = currentSegment.map { max(0, Double($0.seconds) - segmentElapsed(at: now)) } ?? 0
+        return later + Int(current.rounded(.up))
+    }
+
     /// Overall 0...1 progress based on planned durations.
     public func progress(at now: Date) -> Double {
         let total = Double(plan.totalSeconds)

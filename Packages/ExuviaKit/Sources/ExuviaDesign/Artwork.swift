@@ -78,7 +78,8 @@ public struct OfflineModeGlyph: View {
     public var body: some View {
         Group {
             switch mode {
-            case .focus: CategoryGlyph(.mind)
+            case .focus: FocusGlyph().stroke(style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
+            case .mind: CategoryGlyph(.mind)
             case .body: CategoryGlyph(.training)
             case .social: SocialGlyph().stroke(style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
             case .nature: CategoryGlyph(.outdoor)
@@ -89,6 +90,24 @@ public struct OfflineModeGlyph: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
+    }
+}
+
+/// A ring around a single point: one thing at a time.
+struct FocusGlyph: Shape {
+    func path(in rect: CGRect) -> Path {
+        let c = CGPoint(x: rect.midX, y: rect.midY)
+        let r = min(rect.width, rect.height) / 2
+        var p = Path()
+        p.addEllipse(in: CGRect(x: c.x - r * 0.82, y: c.y - r * 0.82, width: r * 1.64, height: r * 1.64))
+        p.addEllipse(in: CGRect(x: c.x - r * 0.14, y: c.y - r * 0.14, width: r * 0.28, height: r * 0.28))
+        for k in 0..<4 {
+            let a = CGFloat(k) * .pi / 2
+            let ca: CGFloat = cos(a), sa: CGFloat = sin(a)
+            p.move(to: CGPoint(x: c.x + ca * r * 0.82, y: c.y + sa * r * 0.82))
+            p.addLine(to: CGPoint(x: c.x + ca * r, y: c.y + sa * r))
+        }
+        return p
     }
 }
 
@@ -236,11 +255,14 @@ public struct BreathingOrb: View {
         // Progress ring as a ring of 120 fine ticks.
         for i in 0..<120 {
             let f = Double(i) / 120
-            let a = f * 2 * .pi - .pi / 2
-            let inner = R * 0.94, outer = R * (i % 10 == 0 ? 1.0 : 0.975)
+            // Explicit CGFloat throughout: Swift 6.1 finds `cos(Double) * CGFloat` ambiguous here.
+            let a = CGFloat(f * 2 * .pi - .pi / 2)
+            let inner: CGFloat = R * 0.94
+            let outer: CGFloat = R * (i % 10 == 0 ? 1.0 : 0.975)
+            let ca: CGFloat = cos(a), sa: CGFloat = sin(a)
             var tick = Path()
-            tick.move(to: CGPoint(x: c.x + cos(a) * inner, y: c.y + sin(a) * inner))
-            tick.addLine(to: CGPoint(x: c.x + cos(a) * outer, y: c.y + sin(a) * outer))
+            tick.move(to: CGPoint(x: c.x + ca * inner, y: c.y + sa * inner))
+            tick.addLine(to: CGPoint(x: c.x + ca * outer, y: c.y + sa * outer))
             context.stroke(tick, with: .color(f <= progress ? tint : ink.opacity(0.16)), lineWidth: i % 10 == 0 ? 1.6 : 1)
         }
         for layer in 0..<6 {

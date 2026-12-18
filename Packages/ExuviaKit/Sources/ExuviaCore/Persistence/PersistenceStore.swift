@@ -53,17 +53,36 @@ public enum StateCoding {
 /// Versioned migrations. Each step transforms raw JSON from version N to N+1.
 public enum StateMigrations {
     public static func migrate(_ data: Data, from version: Int) throws -> Data {
-        let data = data
+        var data = data
         var current = version
         while current < AppState.currentSchemaVersion {
             switch current {
-            // case 1: data = try migrate1to2(data)
+            case 1: data = try migrate1to2(data)
             default: break
             }
             current += 1
         }
-        _ = data
         return data
+    }
+
+    /// Schema 2: recurring schedules, OFFLINE session origin and automatic
+    /// immersive mode. Every pre-existing session was started by the user.
+    static func migrate1to2(_ data: Data) throws -> Data {
+        guard var root = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { return data }
+        root["schemaVersion"] = 2
+        if root["restrictionSchedules"] == nil { root["restrictionSchedules"] = [Any]() }
+        if var prefs = root["preferences"] as? [String: Any] {
+            if prefs["automaticOfflineDuringActivities"] == nil { prefs["automaticOfflineDuringActivities"] = true }
+            root["preferences"] = prefs
+        }
+        if let sessions = root["offlineSessions"] as? [[String: Any]] {
+            root["offlineSessions"] = sessions.map { s -> [String: Any] in
+                var s = s
+                if s["origin"] == nil { s["origin"] = "manual" }
+                return s
+            }
+        }
+        return try JSONSerialization.data(withJSONObject: root, options: [.sortedKeys])
     }
 }
 

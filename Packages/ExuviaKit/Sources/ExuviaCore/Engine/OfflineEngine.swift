@@ -3,23 +3,28 @@ import Foundation
 /// Abstraction over the system's restriction capabilities.
 ///
 /// The iOS implementation uses FamilyControls (individual authorization),
-/// ManagedSettings (shields) and DeviceActivity (a schedule whose end lets the
-/// monitor extension remove shields even if the app is not running).
-/// Implementations must never pretend to block when they cannot.
+/// ManagedSettings (one named store per `RestrictionReason`, so the system shows
+/// the union and ending one reason never lifts another) and DeviceActivity
+/// (schedules whose end lets the monitor extension clear a store even if the
+/// app is not running). Implementations must never pretend to block when they cannot.
 public protocol RestrictionController: AnyObject, Sendable {
     func currentAuthorization() -> ScreenTimePermissionState
     func requestAuthorization() async -> ScreenTimePermissionState
     /// True when the user selected at least one app, category or web domain.
     var hasSelection: Bool { get }
-    /// Applies shields until `end`. Returns what was actually achieved.
-    func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState
-    func removeRestrictions(sessionId: UUID?) async
-    /// Removes shields and forgets the user's app selection (used by "Delete all data").
+    /// Shields the selection for `reason` until `end`. Returns what was actually achieved.
+    func applyRestrictions(_ reason: RestrictionReason, until end: Date) async -> RestrictionState
+    /// Clears only the store owned by `reason`.
+    func removeRestrictions(_ reason: RestrictionReason) async
+    /// Registers the enabled schedules with the system (repeating DeviceActivity
+    /// monitors) and drops monitors of schedules that no longer exist.
+    func syncSchedules(_ schedules: [RestrictionSchedule]) async -> RestrictionState
+    /// Recovery: clears every store this app ever wrote that is not in `expected`,
+    /// and applies the stores in `expected` (for example a schedule whose window
+    /// is already open). Called on launch and when returning to the foreground.
+    func reconcile(expected: [RestrictionReason: Date]) async
+    /// Removes every shield, monitor and the user's app selection ("Delete all data").
     func resetAll() async
-}
-
-public extension RestrictionController {
-    func resetAll() async { await removeRestrictions(sessionId: nil) }
 }
 
 /// Used on platforms or builds without the Family Controls entitlement.
@@ -29,8 +34,11 @@ public final class UnavailableRestrictionController: RestrictionController, @unc
     public func currentAuthorization() -> ScreenTimePermissionState { .unavailable }
     public func requestAuthorization() async -> ScreenTimePermissionState { .unavailable }
     public var hasSelection: Bool { false }
-    public func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState { .voluntary }
-    public func removeRestrictions(sessionId: UUID?) async {}
+    public func applyRestrictions(_ reason: RestrictionReason, until end: Date) async -> RestrictionState { .voluntary }
+    public func removeRestrictions(_ reason: RestrictionReason) async {}
+    public func syncSchedules(_ schedules: [RestrictionSchedule]) async -> RestrictionState { .voluntary }
+    public func reconcile(expected: [RestrictionReason: Date]) async {}
+    public func resetAll() async {}
 }
 
 public enum OfflineEngineError: Error, Equatable {
@@ -50,9 +58,10 @@ public enum OfflineEngine {
         guard (minimumSeconds...maximumSeconds).contains(plannedSeconds) else { throw OfflineEngineError.invalidDuration }
     }
 
-    public static func start(mode: OfflineModeKind, intention: String, plannedSeconds: Int, restriction: RestrictionState, at now: Date, id: UUID = UUID()) throws -> OfflineSession {
+    public static func start(mode: OfflineModeKind, intention: String, plannedSeconds: Int, restriction: RestrictionState, at now: Date, id: UUID = UUID(), origin: OfflineSessionOrigin = .manual, linkedActivitySessionId: UUID? = nil) throws -> OfflineSession {
         try validate(plannedSeconds: plannedSeconds)
-        var session = OfflineSession(id: id, mode: mode, intention: String(intention.prefix(140)), plannedSeconds: plannedSeconds, startedAt: now, restriction: restriction)
+        var session = OfflineSession(id: id, mode: mode, intention: String(intention.prefix(140)), plannedSeconds: plannedSeconds, startedAt: now, restriction: restriction, origin: origin)
+        session.linkedActivitySessionId = linkedActivitySessionId
         session.events.append(OfflineSessionEvent(restriction == .enforced ? .restrictionsApplied : .restrictionsUnavailable, at: now))
         return session
     }
@@ -68,6 +77,15 @@ public enum OfflineEngine {
         if session.restriction == .enforced {
             session.events.append(OfflineSessionEvent(.restrictionsRemoved, at: end))
         }
+        return session
+    }
+
+    /// Lengthens an active session (used when an activity outlasts its automatic session).
+    public static func extend(_ session: OfflineSession, toPlannedSeconds seconds: Int, at now: Date) -> OfflineSession {
+        guard session.status == .active, seconds > session.plannedSeconds, seconds <= maximumSeconds else { return session }
+        var session = session
+        session.plannedSeconds = seconds
+        session.events.append(OfflineSessionEvent(.extended, at: now))
         return session
     }
 

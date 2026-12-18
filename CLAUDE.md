@@ -1,7 +1,9 @@
 # CLAUDE.md — guía para agentes y colaboradores
 
 ## Qué es
-EXUVIA, app iOS (SwiftUI, iOS 17+). Filosofía: *cuanto menos la uses, más vives*. Lee `docs/PRODUCT_VISION.md` antes de diseñar nada nuevo.
+EXUVIA, app iOS (SwiftUI, iOS 17+). Filosofía: *cuanto menos la uses, más vives*.
+
+**Fuente de verdad: `docs/SPEC.md`** (especificación maestra del propietario). Si el código o un documento la contradice, manda la spec. `docs/PRODUCT_REQUIREMENTS.md` la traduce a requisitos con estado; `docs/PRODUCT_VISION.md` resume la filosofía. Léelos antes de diseñar nada nuevo.
 
 ## Comandos
 - `scripts/verify.sh` — todo lo verificable sin Xcode: strings, tests, build macOS, build Mac Catalyst, snapshots.
@@ -22,6 +24,8 @@ Solo Command Line Tools (sin Xcode, sin simulador), y el propietario no puede in
 ## Reglas permanentes
 - Nunca mostrar datos simulados como reales. Separar siempre medido / declarado / estimado; no contar dos veces (unión de intervalos).
 - Nunca simular el bloqueo como real: si no hay permiso o selección, OFFLINE es **voluntario** y la UI lo dice.
+- Cada motivo de bloqueo (sesión OFFLINE, actividad, horario) usa su **propio** `ManagedSettingsStore` con nombre (`RestrictionReason.storeName`). Terminar un motivo solo borra su almacén; nunca `clearAllSettings` global salvo “Borrar todos los datos”. Ver `docs/SCREEN_TIME_INTEGRATION.md`.
+- Wearables: cada métrica lleva proveedor, fuente, unidad, fecha y última sincronización. No mezclar métricas propietarias (WHOOP Recovery ≠ Oura Readiness) en un índice inventado. Ninguna métrica autoriza médicamente a entrenar. EXUVIA funciona completa sin wearable. Ver `docs/WEARABLE_INTEGRATIONS.md`.
 - No leer ni transmitir datos de Screen Time por métodos no autorizados. No secretos en el repo.
 - No activar cobros reales ni publicar sin autorización explícita del propietario.
 - Sin botones que no hagan nada. Sin dark patterns. La Evolución no castiga ni premia el exceso.

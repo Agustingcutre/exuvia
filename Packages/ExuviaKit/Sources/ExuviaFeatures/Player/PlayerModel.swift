@@ -16,6 +16,7 @@ final class PlayerModel {
     @ObservationIgnored private let app: AppModel
     @ObservationIgnored private var lastAnnouncedSecond: Int?
     @ObservationIgnored private var loop: Task<Void, Never>?
+    @ObservationIgnored private var lastImmersionCheck: Date?
 
     init(activity: GuidedActivity, plan: SessionPlan, app: AppModel, resume: GuidedSessionState? = nil) {
         self.activity = activity
@@ -70,6 +71,7 @@ final class PlayerModel {
                 app.saveInProgress(state)
             }
         }
+        keepImmersionCovering()
         if action == .pause { app.haptics.play(.soft); app.voice.stop() }
         if action == .resume { app.haptics.play(.soft) }
     }
@@ -127,6 +129,19 @@ final class PlayerModel {
         stopLoop()
         guard finishedSession == nil else { return }
         finishedSession = app.finishActivity(state)
+        // Lift only the restriction this activity started (§13.10).
+        let id = state.sessionId
+        Task { await app.endImmersion(guidedSessionId: id) }
+    }
+
+    /// Every 30 s, extends an automatic OFFLINE session that pauses would otherwise outlast.
+    private func keepImmersionCovering() {
+        guard linkedOfflineId != nil, !state.phase.isTerminal else { return }
+        if let last = lastImmersionCheck, now.timeIntervalSince(last) < 30 { return }
+        lastImmersionCheck = now
+        let id = state.sessionId
+        let remaining = state.remainingSeconds(at: now)
+        Task { await app.extendImmersionIfNeeded(guidedSessionId: id, activityRemainingSeconds: remaining) }
     }
 
     /// Text currently shown as a subtitle: rotates through cues over the segment.

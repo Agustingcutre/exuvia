@@ -98,12 +98,12 @@ public enum MetricSource: String, Codable, Sendable {
 }
 
 public enum OfflineModeKind: String, Codable, CaseIterable, Sendable, Identifiable {
-    case focus, body, social, nature, create, sleep, custom
+    case focus, body, mind, social, nature, create, sleep, custom
     public var id: String { rawValue }
 
     public var dimension: DimensionKind {
         switch self {
-        case .focus: return .mind
+        case .focus, .mind: return .mind
         case .body: return .body
         case .social, .nature, .create: return .life
         case .sleep, .custom: return .disconnect
@@ -113,6 +113,7 @@ public enum OfflineModeKind: String, Codable, CaseIterable, Sendable, Identifiab
     public var suggestedMinutes: [Int] {
         switch self {
         case .focus: return [25, 50, 90]
+        case .mind: return [10, 20, 30]
         case .body: return [20, 30, 45, 60]
         case .social: return [45, 60, 90, 120]
         case .nature: return [30, 60, 90]

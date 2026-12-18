@@ -30,8 +30,12 @@ Swift 5 language mode, Swift Concurrency (`@MainActor` para estado de UI), Obser
 | `RitualEngine` / `ProgramEngine` | Frecuencias diaria/días/flexible, cumplimiento parcial, autocompletado por actividad u OFFLINE vinculados; programas con días que no caducan, pausa, abandono sin penalización, hitos. |
 
 ## OFFLINE y Screen Time
+Detalle completo en [SCREEN_TIME_INTEGRATION.md](SCREEN_TIME_INTEGRATION.md).
+
+`RestrictionEngine` (ExuviaCore, puro) decide qué motivos de bloqueo (`RestrictionReason`: sesión o horario) deben estar vigentes; `RestrictionScheduleEngine` calcula franjas de horarios recurrentes; `ImmersiveOfflinePolicy` fija la duración y ampliación de las sesiones que abre una actividad.
+
 `RestrictionController` (protocolo) con tres implementaciones:
-- `FamilyControlsRestrictionController` (dispositivo): `AuthorizationCenter` (.individual), selección con `FamilyActivityPicker` guardada en el App Group, escudos en `ManagedSettingsStore` nombrado `exuvia.offline`, y un `DeviceActivitySchedule` hasta el fin previsto. La extensión **DeviceActivityMonitor** limpia los escudos en `intervalDidEnd` aunque la app esté cerrada o el teléfono se haya reiniciado.
+- `FamilyControlsRestrictionController` (dispositivo): `AuthorizationCenter` (.individual), selección con `FamilyActivityPicker` guardada en el App Group, **un `ManagedSettingsStore` con nombre por motivo** (`exuvia.session.<id>`, `exuvia.schedule.<id>`), monitores DeviceActivity con el mismo nombre y reconciliación que borra cualquier almacén sin motivo. La extensión **DeviceActivityMonitor** aplica los horarios en `intervalDidStart` y borra el almacén correspondiente en `intervalDidEnd`, aunque la app esté cerrada o el teléfono se haya reiniciado.
 - `SimulatorRestrictionController`: sin bloqueo; sesiones voluntarias.
 - `UnavailableRestrictionController`: macOS/tests.
 Nunca se simula un bloqueo: el estado de restricción se guarda en la sesión y la UI lo muestra.

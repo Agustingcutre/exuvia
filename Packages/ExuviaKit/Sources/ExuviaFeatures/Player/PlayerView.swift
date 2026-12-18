@@ -27,12 +27,18 @@ struct PlayerContainer: View {
         .task {
             guard player == nil else { return }
             guard let plan = resume?.plan ?? model.plan(for: activity) else { failed = true; return }
-            var offlineId: UUID? = model.activeOffline?.id
-            if startOffline && offlineId == nil {
-                let minutes = max(OfflineEngine.minimumSeconds / 60, activity.minutes + 5)
-                offlineId = await model.startOffline(mode: activity.suggestedOfflineMode, intention: activity.title.text, minutes: minutes)?.id
-            }
             let p = PlayerModel(activity: activity, plan: plan, app: model, resume: resume)
+            var offlineId: UUID? = model.activeOffline?.id
+            if offlineId == nil && resume == nil {
+                if startOffline {
+                    // Explicit "with OFFLINE": a manual session that outlives the activity.
+                    let minutes = max(OfflineEngine.minimumSeconds / 60, activity.minutes + 5)
+                    offlineId = await model.startOffline(mode: activity.suggestedOfflineMode, intention: activity.title.text, minutes: minutes)?.id
+                } else {
+                    // Automatic immersive mode (§13): ends with the activity.
+                    offlineId = await model.beginImmersion(activity: activity, guidedSessionId: p.state.sessionId, plannedSeconds: plan.totalSeconds)
+                }
+            }
             player = p
             p.begin(linkOffline: offlineId)
         }
@@ -179,6 +185,13 @@ struct PlayerStage: View {
                 HStack(spacing: Space.xs) {
                     Circle().fill(Palette.accent).frame(width: 6, height: 6)
                     Text(offline.restriction == .enforced ? L("player.offline.enforced") : L("player.offline.voluntary")).textStyle(.caption).foregroundStyle(Palette.inkSecondary)
+                }
+                .accessibilityElement(children: .combine)
+            } else if model.immersiveAvailability == .needsAuthorization || model.immersiveAvailability == .needsSelection {
+                // §13.14: say plainly that nothing is blocked, without nagging.
+                HStack(spacing: Space.xs) {
+                    Circle().strokeBorder(Palette.inkTertiary, lineWidth: 1).frame(width: 6, height: 6)
+                    Text(L("player.offline.notPaused")).textStyle(.caption).foregroundStyle(Palette.inkTertiary)
                 }
                 .accessibilityElement(children: .combine)
             }
@@ -396,7 +409,7 @@ struct PlayerCompletionView: View {
                             .background(RoundedRectangle(cornerRadius: Radius.m, style: .continuous).fill(Palette.surface))
                     }
                 }
-                if let offline = model.activeOffline {
+                if let offline = model.activeOffline, offline.origin == .manual {
                     VStack(alignment: .leading, spacing: Space.s) {
                         Text(L("completion.offlineStillOn", Format.duration(seconds: offline.remaining(at: model.now)))).textStyle(.callout).foregroundStyle(Palette.inkSecondary)
                         Button(L("offline.end")) { Task { await model.endOffline() } }.buttonStyle(.exSecondary)

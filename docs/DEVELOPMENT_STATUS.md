@@ -1,6 +1,6 @@
 # Estado de desarrollo
 
-Fecha: 2026-12-16 · Versión 0.1.0 (build 1)
+Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPEC.md)
 
 ## Qué significa cada estado
 - **Implementada y verificada**: el código existe y se ha verificado con lo disponible aquí (tests unitarios, compilación macOS + Mac Catalyst, snapshots revisados a ojo). **Nada se ha ejecutado aún en iOS** (sin Xcode ni simulador en esta máquina): todo lo de UI requiere además una pasada en simulador.
@@ -12,12 +12,13 @@ Fecha: 2026-12-16 · Versión 0.1.0 (build 1)
 ## Entorno de verificación
 | Comprobación | Resultado |
 |---|---|
-| `scripts/swiftpm.sh test` | 45 tests (Swift Testing) en verde |
+| `scripts/swiftpm.sh test` | 58 tests (Swift Testing) en verde |
 | `scripts/swiftpm.sh build` (macOS) | compila sin errores |
 | `scripts/swiftpm.sh catalyst` | ExuviaFeatures compila para Mac Catalyst; confirmado por símbolos que se compilan los caminos `#if os(iOS)` (FamilyControls, UIKit hápticos) |
 | `scripts/check_strings.py` | todas las claves de UI en EN y ES, formatos coherentes |
-| Snapshots | 34 pantallas × 4 variantes = 136 PNG, 0 fallos, revisadas |
-| Target de app + extensiones con SDK iOS | **no compilado** (requiere Xcode). Las extensiones se comprobaron por tipos contra el SDK de macOS/Catalyst salvo `ManagedSettingsUI`, que solo existe en iOS |
+| `scripts/typecheck_extensions.sh` | las dos extensiones compilan por tipos contra los frameworks iOS (FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI) |
+| Snapshots | 35 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
+| Target de app + extensiones con SDK iOS | se compila en GitHub Actions (Xcode 16.4). Ejecuciones 1–3 fallaron antes de la parte iOS por diferencias de Swift 6.1 (tiempo de comprobación de tipos, `cos` ambiguo); corregidas, pendiente de una ejecución en verde |
 
 ## Por funcionalidad
 | Área | Estado | Notas |
@@ -33,8 +34,13 @@ Fecha: 2026-12-16 · Versión 0.1.0 (build 1)
 | Reproductor inmersivo | Implementada y verificada | Visual verificado; voz (AVSpeechSynthesizer) y hápticos: pendiente de prueba física |
 | OFFLINE: flujo, modos, temporizador, cierre, reflexión | Implementada y verificada | Modo voluntario verificado |
 | OFFLINE: bloqueo real (FamilyControls/ManagedSettings) | Pendiente de prueba física + Pendiente de autorización externa | Entitlement de distribución de Apple |
+| Motor de restricciones con varios motivos (un almacén por motivo, reconciliación) | Implementada, pendiente de prueba física | Reglas verificadas por tests (caso 3 de §43); ver [SCREEN_TIME_INTEGRATION.md](SCREEN_TIME_INTEGRATION.md) |
+| Modo inmersivo automático (§13) | Implementada, pendiente de prueba física | Se activa al empezar una actividad y termina con ella; se amplía en pausas largas; ajuste en Perfil |
+| Horarios recurrentes (§12) | Implementada, pendiente de prueba física | Editor propio revisado en snapshots (EN/ES, oscuro/claro, AX3); monitores DeviceActivity repetitivos |
+| Límites diarios por app (§12) | Planificada | Requiere `DeviceActivityEvent` con umbral; sin implementar |
 | Fin automático por DeviceActivityMonitor | Pendiente de prueba física | |
-| Pantalla de escudo (ShieldConfiguration) | Pendiente de prueba física | No compilada aún (ManagedSettingsUI solo iOS) |
+| Pantalla de escudo (ShieldConfiguration) | Pendiente de prueba física | Compila por tipos |
+| Modo OFFLINE MIND | Implementada y verificada | Añadido por la spec v2 |
 | Banco de Tiempo (medido/declarado/estimado, unión) | Implementada y verificada | Tests de solapamiento y separación |
 | Rituales | Implementada y verificada | Editor (Form) no auditado en snapshot |
 | Programas (4) | Implementada y verificada | |
@@ -52,5 +58,5 @@ Fecha: 2026-12-16 · Versión 0.1.0 (build 1)
 | Supabase / sincronización | Planificada | Esquema con RLS preparado, no desplegado |
 | TRIBE | Planificada | Modelos y tablas; sin UI |
 | Widgets, Live Activity, Apple Watch, HealthKit | Planificada | |
-| Compilación iOS en la nube (GitHub Actions) | En desarrollo | Flujo escrito y revisado; nunca ejecutado (falta repositorio en GitHub) |
+| Compilación iOS en la nube (GitHub Actions) | En desarrollo | Repositorio público `Agustingcutre/exuvia`; el flujo se ejecuta en cada subida. Los errores se publican como anotaciones legibles sin iniciar sesión |
 | Subida a TestFlight | Pendiente de autorización externa | Cuenta de desarrollador de Apple y secretos de App Store Connect |

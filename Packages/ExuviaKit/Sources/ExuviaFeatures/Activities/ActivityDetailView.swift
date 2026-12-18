@@ -40,12 +40,19 @@ struct ActivityStartBar: View {
                     router.startActivity(activity, model: model)
                 }
                 .buttonStyle(.exPrimary)
-                Button {
-                    router.startActivity(activity, withOffline: true, model: model)
-                } label: {
-                    Label(L("activity.startOffline", activity.suggestedOfflineMode.title), systemImage: "moon.zzz")
+                if model.immersiveAvailability == .automatic || model.activeOffline != nil {
+                    // Automatic immersive mode: no second decision to make (§13).
+                    Label(model.activeOffline != nil ? L("activity.offlineAlreadyOn") : L("activity.autoOffline"), systemImage: "moon.zzz")
+                        .textStyle(.caption).foregroundStyle(Palette.inkSecondary)
+                        .frame(minHeight: 32)
+                } else {
+                    Button {
+                        router.startActivity(activity, withOffline: true, model: model)
+                    } label: {
+                        Label(L("activity.startOffline", activity.suggestedOfflineMode.title), systemImage: "moon.zzz")
+                    }
+                    .buttonStyle(.exQuiet)
                 }
-                .buttonStyle(.exQuiet)
             } else {
                 Button(L("paywall.unlock")) { router.route = .paywall(source: "activity_detail") }
                     .buttonStyle(.exPrimary)

@@ -11,7 +11,8 @@ Fuente: `Packages/ExuviaKit/Sources/ExuviaCore/Models` y `State/AppState.swift`.
 | screenTime | ScreenTimeReference? | **declarado** por el usuario: uso diario y objetivo |
 | screenTimeCheckIns | [ScreenTimeCheckIn] | registros declarados posteriores → reducción **estimada** |
 | screenTimePermission | ScreenTimePermissionState | notDetermined / approved / denied / unavailable |
-| offlineSessions | [OfflineSession] | modo, intención, duración prevista, inicio/fin, estado, `restriction` (enforced/voluntary/noSelection), eventos, reflexión |
+| offlineSessions | [OfflineSession] | modo, intención, duración prevista, inicio/fin, estado, `restriction` (enforced/voluntary/noSelection), `origin` (manual/activity, esquema 2), actividad vinculada, eventos (incl. `extended`), reflexión |
+| restrictionSchedules | [RestrictionSchedule] | esquema 2: nombre, modo, días (weekday de Calendar, 1 = domingo), inicio/fin `ClockTime` (hora local de pared), activo |
 | activitySessions | [ActivitySession] | actividad + versión, categoría, inicio/fin, estado, segundos activos, segmentos, OFFLINE vinculada, esfuerzo percibido, reflexión |
 | inProgressGuidedSession | GuidedSessionState? | sesión guiada en curso para recuperación |
 | intervals | [TimeIntervalRecord] | registros del Banco de Tiempo: id = id de origen, intervalo, origen, `source` (measured/declared/estimated), categoría, `withOffline` |

@@ -15,17 +15,25 @@ import SwiftUI
 ///   App Store distribution. Development builds can use it on device.
 /// - Selection: `FamilyActivityPicker` returns opaque tokens. EXUVIA never sees
 ///   app names or usage numbers — by design of the API.
-/// - Shields: `ManagedSettingsStore` (named store shared with the extensions).
-/// - Automatic end: a one-off `DeviceActivitySchedule` from now to the planned
-///   end; the DeviceActivityMonitor extension clears shields in
-///   `intervalDidEnd`, even if the app was terminated or the phone restarted.
+/// - Shields: one named `ManagedSettingsStore` per `RestrictionReason`. iOS
+///   shields the union of all stores, so ending an activity clears only its
+///   store while a schedule or a manual session keeps its own (§13, case 3).
+/// - Automatic end: every reason has a DeviceActivity monitor with the same
+///   name. The DeviceActivityMonitor extension applies schedule stores in
+///   `intervalDidStart` and clears the matching store in `intervalDidEnd`, even
+///   if the app was terminated or the phone restarted.
+/// - Recovery: every store name ever written is remembered in the App Group;
+///   `reconcile` clears any that no longer has a reason.
 public final class FamilyControlsRestrictionController: RestrictionController, @unchecked Sendable {
-    public static let storeName = ManagedSettingsStore.Name("exuvia.offline")
-    public static let activityName = DeviceActivityName("exuvia.offline.session")
-    private static let selectionKey = "exuvia.familyActivitySelection"
+    /// Store and activity used before schema 2; cleared during reconciliation.
+    static let legacyStoreName = ManagedSettingsStore.Name("exuvia.offline")
+    static let legacyActivityName = DeviceActivityName("exuvia.offline.session")
+    static let selectionKey = "exuvia.familyActivitySelection"
+    static let appliedStoresKey = "exuvia.restrictions.appliedStores"
+    static let monitoredKey = "exuvia.restrictions.monitoredActivities"
 
-    private let store = ManagedSettingsStore(named: storeName)
     private let defaults = UserDefaults(suiteName: SharedContainer.appGroupIdentifier) ?? .standard
+    private let lock = NSLock()
 
     public init() {}
 
@@ -68,43 +76,138 @@ public final class FamilyControlsRestrictionController: RestrictionController, @
         return currentAuthorization()
     }
 
-    public func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState {
-        guard currentAuthorization() == .approved else { return .voluntary }
-        guard hasSelection else { return .noSelection }
+    // MARK: Stores
+
+    private func store(_ reason: RestrictionReason) -> ManagedSettingsStore {
+        ManagedSettingsStore(named: ManagedSettingsStore.Name(reason.storeName))
+    }
+
+    private var appliedStores: Set<String> {
+        get { Set(defaults.stringArray(forKey: Self.appliedStoresKey) ?? []) }
+        set { defaults.set(Array(newValue).sorted(), forKey: Self.appliedStoresKey) }
+    }
+
+    private func shield(_ reason: RestrictionReason) {
         let s = selection
+        let store = store(reason)
         store.shield.applications = s.applicationTokens.isEmpty ? nil : s.applicationTokens
         store.shield.applicationCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
         store.shield.webDomains = s.webDomainTokens.isEmpty ? nil : s.webDomainTokens
         store.shield.webDomainCategories = s.categoryTokens.isEmpty ? nil : .specific(s.categoryTokens)
+        lock.withLock { appliedStores.insert(reason.storeName) }
+    }
 
-        // Schedule the automatic end. DeviceActivity requires intervals of at
-        // least 15 minutes; shorter sessions are ended by the app/notification.
-        let calendar = Calendar.current
-        let now = Date()
-        let start = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: now)
-        let stop = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: max(end, now.addingTimeInterval(15 * 60)))
-        let schedule = DeviceActivitySchedule(intervalStart: start, intervalEnd: stop, repeats: false)
-        let center = DeviceActivityCenter()
-        center.stopMonitoring([Self.activityName])
-        do {
-            try center.startMonitoring(Self.activityName, during: schedule)
-        } catch {
-            // Shields still apply; the app ends the session on next launch or via notification.
+    private func clear(storeName: String) {
+        ManagedSettingsStore(named: ManagedSettingsStore.Name(storeName)).clearAllSettings()
+        lock.withLock { appliedStores.remove(storeName) }
+    }
+
+    // MARK: Sessions
+
+    public func applyRestrictions(_ reason: RestrictionReason, until end: Date) async -> RestrictionState {
+        guard currentAuthorization() == .approved else { return .voluntary }
+        guard hasSelection else { return .noSelection }
+        shield(reason)
+
+        // One-off monitor named like the store: its end clears the store in the
+        // extension even if the app is gone. DeviceActivity rejects intervals
+        // under 15 minutes, so short sessions keep a 15-minute monitor and are
+        // ended by the app (or on next launch by reconciliation).
+        if reason.kind == .session {
+            let calendar = Calendar.current
+            let now = Date()
+            let fields: Set<Calendar.Component> = [.year, .month, .day, .hour, .minute, .second]
+            let schedule = DeviceActivitySchedule(
+                intervalStart: calendar.dateComponents(fields, from: now),
+                intervalEnd: calendar.dateComponents(fields, from: max(end, now.addingTimeInterval(15 * 60))),
+                repeats: false)
+            let name = DeviceActivityName(reason.storeName)
+            let center = DeviceActivityCenter()
+            center.stopMonitoring([name])
+            try? center.startMonitoring(name, during: schedule)
         }
-        defaults.set(end.timeIntervalSince1970, forKey: "exuvia.offline.plannedEnd")
         return .enforced
     }
 
-    public func removeRestrictions(sessionId: UUID?) async {
-        store.clearAllSettings()
-        DeviceActivityCenter().stopMonitoring([Self.activityName])
-        defaults.removeObject(forKey: "exuvia.offline.plannedEnd")
+    public func removeRestrictions(_ reason: RestrictionReason) async {
+        clear(storeName: reason.storeName)
+        if reason.kind == .session {
+            DeviceActivityCenter().stopMonitoring([DeviceActivityName(reason.storeName)])
+        }
+    }
+
+    // MARK: Schedules
+
+    public func syncSchedules(_ schedules: [RestrictionSchedule]) async -> RestrictionState {
+        let center = DeviceActivityCenter()
+        let enabled = schedules.filter(\.isEnabled)
+        var wanted: [DeviceActivityName: DeviceActivitySchedule] = [:]
+        for s in enabled {
+            if s.everyDay {
+                wanted[DeviceActivityName(s.reason.storeName)] = DeviceActivitySchedule(
+                    intervalStart: DateComponents(hour: s.start.hour, minute: s.start.minute),
+                    intervalEnd: DateComponents(hour: s.end.hour, minute: s.end.minute),
+                    repeats: true)
+            } else {
+                for day in s.weekdays.sorted() {
+                    let endDay = s.crossesMidnight ? day % 7 + 1 : day
+                    wanted[DeviceActivityName("\(s.reason.storeName).\(day)")] = DeviceActivitySchedule(
+                        intervalStart: DateComponents(hour: s.start.hour, minute: s.start.minute, weekday: day),
+                        intervalEnd: DateComponents(hour: s.end.hour, minute: s.end.minute, weekday: endDay),
+                        repeats: true)
+                }
+            }
+        }
+        // Drop monitors of deleted or disabled schedules, then (re)register the rest.
+        let previous = Set(defaults.stringArray(forKey: Self.monitoredKey) ?? [])
+        let stale = previous.subtracting(wanted.keys.map(\.rawValue))
+        center.stopMonitoring(stale.map { DeviceActivityName($0) })
+        for name in stale { if let reason = RestrictionReason(name: name) { clear(storeName: reason.storeName) } }
+
+        guard currentAuthorization() == .approved else {
+            defaults.set([String](), forKey: Self.monitoredKey)
+            return .voluntary
+        }
+        guard hasSelection else { return .noSelection }
+        var registered: [String] = []
+        for (name, schedule) in wanted {
+            center.stopMonitoring([name])
+            do {
+                try center.startMonitoring(name, during: schedule)
+                registered.append(name.rawValue)
+            } catch {
+                // Reported through `reconcile`, which still applies an open window directly.
+            }
+        }
+        defaults.set(registered.sorted(), forKey: Self.monitoredKey)
+        return .enforced
+    }
+
+    // MARK: Recovery
+
+    public func reconcile(expected: [RestrictionReason: Date]) async {
+        let approved = currentAuthorization() == .approved && hasSelection
+        let keep: [RestrictionReason] = approved ? Array(expected.keys) : []
+        for name in RestrictionEngine.storesToClear(applied: lock.withLock { appliedStores }, expected: keep) {
+            clear(storeName: name)
+        }
+        // Shields from before schema 2 never belong to a current reason.
+        ManagedSettingsStore(named: Self.legacyStoreName).clearAllSettings()
+        DeviceActivityCenter().stopMonitoring([Self.legacyActivityName])
+        // An open schedule window may predate its monitor; apply it directly.
+        for reason in keep where !lock.withLock({ appliedStores }).contains(reason.storeName) {
+            shield(reason)
+        }
     }
 
     public func resetAll() async {
-        await removeRestrictions(sessionId: nil)
-        defaults.removeObject(forKey: Self.selectionKey)
-        defaults.removeObject(forKey: "exuvia.offline.clearedByExtensionAt")
+        let center = DeviceActivityCenter()
+        center.stopMonitoring()
+        for name in lock.withLock({ appliedStores }) { clear(storeName: name) }
+        ManagedSettingsStore(named: Self.legacyStoreName).clearAllSettings()
+        for key in [Self.selectionKey, Self.appliedStoresKey, Self.monitoredKey, "exuvia.offline.clearedByExtensionAt", "exuvia.offline.plannedEnd"] {
+            defaults.removeObject(forKey: key)
+        }
     }
 }
 
@@ -157,6 +260,9 @@ public final class SimulatorRestrictionController: RestrictionController, @unche
     public func currentAuthorization() -> ScreenTimePermissionState { .unavailable }
     public func requestAuthorization() async -> ScreenTimePermissionState { .unavailable }
     public var hasSelection: Bool { false }
-    public func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState { .voluntary }
-    public func removeRestrictions(sessionId: UUID?) async {}
+    public func applyRestrictions(_ reason: RestrictionReason, until end: Date) async -> RestrictionState { .voluntary }
+    public func removeRestrictions(_ reason: RestrictionReason) async {}
+    public func syncSchedules(_ schedules: [RestrictionSchedule]) async -> RestrictionState { .voluntary }
+    public func reconcile(expected: [RestrictionReason: Date]) async {}
+    public func resetAll() async {}
 }

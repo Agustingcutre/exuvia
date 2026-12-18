@@ -65,8 +65,9 @@ struct ProfileView: View {
             Section {
                 RestrictionSettingsSection(showsPicker: $showsPicker)
                     .listRowBackground(Color.clear)
+                Toggle(L("profile.autoOffline"), isOn: Binding(get: { model.state.preferences.automaticOfflineDuringActivities }, set: { v in model.updatePreferences { $0.automaticOfflineDuringActivities = v } }))
             } footer: {
-                Text(L("profile.screenTime.footer"))
+                Text(L("profile.autoOffline.footer") + " " + L("profile.screenTime.footer"))
             }
 
             Section(L("profile.guidance")) {

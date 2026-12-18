@@ -70,6 +70,8 @@ struct OfflineHomeContent: View {
                 }
             }
 
+            OfflineSchedulesSection()
+
             RestrictionSettingsSection(showsPicker: $showsPicker)
 
             OfflineHistorySection()

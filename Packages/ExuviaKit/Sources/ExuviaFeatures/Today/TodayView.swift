@@ -166,14 +166,24 @@ struct FeaturedRecommendation: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(L("today.dismiss"))
                 }
-                HStack(spacing: Space.s) {
-                    Button(L("common.start")) { router.startActivity(activity, model: model) }
-                        .buttonStyle(.exPrimary)
-                    Button { router.startActivity(activity, withOffline: true, model: model) } label: {
-                        Label(L("activity.startOffline.short"), systemImage: "moon.zzz").lineLimit(1)
+                if model.immersiveAvailability == .automatic || model.activeOffline != nil {
+                    // Apps pause by themselves: one button, one decision (§13).
+                    VStack(alignment: .leading, spacing: Space.xs) {
+                        Button(L("common.start")) { router.startActivity(activity, model: model) }
+                            .buttonStyle(.exPrimary)
+                        Label(model.activeOffline != nil ? L("activity.offlineAlreadyOn") : L("activity.autoOffline"), systemImage: "moon.zzz")
+                            .textStyle(.caption).foregroundStyle(Palette.inkSecondary)
                     }
-                    .buttonStyle(ExButtonStyle(.secondary, fullWidth: false))
-                    .accessibilityLabel(L("activity.startOffline.a11y"))
+                } else {
+                    HStack(spacing: Space.s) {
+                        Button(L("common.start")) { router.startActivity(activity, model: model) }
+                            .buttonStyle(.exPrimary)
+                        Button { router.startActivity(activity, withOffline: true, model: model) } label: {
+                            Label(L("activity.startOffline.short"), systemImage: "moon.zzz").lineLimit(1)
+                        }
+                        .buttonStyle(ExButtonStyle(.secondary, fullWidth: false))
+                        .accessibilityLabel(L("activity.startOffline.a11y"))
+                    }
                 }
             }
             .padding(Space.m)

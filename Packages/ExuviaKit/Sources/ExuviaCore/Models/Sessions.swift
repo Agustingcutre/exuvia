@@ -13,13 +13,21 @@ public enum RestrictionState: String, Codable, Sendable {
     case noSelection
 }
 
+/// Who started an OFFLINE session. Activity sessions end with their activity (§13).
+public enum OfflineSessionOrigin: String, Codable, Sendable {
+    /// Started by the user from the OFFLINE tab or an activity's "with OFFLINE" button.
+    case manual
+    /// Started automatically because a guided activity began (automatic immersive mode).
+    case activity
+}
+
 public enum OfflineSessionStatus: String, Codable, Sendable {
     case active, completed, endedEarly, interrupted
 }
 
 public struct OfflineSessionEvent: Codable, Hashable, Sendable {
     public enum Kind: String, Codable, Sendable {
-        case started, restrictionsApplied, restrictionsUnavailable, restrictionsRemoved, resumedAfterLaunch, authorizationRevoked, endedEarly, completed, interrupted, reflectionAdded
+        case started, restrictionsApplied, restrictionsUnavailable, restrictionsRemoved, resumedAfterLaunch, authorizationRevoked, endedEarly, completed, interrupted, reflectionAdded, extended
     }
     public var kind: Kind
     public var at: Date
@@ -35,12 +43,13 @@ public struct OfflineSession: Codable, Hashable, Sendable, Identifiable {
     public var endedAt: Date?
     public var status: OfflineSessionStatus
     public var restriction: RestrictionState
+    public var origin: OfflineSessionOrigin
     /// Activity performed during the session, if any (linked, not double-counted).
     public var linkedActivitySessionId: UUID?
     public var reflection: Reflection?
     public var events: [OfflineSessionEvent]
 
-    public init(id: UUID = UUID(), mode: OfflineModeKind, intention: String, plannedSeconds: Int, startedAt: Date, restriction: RestrictionState) {
+    public init(id: UUID = UUID(), mode: OfflineModeKind, intention: String, plannedSeconds: Int, startedAt: Date, restriction: RestrictionState, origin: OfflineSessionOrigin = .manual) {
         self.id = id
         self.mode = mode
         self.intention = intention
@@ -49,6 +58,7 @@ public struct OfflineSession: Codable, Hashable, Sendable, Identifiable {
         self.endedAt = nil
         self.status = .active
         self.restriction = restriction
+        self.origin = origin
         self.linkedActivitySessionId = nil
         self.reflection = nil
         self.events = [OfflineSessionEvent(.started, at: startedAt)]

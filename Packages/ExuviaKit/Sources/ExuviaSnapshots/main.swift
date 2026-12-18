@@ -112,6 +112,11 @@ enum DemoData {
                 _ = ProgressLedger.logRitual(reading.id, minutes: 20, on: DayKey(at(daysAgo: d, 22), calendar: calendar), in: &s, library: library, now: at(daysAgo: d, 22), calendar: calendar)
             }
         }
+        let es = L10n.language == "es"
+        s.restrictionSchedules = [
+            RestrictionSchedule(name: es ? "Noche sin pantalla" : "Screen-free nights", mode: .sleep, weekdays: Set(1...7), start: ClockTime(hour: 22, minute: 30), end: ClockTime(hour: 7, minute: 0), createdAt: now.addingTimeInterval(-9 * 86400)),
+            RestrictionSchedule(name: es ? "Trabajo profundo" : "Deep work", mode: .focus, weekdays: [2, 3, 4, 5, 6], start: ClockTime(hour: 9, minute: 0), end: ClockTime(hour: 11, minute: 30), createdAt: now.addingTimeInterval(-5 * 86400)),
+        ]
         if activeOffline {
             let session = try! OfflineEngine.start(mode: .nature, intention: L10n.language == "es" ? "Caminar hasta el río" : "Walk to the river", plannedSeconds: 60 * 60, restriction: .enforced, at: now.addingTimeInterval(-23 * 60 - 14))
             _ = ProgressLedger.startOffline(session, in: &s)
@@ -131,8 +136,11 @@ final class SnapshotRestrictions: RestrictionController, @unchecked Sendable {
     func currentAuthorization() -> ScreenTimePermissionState { .approved }
     func requestAuthorization() async -> ScreenTimePermissionState { .approved }
     var hasSelection: Bool { true }
-    func applyRestrictions(sessionId: UUID, until end: Date) async -> RestrictionState { .enforced }
-    func removeRestrictions(sessionId: UUID?) async {}
+    func applyRestrictions(_ reason: RestrictionReason, until end: Date) async -> RestrictionState { .enforced }
+    func removeRestrictions(_ reason: RestrictionReason) async {}
+    func syncSchedules(_ schedules: [RestrictionSchedule]) async -> RestrictionState { .enforced }
+    func reconcile(expected: [RestrictionReason: Date]) async {}
+    func resetAll() async {}
 }
 
 final class SilentHaptics: Haptics {
@@ -217,7 +225,8 @@ func shots(library: ContentLibrary) -> [Shot] {
         add("05-player-rest") { m, _ in PlayerView(player: demoPlayer(training, model: m, seconds: 9, restFirst: true)) }
     }
     add("06-offline-home", tab: .offline) { _, _ in OfflineHomeView() }
-    add("06-offline-home-full", height: 1800, tab: .offline) { _, _ in OfflineHomeView() }
+    add("06-offline-home-full", height: 2300, tab: .offline) { _, _ in OfflineHomeView() }
+    add("06-offline-schedule-editor") { m, _ in NavigationStack { ScheduleEditor(schedule: m.state.restrictionSchedules[0], isNew: false) } }
     add("06-offline-setup") { _, _ in OfflineSetupView(initialMode: .nature, pairedActivity: nil) }
     add("07-offline-active") { m, _ in OfflineActiveView() }
     if let session = DemoData.state(library: library).offlineSessions.last {
