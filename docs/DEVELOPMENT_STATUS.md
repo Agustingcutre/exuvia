@@ -18,7 +18,7 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 | `scripts/check_strings.py` | todas las claves de UI en EN y ES, formatos coherentes |
 | `scripts/typecheck_extensions.sh` | las dos extensiones compilan por tipos contra los frameworks iOS (FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI) |
 | Snapshots | 35 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
-| Target de app + extensiones con SDK iOS | se compila en GitHub Actions (Xcode 16.4). Ejecuciones 1–3 fallaron antes de la parte iOS por diferencias de Swift 6.1 (tiempo de comprobación de tipos, `cos` ambiguo); corregidas, pendiente de una ejecución en verde |
+| Target de app + extensiones con SDK iOS | **En verde** en GitHub Actions (Xcode 16.4, Swift 6.1.2; ejecución 50363336989, commit 696294a): tests en macOS y en el simulador de iOS, app para simulador, app + extensiones para dispositivo (sin firmar), arranque en el simulador y capturas. Las capturas del simulador aún no se han revisado |
 
 ## Por funcionalidad
 | Área | Estado | Notas |
@@ -63,5 +63,5 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 | WHOOP | Pendiente de credenciales | Necesita cuenta de desarrollador WHOOP y backend para el secreto; la UI lo marca como “Próximamente” |
 | Garmin, Oura, Fitbit, Polar, Samsung, Xiaomi | Planificada | Adaptador `WellnessProvider` |
 | Widgets, Live Activity, Apple Watch | Planificada | |
-| Compilación iOS en la nube (GitHub Actions) | En desarrollo | Repositorio público `Agustingcutre/exuvia`; el flujo se ejecuta en cada subida. Los errores se publican como anotaciones legibles sin iniciar sesión |
+| Compilación iOS en la nube (GitHub Actions) | Implementada y verificada | Repositorio público `Agustingcutre/exuvia`; el flujo se ejecuta en cada subida. Los errores se publican como anotaciones legibles sin iniciar sesión |
 | Subida a TestFlight | Pendiente de autorización externa | Cuenta de desarrollador de Apple y secretos de App Store Connect |

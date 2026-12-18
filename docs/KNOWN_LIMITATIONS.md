@@ -1,7 +1,7 @@
 # Limitaciones conocidas
 
 ## Del entorno de desarrollo
-1. **Sin Xcode ni simulador, y sin poder instalarlos** (poco espacio; la Mac no se va a cambiar). Toda compilación iOS va por GitHub Actions ([CI.md](CI.md)); las primeras ejecuciones fallaron antes de llegar a iOS por diferencias de Swift 6.1 y están corregidas. La app aún no se ha ejecutado en iOS. Las extensiones se comprueban por tipos contra los frameworks iOS de Catalyst (`scripts/typecheck_extensions.sh`).
+1. **Sin Xcode ni simulador, y sin poder instalarlos** (poco espacio; la Mac no se va a cambiar). Toda compilación iOS va por GitHub Actions ([CI.md](CI.md)); desde el commit 696294a compila y pasa los tests en el simulador de iOS y arranca en él. Aún no se ha ejecutado en un iPhone real. Las extensiones se comprueban por tipos contra los frameworks iOS de Catalyst (`scripts/typecheck_extensions.sh`).
 2. **Snapshots ≠ iOS**: renderizados en macOS con `ImageRenderer`; fuentes, safe areas y controles nativos difieren. Perfil (incluida la sección Dispositivos) y editor de rituales (Form) no auditados visualmente.
 3. Command Line Tools con dos defectos esquivados en `scripts/swiftpm.sh` (no se tocaron archivos del sistema).
 
