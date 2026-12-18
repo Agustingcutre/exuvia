@@ -49,6 +49,7 @@ enum DemoData {
         d.goals = [.lessPhone, .flexibility, .readMore]
         d.level = .beginner
         d.dailySelfMinutes = 30
+        d.seed = 20261216 // fixed so snapshots are comparable between runs
         d.equipment = [.none, .mat]
         d.preferredCategories = [.mobility, .yoga, .outdoor]
         d.seed = 0x5EED_E0C5

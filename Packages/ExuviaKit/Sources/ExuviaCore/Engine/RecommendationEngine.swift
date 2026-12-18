@@ -219,5 +219,6 @@ public struct SplitMix64: RandomNumberGenerator, Sendable {
         z = (z ^ (z >> 27)) &* 0x94D049BB133111EB
         return z ^ (z >> 31)
     }
-    public mutating func unit() -> Double { Double(next() >> 11) / Double(1 << 53) }
+    /// Uniform in [0, 1): the top 53 bits scaled by 2⁻⁵³ (exact, same values as dividing by 2⁵³).
+    public mutating func unit() -> Double { Double(next() >> 11) * 0x1.0p-53 }
 }

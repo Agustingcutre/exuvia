@@ -58,9 +58,14 @@ public enum EvolutionEngine {
         let totalDimension = byDimension.values.reduce(0, +)
         let balance = totalDimension > 0 ? byDimension.mapValues { $0 / totalDimension } : [:]
 
-        let recentWindow = (0..<14).map { today.adding(days: -$0, calendar: calendar) }
-        let activeRecent = recentWindow.filter { day in (perDay[day]?.values.reduce(0, +) ?? 0) >= 1 }.count
-        let activeTotal = perDay.values.filter { $0.values.reduce(0, +) >= 1 }.count
+        // Explicit types: the inline optional sums were slow to type-check on Swift 6.1.
+        func minutes(on day: DayKey) -> Double {
+            guard let values = perDay[day]?.values else { return 0 }
+            return values.reduce(0.0, +)
+        }
+        let recentWindow: [DayKey] = (0..<14).map { today.adding(days: -$0, calendar: calendar) }
+        let activeRecent: Int = recentWindow.filter { minutes(on: $0) >= 1 }.count
+        let activeTotal: Int = perDay.keys.filter { minutes(on: $0) >= 1 }.count
         // Vitality dims gently with inactivity but has a floor: the entity rests, it never dies.
         let vitality = max(0.25, min(1, Double(activeRecent) / 10))
 

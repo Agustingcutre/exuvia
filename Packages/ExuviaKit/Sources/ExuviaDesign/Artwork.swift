@@ -133,37 +133,7 @@ public struct CoverArt: View {
 
     public var body: some View {
         Canvas { context, size in
-            var rng = SplitMix64(seed: UInt64(truncatingIfNeeded: seed &* 2654435761 &+ category.rawValue.hashStable))
-            let hue = category.hue
-            let dark = scheme == .dark
-            let base = dark ? Palette.obsidian700 : Palette.bone50
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(base))
-            let cx = size.width * (0.35 + rng.unit() * 0.4)
-            let cy = size.height * (0.3 + rng.unit() * 0.45)
-            let R = max(size.width, size.height) * (0.42 + rng.unit() * 0.2)
-            context.fill(Path(ellipseIn: CGRect(x: cx - R, y: cy - R, width: R * 2, height: R * 2)),
-                         with: .radialGradient(Gradient(colors: [hue.opacity(dark ? 0.55 : 0.6), hue.opacity(0)]), center: CGPoint(x: cx, y: cy), startRadius: 0, endRadius: R))
-            // Contour lines — topographic, like a body in motion.
-            let lines = 9 + Int(rng.next() % 6)
-            let phase = rng.unit() * .pi * 2
-            let h2 = 0.08 + rng.unit() * 0.1, h3 = 0.04 + rng.unit() * 0.08
-            for i in 0..<lines {
-                let f = Double(i + 1) / Double(lines)
-                var path = Path()
-                for k in 0...120 {
-                    let a = Double(k) / 120 * 2 * .pi
-                    let rr = R * 0.95 * f * (1 + h2 * sin(2 * a + phase + f * 1.4) + h3 * sin(3 * a - phase * 0.7))
-                    let pt = CGPoint(x: cx + cos(a) * rr, y: cy + sin(a) * rr * 0.9)
-                    k == 0 ? path.move(to: pt) : path.addLine(to: pt)
-                }
-                path.closeSubpath()
-                context.stroke(path, with: .color((dark ? Palette.bone : Palette.obsidian).opacity(0.05 + 0.1 * (1 - f))), lineWidth: 0.8)
-            }
-            // Grain.
-            for _ in 0..<160 {
-                let x = rng.unit() * size.width, y = rng.unit() * size.height
-                context.fill(Path(CGRect(x: x, y: y, width: 1, height: 1)), with: .color((dark ? Color.white : Color.black).opacity(0.05)))
-            }
+            draw(in: &context, size: size)
         }
         .overlay(alignment: .topTrailing) {
             if showsGlyph {
@@ -174,6 +144,41 @@ public struct CoverArt: View {
             }
         }
         .accessibilityHidden(true)
+    }
+
+    // Outside the Canvas closure to keep type-checking fast on newer compilers.
+    private func draw(in context: inout GraphicsContext, size: CGSize) {
+        var rng = SplitMix64(seed: UInt64(truncatingIfNeeded: seed &* 2654435761 &+ category.rawValue.hashStable))
+        let hue = category.hue
+        let dark = scheme == .dark
+        let base = dark ? Palette.obsidian700 : Palette.bone50
+        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(base))
+        let cx = size.width * (0.35 + rng.unit() * 0.4)
+        let cy = size.height * (0.3 + rng.unit() * 0.45)
+        let R = max(size.width, size.height) * (0.42 + rng.unit() * 0.2)
+        context.fill(Path(ellipseIn: CGRect(x: cx - R, y: cy - R, width: R * 2, height: R * 2)),
+                     with: .radialGradient(Gradient(colors: [hue.opacity(dark ? 0.55 : 0.6), hue.opacity(0)]), center: CGPoint(x: cx, y: cy), startRadius: 0, endRadius: R))
+        // Contour lines — topographic, like a body in motion.
+        let lines = 9 + Int(rng.next() % 6)
+        let phase = rng.unit() * .pi * 2
+        let h2 = 0.08 + rng.unit() * 0.1, h3 = 0.04 + rng.unit() * 0.08
+        for i in 0..<lines {
+            let f = Double(i + 1) / Double(lines)
+            var path = Path()
+            for k in 0...120 {
+                let a = Double(k) / 120 * 2 * .pi
+                let rr = R * 0.95 * f * (1 + h2 * sin(2 * a + phase + f * 1.4) + h3 * sin(3 * a - phase * 0.7))
+                let pt = CGPoint(x: cx + cos(a) * rr, y: cy + sin(a) * rr * 0.9)
+                k == 0 ? path.move(to: pt) : path.addLine(to: pt)
+            }
+            path.closeSubpath()
+            context.stroke(path, with: .color((dark ? Palette.bone : Palette.obsidian).opacity(0.05 + 0.1 * (1 - f))), lineWidth: 0.8)
+        }
+        // Grain.
+        for _ in 0..<160 {
+            let x = rng.unit() * size.width, y = rng.unit() * size.height
+            context.fill(Path(CGRect(x: x, y: y, width: 1, height: 1)), with: .color((dark ? Color.white : Color.black).opacity(0.05)))
+        }
     }
 }
 
@@ -195,6 +200,7 @@ public struct BreathingOrb: View {
     var breathsPerMinute: Double
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.exStaticRendering) private var isStatic
 
     var showsCore: Bool
 
@@ -207,45 +213,52 @@ public struct BreathingOrb: View {
 
     public var body: some View {
         TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { ctx in
-            let t = reduceMotion ? 0 : ctx.date.timeIntervalSinceReferenceDate
+            // Snapshots use a fixed instant so renders are comparable between runs.
+            let t: Double = reduceMotion ? 0 : (isStatic ? 2.0 : ctx.date.timeIntervalSinceReferenceDate)
             Canvas { context, size in
-                let c = CGPoint(x: size.width / 2, y: size.height / 2)
-                let R = min(size.width, size.height) / 2
-                let period = 60 / breathsPerMinute
-                let b = 0.5 + 0.5 * sin(t * 2 * .pi / period)
-                let ink = scheme == .dark ? Palette.bone : Palette.obsidian
-                // Growth green is too pale on Bone: light mode uses the deep forest accent.
-                let tint = self.tint ?? (scheme == .dark ? Palette.growth : Palette.growth600)
-                let layerOpacity = scheme == .dark ? 0.5 : 0.8
-                // Progress ring as a ring of 120 fine ticks.
-                for i in 0..<120 {
-                    let f = Double(i) / 120
-                    let a = f * 2 * .pi - .pi / 2
-                    let inner = R * 0.94, outer = R * (i % 10 == 0 ? 1.0 : 0.975)
-                    var tick = Path()
-                    tick.move(to: CGPoint(x: c.x + cos(a) * inner, y: c.y + sin(a) * inner))
-                    tick.addLine(to: CGPoint(x: c.x + cos(a) * outer, y: c.y + sin(a) * outer))
-                    context.stroke(tick, with: .color(f <= progress ? tint : ink.opacity(0.16)), lineWidth: i % 10 == 0 ? 1.6 : 1)
-                }
-                for layer in 0..<6 {
-                    let f = Double(layer) / 6
-                    let rr = R * (0.38 + 0.36 * b * (1 - f * 0.4)) * (1 - f * 0.12)
-                    var path = Path()
-                    for k in 0...140 {
-                        let a = Double(k) / 140 * 2 * .pi
-                        let wobble = 1 + 0.02 * sin(3 * a + t * 0.3 + Double(layer))
-                        let pt = CGPoint(x: c.x + cos(a) * rr * wobble, y: c.y + sin(a) * rr * wobble)
-                        k == 0 ? path.move(to: pt) : path.addLine(to: pt)
-                    }
-                    path.closeSubpath()
-                    context.stroke(path, with: .color(tint.opacity(layerOpacity - f * 0.07)), lineWidth: 0.9)
-                }
-                guard showsCore else { return }
-                let core = R * (0.08 + 0.03 * b)
-                context.fill(Path(ellipseIn: CGRect(x: c.x - core, y: c.y - core, width: core * 2, height: core * 2)), with: .color(tint))
+                draw(in: &context, size: size, t: t)
             }
         }
         .accessibilityHidden(true)
+    }
+
+    // Kept out of the view builder: as one closure expression it exceeded the
+    // type-checker time limit on Swift 6.1 (Xcode 16.4).
+    private func draw(in context: inout GraphicsContext, size: CGSize, t: Double) {
+        let c = CGPoint(x: size.width / 2, y: size.height / 2)
+        let R = min(size.width, size.height) / 2
+        let period = 60 / breathsPerMinute
+        let b = 0.5 + 0.5 * sin(t * 2 * .pi / period)
+        let ink = scheme == .dark ? Palette.bone : Palette.obsidian
+        // Growth green is too pale on Bone: light mode uses the deep forest accent.
+        let tint = self.tint ?? (scheme == .dark ? Palette.growth : Palette.growth600)
+        let layerOpacity = scheme == .dark ? 0.5 : 0.8
+        // Progress ring as a ring of 120 fine ticks.
+        for i in 0..<120 {
+            let f = Double(i) / 120
+            let a = f * 2 * .pi - .pi / 2
+            let inner = R * 0.94, outer = R * (i % 10 == 0 ? 1.0 : 0.975)
+            var tick = Path()
+            tick.move(to: CGPoint(x: c.x + cos(a) * inner, y: c.y + sin(a) * inner))
+            tick.addLine(to: CGPoint(x: c.x + cos(a) * outer, y: c.y + sin(a) * outer))
+            context.stroke(tick, with: .color(f <= progress ? tint : ink.opacity(0.16)), lineWidth: i % 10 == 0 ? 1.6 : 1)
+        }
+        for layer in 0..<6 {
+            let f = Double(layer) / 6
+            let rr = R * (0.38 + 0.36 * b * (1 - f * 0.4)) * (1 - f * 0.12)
+            var path = Path()
+            for k in 0...140 {
+                let a = Double(k) / 140 * 2 * .pi
+                let wobble = 1 + 0.02 * sin(3 * a + t * 0.3 + Double(layer))
+                let pt = CGPoint(x: c.x + cos(a) * rr * wobble, y: c.y + sin(a) * rr * wobble)
+                k == 0 ? path.move(to: pt) : path.addLine(to: pt)
+            }
+            path.closeSubpath()
+            context.stroke(path, with: .color(tint.opacity(layerOpacity - f * 0.07)), lineWidth: 0.9)
+        }
+        guard showsCore else { return }
+        let core = R * (0.08 + 0.03 * b)
+        context.fill(Path(ellipseIn: CGRect(x: c.x - core, y: c.y - core, width: core * 2, height: core * 2)), with: .color(tint))
     }
 }
 

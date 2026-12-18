@@ -92,10 +92,18 @@ enum OrganismRenderer {
             phases = (0..<8).map { _ in rng.unit() * .pi * 2 }
             speeds = (0..<8).map { _ in 0.08 + rng.unit() * 0.18 }
             let golden = Double.pi * (3 - sqrt(5))
-            filamentAngles = (0..<48).map { i in Double(i) * golden + rng.unit() * 0.35 }
+            filamentAngles = (0..<48).map { (i: Int) -> Double in Double(i) * golden + rng.unit() * 0.35 }
             filamentLengths = (0..<48).map { _ in 0.65 + rng.unit() * 0.45 }
             filamentBends = (0..<48).map { _ in (rng.unit() - 0.5) * 0.9 }
-            particleSeeds = (0..<140).map { _ in (r: 0.55 + rng.unit() * 0.75, a: rng.unit() * .pi * 2, s: 0.02 + rng.unit() * 0.08, size: 0.6 + rng.unit() * 1.8) }
+            var particles: [(r: Double, a: Double, s: Double, size: Double)] = []
+            for _ in 0..<140 {
+                let r: Double = 0.55 + rng.unit() * 0.75
+                let a: Double = rng.unit() * Double.pi * 2
+                let s: Double = 0.02 + rng.unit() * 0.08
+                let size: Double = 0.6 + rng.unit() * 1.8
+                particles.append((r: r, a: a, s: s, size: size))
+            }
+            particleSeeds = particles
             petals = 5 + Int(rng.next() % 3)
             tilt = (rng.unit() - 0.5) * 0.5
         }
