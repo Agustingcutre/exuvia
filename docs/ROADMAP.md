@@ -24,5 +24,6 @@ Dominio y motores testeados, sistema de diseño e identidad, todas las pantallas
 ## Fase 4 — Después
 - Sincronización opcional con Supabase (esquema y RLS ya preparados) e inicio de sesión con Apple.
 - TRIBE: sesiones OFFLINE en grupo, retos entre amigos sin rankings tóxicos.
-- HealthKit (minutos de mindfulness/entreno, opt-in), Apple Watch para el reproductor.
+- Apple Watch para el reproductor. (Apple Health ya está implementado; falta probarlo en dispositivo.)
+- WHOOP por OAuth con backend propio; después Garmin y Oura según sus APIs y condiciones vigentes.
 - Más programas y colecciones estacionales; más idiomas.

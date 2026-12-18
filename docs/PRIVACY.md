@@ -18,6 +18,9 @@ Desactivada por defecto. Solo con consentimiento explícito (onboarding o Perfil
 - **Borrar**: Perfil › Borrar todos los datos (confirmación) → elimina estado, copia de seguridad, selección y escudos.
 - Desinstalar la app borra todo.
 
+## Datos de salud (Apple Health)
+Opcionales, solo si la persona conecta Salud. Se leen y se guardan **en el dispositivo** (30 días), se usan solo para sugerir días más suaves y para mostrar el sueño de anoche con su fuente. No van a analítica (el evento `wearable_connected` solo lleva el nombre del proveedor), no se venden, no se usan para publicidad, no se envían a modelos externos. Desconectar borra lo leído; “Borrar todos los datos” también. Detalle: [WEARABLE_INTEGRATIONS.md](WEARABLE_INTEGRATIONS.md).
+
 ## Datos sensibles
 Objetivos y limitaciones físicas declaradas se usan solo para filtrar actividades en el dispositivo. EXUVIA no es un producto sanitario y lo indica.
 

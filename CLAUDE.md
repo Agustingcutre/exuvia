@@ -3,7 +3,7 @@
 ## Qué es
 EXUVIA, app iOS (SwiftUI, iOS 17+). Filosofía: *cuanto menos la uses, más vives*.
 
-**Fuente de verdad: `docs/SPEC.md`** (especificación maestra del propietario). Si el código o un documento la contradice, manda la spec. `docs/PRODUCT_REQUIREMENTS.md` la traduce a requisitos con estado; `docs/PRODUCT_VISION.md` resume la filosofía. Léelos antes de diseñar nada nuevo.
+**Fuente de verdad: `docs/SPEC.md`** (especificación maestra del propietario). Si el código o un documento la contradice, manda la spec. `docs/PRODUCT_REQUIREMENTS.md` la traduce a requisitos con estado; `docs/PRODUCT_VISION.md` resume la filosofía; `docs/ART_DIRECTION.md` explica el porqué visual; `docs/SECURITY.md`, los secretos y el modelo de amenazas. Léelos antes de diseñar nada nuevo.
 
 ## Comandos
 - `scripts/verify.sh` — todo lo verificable sin Xcode: strings, tests, build macOS, build Mac Catalyst, snapshots.

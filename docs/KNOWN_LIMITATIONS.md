@@ -2,7 +2,7 @@
 
 ## Del entorno de desarrollo
 1. **Sin Xcode ni simulador, y sin poder instalarlos** (poco espacio; la Mac no se va a cambiar). Toda compilación iOS va por GitHub Actions ([CI.md](CI.md)); las primeras ejecuciones fallaron antes de llegar a iOS por diferencias de Swift 6.1 y están corregidas. La app aún no se ha ejecutado en iOS. Las extensiones se comprueban por tipos contra los frameworks iOS de Catalyst (`scripts/typecheck_extensions.sh`).
-2. **Snapshots ≠ iOS**: renderizados en macOS con `ImageRenderer`; fuentes, safe areas y controles nativos difieren. Perfil y editor de rituales (Form) no auditados visualmente.
+2. **Snapshots ≠ iOS**: renderizados en macOS con `ImageRenderer`; fuentes, safe areas y controles nativos difieren. Perfil (incluida la sección Dispositivos) y editor de rituales (Form) no auditados visualmente.
 3. Command Line Tools con dos defectos esquivados en `scripts/swiftpm.sh` (no se tocaron archivos del sistema).
 
 ## De plataforma / externas
@@ -15,9 +15,10 @@
 ## De producto
 9. Contenido pendiente de revisión profesional; sin vídeos/imágenes de ejercicios.
 10. Sin sincronización entre dispositivos ni copia en la nube (solo exportación JSON).
-11. Sin TRIBE, widgets, Live Activity, Watch ni HealthKit.
+11. Sin TRIBE, widgets, Live Activity ni app de Watch. WHOOP pendiente de credenciales y backend; otros wearables, planificados.
 12. Dynamic Type auditado solo en snapshots de macOS (tamaños de Apple aplicados por tabla); VoiceOver revisado en código pero no recorrido en un iPhone.
 13. Política de privacidad y términos públicos no redactados (enlaces apuntan a URLs a definir).
 14. **Horarios y DeviceActivity**: iOS limita cuántas actividades puede vigilar una app. EXUVIA reserva 19 (un horario diario usa 1; uno por días, 1 por día) y lo avisa al guardar. El límite exacto y el comportamiento de franjas que cruzan la medianoche con días concretos deben verificarse en dispositivo.
 15. **Límites diarios por app** (“30 min de Instagram al día”) no están implementados: requieren `DeviceActivityEvent` con umbral y la extensión de monitor; planificado.
+17. **HealthKit no revela permisos de lectura**: si la persona no comparte nada, EXUVIA solo puede decir “aún sin datos”, nunca “denegado”. La lectura es posterior (al abrir la app), no en tiempo real. HealthKit debe activarse en el App ID antes de subir a TestFlight, o la firma fallará.
 16. **Sin `ShieldActionExtension`**: el escudo solo permite cerrar la app bloqueada; no abre EXUVIA ni ofrece “5 minutos más”. Es deliberado (§14: no prometer lo que la API no garantiza y no avergonzar).

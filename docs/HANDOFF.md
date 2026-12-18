@@ -10,8 +10,10 @@ La Mac de desarrollo no puede instalar Xcode (sin espacio, y no se va a cambiar)
 3. **Solicitar el entitlement de distribución de Family Controls** a Apple (formulario de Family Controls en developer.apple.com). Es el camino crítico para TestFlight.
 4. Con el permiso aprobado: TestFlight con `family_controls` activado y plan de TESTING.md en el iPhone (sobre todo: OFFLINE con la app cerrada a la fuerza y tras reiniciar).
 5. Añadir pruebas de interfaz (XCUITest) al flujo para capturar más pantallas que la primera.
-6. Encargar la revisión profesional del contenido (CONTENT_GUIDELINES.md).
-7. Con autorización del propietario: productos en App Store Connect y prueba en sandbox.
+6. **Activar HealthKit en el App ID** (developer.apple.com › Identifiers › app.exuvia.ios) antes de la primera subida, y probar Apple Health en el iPhone: conectar, ver el sueño en Hoy, completar una actividad y comprobar que aparece una sola vez en Salud.
+7. WHOOP: alta como desarrollador y backend (Supabase) para el secreto. Ver [WEARABLE_INTEGRATIONS.md](WEARABLE_INTEGRATIONS.md).
+8. Encargar la revisión profesional del contenido (CONTENT_GUIDELINES.md).
+9. Con autorización del propietario: productos en App Store Connect y prueba en sandbox.
 
 ## Cómo trabajar en el código
 - Lee `CLAUDE.md` (reglas permanentes) y `docs/ARCHITECTURE.md`.
@@ -34,3 +36,5 @@ La Mac de desarrollo no puede instalar Xcode (sin espacio, y no se va a cambiar)
 6. Target iOS, extensiones de Screen Time y proyecto XcodeGen.
 7. Documentación, esquema Supabase y capturas.
 8. Compilación en la nube (GitHub Actions) y subida manual a TestFlight.
+9. Spec v2: motor de restricciones por motivo, modo inmersivo automático, horarios recurrentes, modo MIND.
+10. Wearables: modelo multiproveedor, motor de bienestar, Apple Health, documentos nuevos (requisitos, dirección de arte, competencia, wearables, seguridad).

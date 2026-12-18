@@ -6,6 +6,7 @@ Nada de esto se ha enviado ni publicado. Publicar requiere autorización explíc
 - [ ] Apple Developer Program activo; `DEVELOPMENT_TEAM` en `project.yml` (no versionar datos sensibles).
 - [ ] App IDs: `app.exuvia.ios`, `.DeviceActivityMonitor`, `.ShieldConfiguration` (cambiar el prefijo si el dominio no es vuestro).
 - [ ] Capacidad **Family Controls** en los tres; **solicitud de distribución** aprobada por Apple.
+- [ ] Capacidad **HealthKit** en el App ID de la app (no en las extensiones). Textos de uso de Salud revisados en EN y ES (`App/Resources/*/InfoPlist.strings`). Etiqueta de privacidad: los datos de salud no se recopilan (se quedan en el dispositivo); revisar si cambia con un backend.
 - [ ] App Group `group.app.exuvia.shared` en los tres.
 - [ ] Notificaciones (sin push remoto por ahora).
 

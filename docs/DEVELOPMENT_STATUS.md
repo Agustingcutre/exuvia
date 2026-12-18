@@ -12,9 +12,9 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 ## Entorno de verificación
 | Comprobación | Resultado |
 |---|---|
-| `scripts/swiftpm.sh test` | 58 tests (Swift Testing) en verde |
+| `scripts/swiftpm.sh test` | 67 tests (Swift Testing) en verde |
 | `scripts/swiftpm.sh build` (macOS) | compila sin errores |
-| `scripts/swiftpm.sh catalyst` | ExuviaFeatures compila para Mac Catalyst; confirmado por símbolos que se compilan los caminos `#if os(iOS)` (FamilyControls, UIKit hápticos) |
+| `scripts/swiftpm.sh catalyst` | ExuviaFeatures compila para Mac Catalyst; confirmado por símbolos que se compilan los caminos `#if os(iOS)` (FamilyControls, HealthKit, UIKit hápticos) |
 | `scripts/check_strings.py` | todas las claves de UI en EN y ES, formatos coherentes |
 | `scripts/typecheck_extensions.sh` | las dos extensiones compilan por tipos contra los frameworks iOS (FamilyControls, DeviceActivity, ManagedSettings, ManagedSettingsUI) |
 | Snapshots | 35 pantallas × 4 variantes, 0 fallos, revisadas; deterministas (dos ejecuciones dan PNG idénticos) |
@@ -57,6 +57,11 @@ Fecha: 2026-12-18 · Versión 0.1.0 (build 1) · Fuente de verdad: [SPEC.md](SPE
 | Contenido: 18 actividades, 61 ejercicios, 9 colecciones, 4 programas | Pendiente de revisión profesional | Media: placeholders rotulados |
 | Supabase / sincronización | Planificada | Esquema con RLS preparado, no desplegado |
 | TRIBE | Planificada | Modelos y tablas; sin UI |
-| Widgets, Live Activity, Apple Watch, HealthKit | Planificada | |
+| Apple Health (HealthKit): lectura, entrenamientos, procedencia | Implementada, pendiente de prueba física | Compila contra el SDK de iOS; reglas con tests. Sección Dispositivos en Perfil (Form, no auditado en snapshot). Ver [WEARABLE_INTEGRATIONS.md](WEARABLE_INTEGRATIONS.md) |
+| Motor de bienestar (energía declarada + sueño/VFC/FC en reposo) | Implementada y verificada | 9 tests; ninguna métrica sola decide; la palabra de la persona manda |
+| “¿Cómo estás hoy?” y dato de sueño en Hoy | Implementada y verificada | Capturas EN/ES, oscuro/claro, AX3 |
+| WHOOP | Pendiente de credenciales | Necesita cuenta de desarrollador WHOOP y backend para el secreto; la UI lo marca como “Próximamente” |
+| Garmin, Oura, Fitbit, Polar, Samsung, Xiaomi | Planificada | Adaptador `WellnessProvider` |
+| Widgets, Live Activity, Apple Watch | Planificada | |
 | Compilación iOS en la nube (GitHub Actions) | En desarrollo | Repositorio público `Agustingcutre/exuvia`; el flujo se ejecuta en cada subida. Los errores se publican como anotaciones legibles sin iniciar sesión |
 | Subida a TestFlight | Pendiente de autorización externa | Cuenta de desarrollador de Apple y secretos de App Store Connect |

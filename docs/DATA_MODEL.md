@@ -13,6 +13,7 @@ Fuente: `Packages/ExuviaKit/Sources/ExuviaCore/Models` y `State/AppState.swift`.
 | screenTimePermission | ScreenTimePermissionState | notDetermined / approved / denied / unavailable |
 | offlineSessions | [OfflineSession] | modo, intención, duración prevista, inicio/fin, estado, `restriction` (enforced/voluntary/noSelection), `origin` (manual/activity, esquema 2), actividad vinculada, eventos (incl. `extended`), reflexión |
 | restrictionSchedules | [RestrictionSchedule] | esquema 2: nombre, modo, días (weekday de Calendar, 1 = domingo), inicio/fin `ClockTime` (hora local de pared), activo |
+| wellness | WellnessState | esquema 2: conexiones (proveedor, última sincronización, último error, escribir entrenamientos), métricas `HealthMetric` (tipo, valor, unidad, periodo, proveedor, fuente, método, `fetchedAt`; 30 días) y registros de energía **declarados** |
 | activitySessions | [ActivitySession] | actividad + versión, categoría, inicio/fin, estado, segundos activos, segmentos, OFFLINE vinculada, esfuerzo percibido, reflexión |
 | inProgressGuidedSession | GuidedSessionState? | sesión guiada en curso para recuperación |
 | intervals | [TimeIntervalRecord] | registros del Banco de Tiempo: id = id de origen, intervalo, origen, `source` (measured/declared/estimated), categoría, `withOffline` |
@@ -34,6 +35,8 @@ Fuente: `Packages/ExuviaKit/Sources/ExuviaCore/Models` y `State/AppState.swift`.
 | Ritual manual | **declarado** | Banco de Tiempo (línea “Declarado por ti”) |
 | Tiempo de pantalla | **declarado** por el usuario | Evolución › Tiempo de pantalla |
 | Reducción de pantalla | **estimada** (declarado vs registros) | Solo ahí, rotulada como estimación |
+| Energía de hoy | **declarada** | Hoy (“¿Cómo estás hoy?”), recomendaciones |
+| Sueño, VFC, FC en reposo, pasos… | **medido** por el proveedor (Apple Health), con fuente y hora de lectura | Hoy (sueño), recomendaciones; nunca se suma al Banco de Tiempo |
 
 El total del Banco de Tiempo es la **unión** de intervalos: una actividad hecha durante OFFLINE suma una vez (y se indica cuánto se solapó).
 
